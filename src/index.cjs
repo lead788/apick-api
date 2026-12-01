@@ -84,6 +84,7 @@ const SERVICE_DEFINITIONS = Object.freeze({
 	linkedinCompany: { endpoint: '/rest/linkedin_company', timeoutMs: 110_000, output: 'json' },
 	linkedinJob: { endpoint: '/rest/linkedin_job', timeoutMs: 110_000, output: 'json' },
 	courtAuction: { endpoint: '/rest/court_auction', timeoutMs: 45_000, output: 'json' },
+	courtAuctionSearch: { endpoint: '/rest/court_auction_search', timeoutMs: 20_000, output: 'json' },
 	bidNotice: { endpoint: '/rest/bid_notice', timeoutMs: 45_000, output: 'json' },
 	bidAward: { endpoint: '/rest/bid_award', timeoutMs: 45_000, output: 'json' },
 	dartDisclosure: { endpoint: '/rest/dart_disclosure', timeoutMs: 30_000, output: 'json' },
@@ -1391,6 +1392,35 @@ class ApickClient {
 		return this._call('courtAuction', {
 			case_no: requiredString('caseNo', caseNo, 64),
 			court: requiredString('court', court, 64)
+		});
+	}
+
+	// 법원 경매 목록 검색(호출 1회 40P). 조건은 모두 선택이며 한 번에 최대 100건(pageSize), 매각기일 순이다.
+	// court(이름 앞부분·코드)·kind(토지·건물·차량 또는 용도 이름에 포함된 글자)·sido·sigungu·saleDateFrom·saleDateTo(YYYY-MM-DD)·
+	// minPriceFrom·minPriceTo(최저매각가격, 원)·status('bidding' 기본, 'all' 은 목록에서 사라진 물건 포함)·page(≤200)·pageSize(≤100).
+	// 조건에 맞는 물건이 없으면 total 0 으로 응답하며 정상 조회로 과금된다. 잘못된 조건은 과금 없이 data.error 로 온다.
+	courtAuctionSearch(options) {
+		const config = options || {};
+		if (typeof config !== 'object' || Array.isArray(config)) throw new TypeError('options must be an object.');
+		const status = config.status === undefined || config.status === null || config.status === '' ? undefined : String(config.status);
+		if (status !== undefined && !['bidding', 'all'].includes(status)) throw new RangeError("status must be 'bidding' or 'all'.");
+		const dateText = (name, value) => {
+			const text = optionalText(name, value, 10);
+			if (text !== undefined && !/^(?:\d{8}|\d{4}-\d{2}-\d{2})$/.test(text)) throw new TypeError(`${name} must be YYYY-MM-DD.`);
+			return text;
+		};
+		return this._call('courtAuctionSearch', {
+			court: optionalText('court', config.court, 64),
+			kind: optionalText('kind', config.kind, 64),
+			sido: optionalText('sido', config.sido, 32),
+			sigungu: optionalText('sigungu', config.sigungu, 32),
+			sale_date_from: dateText('saleDateFrom', config.saleDateFrom),
+			sale_date_to: dateText('saleDateTo', config.saleDateTo),
+			min_price_from: optionalRangeInteger('minPriceFrom', config.minPriceFrom, 0, 1000000000000),
+			min_price_to: optionalRangeInteger('minPriceTo', config.minPriceTo, 0, 1000000000000),
+			status: status,
+			page: optionalRangeInteger('page', config.page, 1, 200),
+			page_size: optionalRangeInteger('pageSize', config.pageSize, 1, 100)
 		});
 	}
 

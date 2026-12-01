@@ -302,6 +302,8 @@ export interface CourtAuctionItem {
 	readonly saleDate: string;
 	readonly saleTime: string;
 	readonly depositRate: number | null;
+	/** 최신 매각기일의 결과입니다. 매각이면 매각일·매각금액이 있습니다. */
+	readonly saleResult?: { readonly result: '' | '매각' | '유찰'; readonly soldAt: string | null; readonly soldPrice: number | null };
 }
 
 export interface CourtAuction {
@@ -331,6 +333,65 @@ export interface CourtAuction {
 	readonly claimDeadline: string;
 	readonly relatedCases: readonly { readonly caseNo: string; readonly court: string; readonly kind: string }[];
 	readonly count: number;
+	/** 문건 접수내역(최대 100건). */
+	readonly resDocumentList?: readonly { readonly date: string; readonly content: string; readonly result: string }[];
+}
+
+/** 법원 경매 목록 검색 조건. 모두 선택입니다. */
+export interface CourtAuctionSearchOptions {
+	/** 법원 이름(앞부분 가능, 예: '서울중앙') 또는 법원 코드. 생략하면 전국. */
+	readonly court?: string;
+	/** '토지'·'건물'·'차량' 또는 용도 이름에 포함된 글자(아파트·오피스텔·전답 등). */
+	readonly kind?: string;
+	readonly sido?: string;
+	readonly sigungu?: string;
+	/** 매각기일 시작·종료 YYYY-MM-DD. 둘 다 생략하면 오늘 이후. */
+	readonly saleDateFrom?: string;
+	readonly saleDateTo?: string;
+	/** 최저매각가격 범위(원). */
+	readonly minPriceFrom?: number;
+	readonly minPriceTo?: number;
+	/** 'bidding'(기본, 입찰 예정) 또는 'all'(목록에서 사라진 물건 포함). */
+	readonly status?: 'bidding' | 'all';
+	readonly page?: number;
+	readonly pageSize?: number;
+}
+
+export interface CourtAuctionSearchItem {
+	readonly caseNo: string;
+	readonly court: string;
+	/** 사건 조회(courtAuction)의 court 로 그대로 보낼 수 있습니다. */
+	readonly courtCode: string;
+	readonly itemNo: number;
+	/** 시도·시군구·읍면동·지번. */
+	readonly address: string;
+	readonly roadAddress: string | null;
+	/** 건물 구조·면적 같은 물건 설명. */
+	readonly detail: string | null;
+	readonly sido: string | null;
+	readonly sigungu: string | null;
+	readonly emd: string | null;
+	readonly propertyKind: string;
+	readonly appraisedPrice: number | null;
+	readonly minimumPrice: number | null;
+	readonly failedCount: number | null;
+	readonly saleDate: string | null;
+	readonly saleTime: string | null;
+	readonly status: 'bidding' | 'gone';
+	readonly saleResult: string | null;
+	readonly changedAt: string | null;
+}
+
+export interface CourtAuctionSearch {
+	readonly success: number;
+	readonly items: readonly CourtAuctionSearchItem[];
+	readonly total: number;
+	readonly page: number;
+	readonly page_size: number;
+	/** 목록을 마지막으로 갱신한 시각. */
+	readonly synced_at: string | null;
+	/** 갱신이 36시간 넘게 없을 때만 true. */
+	readonly stale?: boolean;
 }
 
 export interface RegistryDocVerify {
@@ -1752,6 +1813,7 @@ export class ApickClient {
 	linkedinCompany(url: string): Promise<ApickResult<LinkedinCompany>>;
 	linkedinJob(url: string): Promise<ApickResult<LinkedinJob>>;
 	courtAuction(caseNo: string, court: string): Promise<ApickResult<CourtAuction>>;
+	courtAuctionSearch(options?: CourtAuctionSearchOptions): Promise<ApickResult<CourtAuctionSearch>>;
 	registryDocVerify(issueNo: string, options?: { readonly kind?: 'realestate' | 'corporate' | 'movable' }): Promise<ApickResult<RegistryDocVerify>>;
 	bidNotice(options: BidQueryOptions): Promise<ApickResult<BidNotice>>;
 	bidAward(options: BidQueryOptions): Promise<ApickResult<BidAward>>;

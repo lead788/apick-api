@@ -1,3 +1,10 @@
+## 6.25.0 (2026-12-01)
+
+- 법원 경매 목록 검색 `courtAuctionSearch(options)` 를 추가했습니다(`POST /rest/court_auction_search`, 호출 1회 40P). 법원(`court`)·용도(`kind`)·시도(`sido`)·시군구(`sigungu`)·매각기일(`saleDateFrom`·`saleDateTo`)·최저매각가격(`minPriceFrom`·`minPriceTo`)·`status`·`page`·`pageSize` 조건은 모두 선택이며, 한 번에 최대 100건을 매각기일 순으로 받습니다. 조건에 맞는 물건이 없어도 정상 조회로 과금되고 잘못된 조건은 과금 없이 `data.error` 로 옵니다.
+- 응답의 `caseNo`·`courtCode` 를 `courtAuction(caseNo, court)` 에 그대로 보내 사건 상세를 이어 받을 수 있습니다. 타입 `CourtAuctionSearchOptions`·`CourtAuctionSearchItem`·`CourtAuctionSearch` 를 추가했고, `CourtAuctionItem.saleResult`·`CourtAuction.resDocumentList` 타입을 더했습니다.
+- Added `courtAuctionSearch(options)` for `POST /rest/court_auction_search` (40P per call). Court, property kind, region, sale date range, minimum bid price range, `status`, `page` and `pageSize` are all optional; one call returns up to 100 items ordered by sale date. An empty result is still a billed lookup, and invalid conditions return `data.error` without charge.
+- Pass an item's `caseNo` and `courtCode` to `courtAuction(caseNo, court)` to continue with the case details. Added the `CourtAuctionSearchOptions`, `CourtAuctionSearchItem` and `CourtAuctionSearch` types, plus the `CourtAuctionItem.saleResult` and `CourtAuction.resDocumentList` typings.
+
 ## 6.24.1 (2026-11-24)
 
 - 등기 열람·발급(`createRegistryRealestateJob`·`createRegistryCorporateJob`) 요금 안내를 현재 값으로 맞췄습니다: 열람 1300P · 발급 1700P. 2026-11-23 요금 변경 안내 문구는 지웠습니다. 호출 방식과 코드는 그대로입니다.

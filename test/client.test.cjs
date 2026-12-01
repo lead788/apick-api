@@ -57,8 +57,8 @@ test('vehicleCatalog sends brand-only and paging filters and validates limits be
 	assert.equal(requests.length, 3);
 });
 
-test('exports a focused catalog of 169 named services', () => {
-	assert.equal(Object.keys(SERVICES).length, 169);
+test('exports a focused catalog of 170 named services', () => {
+	assert.equal(Object.keys(SERVICES).length, 170);
 	for (const name of Object.keys(SERVICES)) {
 		assert.equal(typeof ApickClient.prototype[name], 'function');
 		assert.match(SERVICES[name].endpoint, /^\/rest\//);
@@ -1362,4 +1362,37 @@ test('formList keeps status and available for each form', async () => {
 	const list = await client.formList({ keyword: '재직' });
 	assert.deepEqual(list.data.result.forms.filter((form) => form.available).map((form) => form.key), ['hr_employment_certificate']);
 	assert.equal(list.data.result.forms[1].status, '준비중');
+});
+
+test('courtAuctionSearch sends only the conditions given and validates them before sending', async () => {
+	const requests = [];
+	const client = new ApickClient({
+		apiKey: 'test-key',
+		fetch: async (url, options) => {
+			requests.push({ url, body: options.body });
+			return jsonResponse({ data: { success: 1, items: [], total: 0, page: 1, page_size: 50, synced_at: '2026-12-01T00:00:00.000Z' }, api: { success: true, cost: 40 } });
+		}
+	});
+	await client.courtAuctionSearch();
+	assert.ok(requests[0].url.endsWith('/rest/court_auction_search'));
+	assert.equal([...requests[0].body.keys()].length, 0);
+	await client.courtAuctionSearch({ court: '서울중앙', kind: '아파트', sido: '서울특별시', sigungu: '강남구', saleDateFrom: '2026-12-15', saleDateTo: '2026-12-31', minPriceFrom: 100000000, minPriceTo: 300000000, status: 'all', page: 2, pageSize: 20 });
+	const body = requests[1].body;
+	assert.equal(body.get('court'), '서울중앙');
+	assert.equal(body.get('kind'), '아파트');
+	assert.equal(body.get('sido'), '서울특별시');
+	assert.equal(body.get('sigungu'), '강남구');
+	assert.equal(body.get('sale_date_from'), '2026-12-15');
+	assert.equal(body.get('sale_date_to'), '2026-12-31');
+	assert.equal(body.get('min_price_from'), '100000000');
+	assert.equal(body.get('min_price_to'), '300000000');
+	assert.equal(body.get('status'), 'all');
+	assert.equal(body.get('page'), '2');
+	assert.equal(body.get('page_size'), '20');
+	assert.throws(() => client.courtAuctionSearch({ status: 'sold' }), /status/);
+	assert.throws(() => client.courtAuctionSearch({ saleDateFrom: '2026/12/01' }), /saleDateFrom/);
+	assert.throws(() => client.courtAuctionSearch({ pageSize: 101 }), /pageSize/);
+	assert.throws(() => client.courtAuctionSearch({ page: 0 }), /page/);
+	assert.throws(() => client.courtAuctionSearch([]), /options/);
+	assert.equal(requests.length, 2);
 });

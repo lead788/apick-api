@@ -98,6 +98,7 @@ Leave the allowed-IP list blank for unrestricted access. To restrict access, reg
 | `linkedinCompany(url)` | 링크드인 회사 정보 / LinkedIn company | JSON |
 | `linkedinJob(url)` | 링크드인 채용공고 / LinkedIn job posting | JSON |
 | `courtAuction(caseNo, court)` | 법원 경매사건 조회 / Court auction case | JSON |
+| `courtAuctionSearch(options)` | 법원 경매 목록 검색 / Court auction item search | JSON |
 | `bidNotice(options)` | 입찰 공고 분석 / Bid notice analytics | JSON |
 | `bidAward(options)` | 낙찰 경쟁 분석 / Bid award analytics | JSON |
 | `dartDisclosure(options)` | 공시 이벤트 분석 / Disclosure event analytics | JSON |
@@ -598,6 +599,15 @@ Hometax certificates cost a flat 60P per issuance. `format` selects the response
 
 법원 경매사건 조회는 동기 상품입니다. 사건번호는 법원별로 관리되므로 `courtAuction(caseNo, court)` 처럼 법원(이름 `서울중앙지방법원` 또는 코드 `B000210`)을 함께 넘깁니다. 응답에는 사건 기본정보·매각물건·매각기일·배당요구종기가 담기고, 입찰대행·입찰서 작성은 제공하지 않습니다.
 Court auction lookup is synchronous. A case number belongs to one court, so pass the court (name such as `서울중앙지방법원` or code such as `B000210`) together: `courtAuction(caseNo, court)`. The result contains case details, sale items, sale schedule and the dividend claim deadline; bidding assistance and bid form preparation are not provided.
+
+법원 경매 목록 검색 `courtAuctionSearch(options)` 는 사건번호 없이 법원·용도·지역·매각기일·최저매각가격 조건으로 입찰 예정 물건 목록을 찾습니다. 조건은 모두 선택이며 한 번에 최대 100건(`pageSize`)이고 결과는 매각기일 순입니다. 호출 1회 40P이며 조건에 맞는 물건이 없어도(`total` 0) 정상 조회로 과금되고, 잘못된 조건은 과금 없이 `data.error` 로 옵니다. 응답의 `caseNo`·`courtCode` 를 `courtAuction(caseNo, court)` 에 그대로 넘기면 사건 상세·문건·매각결과를 받을 수 있습니다. 목록은 매일 갱신하며 `synced_at` 이 마지막 갱신 시각입니다.
+
+```js
+const result = await client.courtAuctionSearch({ sido: '서울특별시', kind: '아파트', minPriceTo: 300000000, pageSize: 20 });
+for (const item of result.data.items) console.log(item.caseNo, item.address, item.minimumPrice, item.saleDate);
+```
+
+Court auction item search `courtAuctionSearch(options)` finds upcoming auction items by court, property kind, region, sale date and minimum bid price, without a case number. All conditions are optional; one call returns up to 100 items (`pageSize`) ordered by sale date. It costs 40P per call, an empty result (`total` 0) is still a billed lookup, and invalid conditions return `data.error` without charge. Pass an item's `caseNo` and `courtCode` to `courtAuction(caseNo, court)` for case details, documents and sale results. The list is refreshed daily; `synced_at` is the last refresh time.
 
 등기·증명서 발급확인 `registryDocVerify(issueNo, options)` 는 증명서에 인쇄된 발급확인번호 12자리(하이픈·공백 허용)와 문서 종류 `options.kind`(`realestate` 기본, `corporate`, `movable`)를 받습니다. 응답은 `verified`·`status`·`message`·`document`·`issued_date`·`registry_office` 이며 증명서 원문은 포함되지 않습니다. 발급일로부터 3개월 이내 발급분만 확인됩니다.
 `registryDocVerify(issueNo, options)` verifies the 12-character verification number printed on an issued registration certificate (hyphens and spaces are accepted); `options.kind` selects `realestate` (default), `corporate` or `movable`. The result carries `verified`, `status`, `message`, `document`, `issued_date` and `registry_office` — never the certificate itself — and only certificates issued within the last three months can be verified.

@@ -309,6 +309,8 @@ Hometax products (`requestPersonalIncome`, `requestCashReceiptDeduction`, `reque
 
 Bundles also cover several lookups under one approval. `requestNpsBundle()` always runs the three pension lookups (`from`/`to` or `years`), `requestHometaxBundle()` runs only the products named in `products` from `HOMETAX_BUNDLE_PRODUCTS` (9 keys), and `requestHometaxBizBundle()` runs the selected products from `HOMETAX_BIZ_BUNDLE_PRODUCTS` (15 keys) and requires `bind_id` or `agreed: true` for the representative identity check. Billing is the sum of the selected products' prices (a fixed price for the pension bundle), and nothing is charged when every lookup fails.
 
+The 13 police traffic civil-service products (`requestEfine*`/`getEfine*`) additionally need your own resident registration number (`rrn`, 13 digits or the last 7). `requestEfineBundle()` runs only the products named in `products` from the 12 `EFINE_BUNDLE_PRODUCTS` under a single approval at 60P each. The server stores `rrn` encrypted and never returns it.
+
 ```js
 const nps = await client.requestNpsBundle({
   name: 'Hong Gildong', birthDate: '19900101', phone: '01011112222', authProvider: 'kakao', years: 5

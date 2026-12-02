@@ -17,6 +17,12 @@ async function vehicleRegisterVin(transactionId: string): Promise<string | undef
 }
 void vehicleRegisterVin;
 
+const efineInput = { name: '홍길동', birthDate: '19900101', phone: '01011112222', authProvider: 'kakao' as const, rrn: '9001011234567' };
+void client.requestEfinePenaltyPoints(efineInput).then((r) => { const id: string | undefined = r.data?.transactionId; void id; });
+void client.getEfineFineUnpaid('a'.repeat(32)).then((r) => { const status: string | undefined = r.data?.status; void status; });
+void client.requestEfineBundle({ ...efineInput, products: ['efine_penalty_points', 'efine_muin_list'] });
+void client.getEfineBundle('a'.repeat(32));
+
 const business: Promise<ApickResult> = client.businessDetails('4398700761');
 void client.ecommerceRegistration('123-45-67891').then((r) => { const active: boolean | undefined = r.data?.active; const status: string | undefined = r.data?.items[0]?.운영상태; return [active, status]; });
 const ocr: Promise<ApickResult> = client.ocr(new Uint8Array([1, 2, 3]), {

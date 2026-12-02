@@ -14,7 +14,8 @@ const {
 	GOV24_BUNDLE_PRODUCTS,
 	NPS_BUNDLE_PRODUCTS,
 	HOMETAX_BUNDLE_PRODUCTS,
-	HOMETAX_BIZ_BUNDLE_PRODUCTS
+	HOMETAX_BIZ_BUNDLE_PRODUCTS,
+	EFINE_BUNDLE_PRODUCTS
 } = require('../src/index.cjs');
 
 function jsonResponse(body, options) {
@@ -57,8 +58,8 @@ test('vehicleCatalog sends brand-only and paging filters and validates limits be
 	assert.equal(requests.length, 3);
 });
 
-test('exports a focused catalog of 170 named services', () => {
-	assert.equal(Object.keys(SERVICES).length, 170);
+test('exports a focused catalog of 183 named services', () => {
+	assert.equal(Object.keys(SERVICES).length, 183);
 	for (const name of Object.keys(SERVICES)) {
 		assert.equal(typeof ApickClient.prototype[name], 'function');
 		assert.match(SERVICES[name].endpoint, /^\/rest\//);
@@ -718,6 +719,65 @@ test('implements NPS, personal Hometax and business Hometax bundles', async () =
 	assert.doesNotThrow(() => client.requestHometaxBizBundle({ ...base, products: ['business_sales'], bind_id: 'bind-1' }));
 	assert.throws(() => client.getNpsBundle('G'.repeat(32)), /transactionId/);
 	assert.equal(requests.length, 7);
+});
+
+test('implements the police traffic civil-service products and their selectable bundle', async () => {
+	const txId = 'a'.repeat(32);
+	const requests = [];
+	const client = new ApickClient({
+		apiKey: 'key',
+		fetch: async (url, options) => {
+			requests.push({ url, body: options.body });
+			return jsonResponse({ data: { transactionId: txId, product: 'x', status: 'AUTH_REQUESTED', resultAvailable: false, charged: true, sources: [], message: '', success: 1 }, api: { success: true, cost: 20 } });
+		}
+	});
+	const base = { name: '홍길동', birthDate: '19900101', phone: '01011112222', authProvider: 'kakao', rrn: '900101-1234567' };
+
+	assert.equal(EFINE_BUNDLE_PRODUCTS.length, 12);
+	const units = [
+		['LicenseInfo', 'efine_license_info'],
+		['PenaltyPoints', 'efine_penalty_points'],
+		['LicenseSuspension', 'efine_license_suspension'],
+		['LicenseIncapacity', 'efine_license_incapacity'],
+		['InternationalLicense', 'efine_international_license'],
+		['MuinList', 'efine_muin_list'],
+		['FineUnpaid', 'efine_fine_unpaid'],
+		['FinePaid', 'efine_fine_paid'],
+		['PenaltyUnpaid', 'efine_penalty_unpaid'],
+		['PenaltyPaid', 'efine_penalty_paid'],
+		['ViolationCheck', 'efine_violation_check'],
+		['AccidentConfirm', 'efine_accident_confirm']
+	];
+	// 상품 12종은 각각 request/get 쌍이고, 요청 본문에는 간편인증 입력과 숫자만 남긴 주민등록번호가 실린다.
+	for (const [name, key] of units) {
+		assert.ok(EFINE_BUNDLE_PRODUCTS.includes(key), key);
+		await client['requestEfine' + name](base);
+		const sent = requests[requests.length - 1];
+		assert.ok(sent.url.endsWith('/rest/req_' + key), key);
+		assert.equal(sent.body.get('rrn'), '9001011234567');
+		assert.equal(sent.body.get('name'), '홍길동');
+		assert.equal(sent.body.get('products'), null);
+		await client['getEfine' + name](txId);
+		assert.ok(requests[requests.length - 1].url.endsWith('/rest/get_' + key), key);
+	}
+
+	// 주민등록번호는 13자리 또는 뒤 7자리만 받는다.
+	await client.requestEfinePenaltyPoints({ ...base, rrn: '1234567' });
+	assert.equal(requests[requests.length - 1].body.get('rrn'), '1234567');
+	assert.throws(() => client.requestEfinePenaltyPoints({ ...base, rrn: '12345' }), /rrn/);
+	assert.throws(() => client.requestEfinePenaltyPoints({ name: '홍길동', birthDate: '19900101', phone: '01011112222', authProvider: 'kakao' }), /rrn/);
+
+	// 통합조회는 고른 상품만 실행한다.
+	await client.requestEfineBundle({ ...base, products: ['efine_penalty_points', 'efine_fine_unpaid'] });
+	const bundle = requests[requests.length - 1];
+	assert.ok(bundle.url.endsWith('/rest/req_efine_bundle'));
+	assert.equal(bundle.body.get('products'), 'efine_penalty_points,efine_fine_unpaid');
+	assert.equal(bundle.body.get('rrn'), '9001011234567');
+	await client.getEfineBundle(txId);
+	assert.ok(requests[requests.length - 1].url.endsWith('/rest/get_efine_bundle'));
+	assert.throws(() => client.requestEfineBundle(base), /products/);
+	assert.throws(() => client.requestEfineBundle({ ...base, products: ['personal_income'] }), /unsupported key/);
+	assert.throws(() => client.getEfineBundle('G'.repeat(32)), /transactionId/);
 });
 
 test('implements Hometax certificate issuance contracts', async () => {

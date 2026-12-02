@@ -987,6 +987,23 @@ export const HOMETAX_BIZ_BUNDLE_PRODUCTS: readonly [
 export type AuthProvider = typeof AUTH_PROVIDERS[number];
 
 /** 간편인증 기반 조회 상품(재직·소득·연금·면허·건강검진 등)의 공통 입력. */
+/** 경찰청 교통민원 통합조회에서 고를 수 있는 상품 키. 상품당 60P, 승인 한 번으로 고른 만큼 읽는다. */
+export const EFINE_BUNDLE_PRODUCTS: readonly [
+	'efine_license_info', 'efine_penalty_points', 'efine_license_suspension', 'efine_license_incapacity',
+	'efine_international_license', 'efine_muin_list', 'efine_fine_unpaid', 'efine_fine_paid',
+	'efine_penalty_unpaid', 'efine_penalty_paid', 'efine_violation_check', 'efine_accident_confirm'
+];
+export type EfineBundleProduct = typeof EFINE_BUNDLE_PRODUCTS[number];
+/** 경찰청 교통민원 조회 입력. 간편인증에도 본인 주민등록번호(13자리 또는 뒤 7자리)가 필요하다. */
+export interface RequestEfineInput extends DataRequestInput {
+	rrn: string;
+}
+/** 교통민원 통합조회 입력. `products` 로 조회할 상품 키를 고른다. */
+export interface RequestEfineBundleInput extends RequestEfineInput {
+	products: EfineBundleProduct[] | string;
+}
+/** 교통민원 조회 결과 본문. 목록 상품은 `총건수`·`내역`(과태료·범칙금·단속은 `사업자차량` 포함), 면허 상품은 항목별 값을 담는다. 통합조회는 고른 상품의 섹션만 온다. */
+export type EfineResultPayload = Record<string, unknown>;
 export interface DataRequestInput {
 	name: string;
 	birthDate: string;
@@ -1993,6 +2010,32 @@ export class ApickClient {
 	getNpsBundle(transactionId: string): Promise<ApickResult<DataRequestResult<NpsBundleResultPayload>>>;
 	requestHometaxBundle(input: RequestHometaxBundleInput): Promise<ApickResult<DataRequestAcceptedData>>;
 	getHometaxBundle(transactionId: string): Promise<ApickResult<DataRequestResult<HometaxBundleResultPayload>>>;
+	requestEfineLicenseInfo(input: RequestEfineInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getEfineLicenseInfo(transactionId: string): Promise<ApickResult<DataRequestResult<EfineResultPayload>>>;
+	requestEfinePenaltyPoints(input: RequestEfineInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getEfinePenaltyPoints(transactionId: string): Promise<ApickResult<DataRequestResult<EfineResultPayload>>>;
+	requestEfineLicenseSuspension(input: RequestEfineInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getEfineLicenseSuspension(transactionId: string): Promise<ApickResult<DataRequestResult<EfineResultPayload>>>;
+	requestEfineLicenseIncapacity(input: RequestEfineInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getEfineLicenseIncapacity(transactionId: string): Promise<ApickResult<DataRequestResult<EfineResultPayload>>>;
+	requestEfineInternationalLicense(input: RequestEfineInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getEfineInternationalLicense(transactionId: string): Promise<ApickResult<DataRequestResult<EfineResultPayload>>>;
+	requestEfineMuinList(input: RequestEfineInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getEfineMuinList(transactionId: string): Promise<ApickResult<DataRequestResult<EfineResultPayload>>>;
+	requestEfineFineUnpaid(input: RequestEfineInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getEfineFineUnpaid(transactionId: string): Promise<ApickResult<DataRequestResult<EfineResultPayload>>>;
+	requestEfineFinePaid(input: RequestEfineInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getEfineFinePaid(transactionId: string): Promise<ApickResult<DataRequestResult<EfineResultPayload>>>;
+	requestEfinePenaltyUnpaid(input: RequestEfineInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getEfinePenaltyUnpaid(transactionId: string): Promise<ApickResult<DataRequestResult<EfineResultPayload>>>;
+	requestEfinePenaltyPaid(input: RequestEfineInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getEfinePenaltyPaid(transactionId: string): Promise<ApickResult<DataRequestResult<EfineResultPayload>>>;
+	requestEfineViolationCheck(input: RequestEfineInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getEfineViolationCheck(transactionId: string): Promise<ApickResult<DataRequestResult<EfineResultPayload>>>;
+	requestEfineAccidentConfirm(input: RequestEfineInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getEfineAccidentConfirm(transactionId: string): Promise<ApickResult<DataRequestResult<EfineResultPayload>>>;
+	requestEfineBundle(input: RequestEfineBundleInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getEfineBundle(transactionId: string): Promise<ApickResult<DataRequestResult<EfineResultPayload>>>;
 	requestHometaxBizBundle(input: RequestHometaxBizBundleInput): Promise<ApickResult<DataRequestAcceptedData>>;
 	getHometaxBizBundle(transactionId: string): Promise<ApickResult<DataRequestResult<HometaxBizBundleResultPayload>>>;
 	requestEmploymentInsuranceBurden(input: RequestEmploymentInsuranceBurdenInput): Promise<ApickResult<DataRequestAcceptedData>>;

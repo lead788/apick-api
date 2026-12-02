@@ -1,3 +1,12 @@
+## 6.26.0 (2026-12-02)
+
+- 경찰청 교통민원 조회 13종을 추가했습니다. 본인 간편인증에 본인 주민등록번호 `rrn`(13자리 또는 뒤 7자리)이 더 필요하며 서버는 암호화해 보관하고 응답에 싣지 않습니다. `requestEfineLicenseInfo`·`PenaltyPoints`·`LicenseSuspension`·`LicenseIncapacity`·`InternationalLicense`·`MuinList`·`FineUnpaid`·`FinePaid`·`PenaltyUnpaid`·`PenaltyPaid`·`ViolationCheck`·`AccidentConfirm` 와 짝이 되는 `getEfine*` (상품당 60P), 그리고 승인 한 번으로 고른 상품만 실행하는 `requestEfineBundle` / `getEfineBundle` 입니다.
+- `EFINE_BUNDLE_PRODUCTS`(12) 와 타입 `RequestEfineInput`·`RequestEfineBundleInput`·`EfineBundleProduct`·`EfineResultPayload` 를 추가했습니다. 기존 메서드는 그대로입니다.
+- `vehicleModelInfo` 응답의 `차량.보증`에 부품별 보증(`일반부품`·`파워트레인`·`전동화부품`·`고전압배터리`)과 `기준일` 이 더해집니다. 기존 키(`기간`·`거리`·`정비주기`)는 그대로이며 SDK 코드 변경은 없습니다.
+- Added 13 police traffic civil-service products. They need your own resident registration number `rrn` (13 digits or the last 7) in addition to the simple-auth fields; the server stores it encrypted and never returns it. `requestEfineLicenseInfo`, `PenaltyPoints`, `LicenseSuspension`, `LicenseIncapacity`, `InternationalLicense`, `MuinList`, `FineUnpaid`, `FinePaid`, `PenaltyUnpaid`, `PenaltyPaid`, `ViolationCheck` and `AccidentConfirm` each pair with a `getEfine*` method (60P per product), plus `requestEfineBundle` / `getEfineBundle`, which runs only the products you pick under one approval.
+- Added `EFINE_BUNDLE_PRODUCTS` (12) and the `RequestEfineInput`, `RequestEfineBundleInput`, `EfineBundleProduct` and `EfineResultPayload` types. Existing methods are unchanged.
+- The `차량.보증` block of `vehicleModelInfo` responses now carries per-part warranty (`일반부품`, `파워트레인`, `전동화부품`, `고전압배터리`) and `기준일`. Existing keys (`기간`, `거리`, `정비주기`) are unchanged and no SDK code changed.
+
 ## 6.25.0 (2026-12-01)
 
 - 법원 경매 목록 검색 `courtAuctionSearch(options)` 를 추가했습니다(`POST /rest/court_auction_search`, 호출 1회 40P). 법원(`court`)·용도(`kind`)·시도(`sido`)·시군구(`sigungu`)·매각기일(`saleDateFrom`·`saleDateTo`)·최저매각가격(`minPriceFrom`·`minPriceTo`)·`status`·`page`·`pageSize` 조건은 모두 선택이며, 한 번에 최대 100건을 매각기일 순으로 받습니다. 조건에 맞는 물건이 없어도 정상 조회로 과금되고 잘못된 조건은 과금 없이 `data.error` 로 옵니다.

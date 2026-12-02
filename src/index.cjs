@@ -42,6 +42,13 @@ const HOMETAX_BIZ_BUNDLE_PRODUCTS = Object.freeze([
 	'etax_stats', 'etax_client_list', 'etax_item_list', 'etax_status'
 ]);
 const HOMETAX_BIZ_BUNDLE_PRODUCT_SET = new Set(HOMETAX_BIZ_BUNDLE_PRODUCTS);
+// 경찰청 교통민원 통합조회에서 고를 수 있는 상품 키. 승인 한 번으로 본인 명의 화면을 고른 만큼 읽는다(상품당 60P).
+const EFINE_BUNDLE_PRODUCTS = Object.freeze([
+	'efine_license_info', 'efine_penalty_points', 'efine_license_suspension', 'efine_license_incapacity',
+	'efine_international_license', 'efine_muin_list', 'efine_fine_unpaid', 'efine_fine_paid',
+	'efine_penalty_unpaid', 'efine_penalty_paid', 'efine_violation_check', 'efine_accident_confirm'
+]);
+const EFINE_BUNDLE_PRODUCT_SET = new Set(EFINE_BUNDLE_PRODUCTS);
 
 const SERVICE_DEFINITIONS = Object.freeze({
 	businessDetails: { endpoint: '/rest/biz_detail', timeoutMs: 50_000, output: 'json' },
@@ -203,6 +210,19 @@ const SERVICE_DEFINITIONS = Object.freeze({
 	requestNpsBundle: { endpoint: '/rest/req_nps_bundle', timeoutMs: 35_000, output: 'json' },
 	requestHometaxBundle: { endpoint: '/rest/req_hometax_bundle', timeoutMs: 60_000, output: 'json' },
 	requestHometaxBizBundle: { endpoint: '/rest/req_hometax_biz_bundle', timeoutMs: 60_000, output: 'json' },
+	requestEfineLicenseInfo: { endpoint: '/rest/req_efine_license_info', timeoutMs: 35_000, output: 'json' },
+	requestEfinePenaltyPoints: { endpoint: '/rest/req_efine_penalty_points', timeoutMs: 35_000, output: 'json' },
+	requestEfineLicenseSuspension: { endpoint: '/rest/req_efine_license_suspension', timeoutMs: 35_000, output: 'json' },
+	requestEfineLicenseIncapacity: { endpoint: '/rest/req_efine_license_incapacity', timeoutMs: 35_000, output: 'json' },
+	requestEfineInternationalLicense: { endpoint: '/rest/req_efine_international_license', timeoutMs: 35_000, output: 'json' },
+	requestEfineMuinList: { endpoint: '/rest/req_efine_muin_list', timeoutMs: 35_000, output: 'json' },
+	requestEfineFineUnpaid: { endpoint: '/rest/req_efine_fine_unpaid', timeoutMs: 35_000, output: 'json' },
+	requestEfineFinePaid: { endpoint: '/rest/req_efine_fine_paid', timeoutMs: 35_000, output: 'json' },
+	requestEfinePenaltyUnpaid: { endpoint: '/rest/req_efine_penalty_unpaid', timeoutMs: 35_000, output: 'json' },
+	requestEfinePenaltyPaid: { endpoint: '/rest/req_efine_penalty_paid', timeoutMs: 35_000, output: 'json' },
+	requestEfineViolationCheck: { endpoint: '/rest/req_efine_violation_check', timeoutMs: 35_000, output: 'json' },
+	requestEfineAccidentConfirm: { endpoint: '/rest/req_efine_accident_confirm', timeoutMs: 35_000, output: 'json' },
+	requestEfineBundle: { endpoint: '/rest/req_efine_bundle', timeoutMs: 60_000, output: 'json' },
 	requestEmploymentInsuranceBurden: { endpoint: '/rest/req_employment_insurance_burden', timeoutMs: 35_000, output: 'json' },
 	requestGwangjuWaterBill: { endpoint: '/rest/req_gwangju_water_bill', timeoutMs: 35_000, output: 'json' },
 	requestTechCertVerify: { endpoint: '/rest/req_tech_cert_verify', timeoutMs: 35_000, output: 'json' },
@@ -676,6 +696,16 @@ function bundleOptionsInput(input, keys, allowCertificate) {
 }
 
 const NPS_BUNDLE_OPTIONS = Object.freeze(['from', 'to', 'years']);
+// 경찰청 교통민원 조회 입력. 간편인증에도 본인 주민등록번호가 필요하다(13자리 또는 뒤 7자리, 숫자만).
+// 서버는 암호화해 보관하고 응답에는 싣지 않는다.
+function efineRequestInput(input) {
+	const config = input || {};
+	const payload = dataRequestInput(config);
+	const digits = String(config.rrn === undefined || config.rrn === null ? '' : config.rrn).replace(/[^0-9]/g, '');
+	if (digits.length !== 13 && digits.length !== 7) throw new TypeError('rrn must be 13 digits or the last 7 digits of your resident registration number.');
+	payload.rrn = digits;
+	return payload;
+}
 // 개인 국세 통합 조회. 소득·신고·납부는 연수 입력을, 증명은 발급 조건을 받는다.
 const HOMETAX_BUNDLE_OPTIONS = Object.freeze([
 	'incomeYears', 'years', 'year', 'use_purpose', 'submit_to', 'delivery', 'format',
@@ -2483,6 +2513,116 @@ class ApickClient {
 		return this._call('requestHometaxBizBundle', { transactionId: normalizeTransactionId(transactionId) }, null, { endpoint: '/rest/get_hometax_biz_bundle' });
 	}
 
+	// 경찰청 교통민원 본인 조회 12종과 통합 묶음. 간편인증 승인 한 번으로 운전면허·벌점·단속·과태료·범칙금을 읽는다.
+
+	requestEfineLicenseInfo(input) {
+		return this._call('requestEfineLicenseInfo', efineRequestInput(input));
+	}
+
+	getEfineLicenseInfo(transactionId) {
+		return this._call('requestEfineLicenseInfo', { transactionId: normalizeTransactionId(transactionId) }, null, { endpoint: '/rest/get_efine_license_info' });
+	}
+
+	requestEfinePenaltyPoints(input) {
+		return this._call('requestEfinePenaltyPoints', efineRequestInput(input));
+	}
+
+	getEfinePenaltyPoints(transactionId) {
+		return this._call('requestEfinePenaltyPoints', { transactionId: normalizeTransactionId(transactionId) }, null, { endpoint: '/rest/get_efine_penalty_points' });
+	}
+
+	requestEfineLicenseSuspension(input) {
+		return this._call('requestEfineLicenseSuspension', efineRequestInput(input));
+	}
+
+	getEfineLicenseSuspension(transactionId) {
+		return this._call('requestEfineLicenseSuspension', { transactionId: normalizeTransactionId(transactionId) }, null, { endpoint: '/rest/get_efine_license_suspension' });
+	}
+
+	requestEfineLicenseIncapacity(input) {
+		return this._call('requestEfineLicenseIncapacity', efineRequestInput(input));
+	}
+
+	getEfineLicenseIncapacity(transactionId) {
+		return this._call('requestEfineLicenseIncapacity', { transactionId: normalizeTransactionId(transactionId) }, null, { endpoint: '/rest/get_efine_license_incapacity' });
+	}
+
+	requestEfineInternationalLicense(input) {
+		return this._call('requestEfineInternationalLicense', efineRequestInput(input));
+	}
+
+	getEfineInternationalLicense(transactionId) {
+		return this._call('requestEfineInternationalLicense', { transactionId: normalizeTransactionId(transactionId) }, null, { endpoint: '/rest/get_efine_international_license' });
+	}
+
+	requestEfineMuinList(input) {
+		return this._call('requestEfineMuinList', efineRequestInput(input));
+	}
+
+	getEfineMuinList(transactionId) {
+		return this._call('requestEfineMuinList', { transactionId: normalizeTransactionId(transactionId) }, null, { endpoint: '/rest/get_efine_muin_list' });
+	}
+
+	requestEfineFineUnpaid(input) {
+		return this._call('requestEfineFineUnpaid', efineRequestInput(input));
+	}
+
+	getEfineFineUnpaid(transactionId) {
+		return this._call('requestEfineFineUnpaid', { transactionId: normalizeTransactionId(transactionId) }, null, { endpoint: '/rest/get_efine_fine_unpaid' });
+	}
+
+	requestEfineFinePaid(input) {
+		return this._call('requestEfineFinePaid', efineRequestInput(input));
+	}
+
+	getEfineFinePaid(transactionId) {
+		return this._call('requestEfineFinePaid', { transactionId: normalizeTransactionId(transactionId) }, null, { endpoint: '/rest/get_efine_fine_paid' });
+	}
+
+	requestEfinePenaltyUnpaid(input) {
+		return this._call('requestEfinePenaltyUnpaid', efineRequestInput(input));
+	}
+
+	getEfinePenaltyUnpaid(transactionId) {
+		return this._call('requestEfinePenaltyUnpaid', { transactionId: normalizeTransactionId(transactionId) }, null, { endpoint: '/rest/get_efine_penalty_unpaid' });
+	}
+
+	requestEfinePenaltyPaid(input) {
+		return this._call('requestEfinePenaltyPaid', efineRequestInput(input));
+	}
+
+	getEfinePenaltyPaid(transactionId) {
+		return this._call('requestEfinePenaltyPaid', { transactionId: normalizeTransactionId(transactionId) }, null, { endpoint: '/rest/get_efine_penalty_paid' });
+	}
+
+	requestEfineViolationCheck(input) {
+		return this._call('requestEfineViolationCheck', efineRequestInput(input));
+	}
+
+	getEfineViolationCheck(transactionId) {
+		return this._call('requestEfineViolationCheck', { transactionId: normalizeTransactionId(transactionId) }, null, { endpoint: '/rest/get_efine_violation_check' });
+	}
+
+	requestEfineAccidentConfirm(input) {
+		return this._call('requestEfineAccidentConfirm', efineRequestInput(input));
+	}
+
+	getEfineAccidentConfirm(transactionId) {
+		return this._call('requestEfineAccidentConfirm', { transactionId: normalizeTransactionId(transactionId) }, null, { endpoint: '/rest/get_efine_accident_confirm' });
+	}
+
+	// 교통민원 통합조회. 한 번의 인증으로 고른 상품만 실행하고, 단가는 고른 상품의 합으로 정해진다.
+	requestEfineBundle(input) {
+		const config = input || {};
+		const payload = efineRequestInput(config);
+		payload.products = bundleProductsInput(config.products, EFINE_BUNDLE_PRODUCT_SET);
+		return this._call('requestEfineBundle', payload);
+	}
+
+	getEfineBundle(transactionId) {
+		return this._call('requestEfineBundle', { transactionId: normalizeTransactionId(transactionId) }, null, { endpoint: '/rest/get_efine_bundle' });
+	}
+
 	// 정부24 간편인증 조회 12종(2026-11-21): 접수(request*) 뒤 결과 조회(get*)로 폴링한다.
 	requestEmploymentInsuranceBurden(input) {
 		const payload = dataRequestInput(input);
@@ -2727,6 +2867,7 @@ module.exports = {
 	GOV24_BUNDLE_PRODUCTS,
 	NPS_BUNDLE_PRODUCTS,
 	HOMETAX_BUNDLE_PRODUCTS,
+	EFINE_BUNDLE_PRODUCTS,
 	HOMETAX_BIZ_BUNDLE_PRODUCTS,
 	SKILL_CATEGORIES,
 	SKILL_SORTS,

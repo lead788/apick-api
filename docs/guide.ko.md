@@ -312,6 +312,8 @@ try {
 
 한 번의 간편인증으로 여러 조회를 처리하는 묶음 상품도 있습니다. 국민연금 통합 `requestNpsBundle()`은 가입내역·소득공제용 납부확인서·경력이력을 항상 함께 조회하고(`from`/`to` 또는 `years`), 개인 국세 통합 `requestHometaxBundle()`은 `HOMETAX_BUNDLE_PRODUCTS`(9개) 중 `products`로 고른 조회만 실행합니다. 사업자 국세 통합 `requestHometaxBizBundle()`은 `HOMETAX_BIZ_BUNDLE_PRODUCTS`(15개)를 고른 만큼 실행하며, 대표자 본인 확인을 위해 `bind_id` 또는 `agreed: true`가 필요합니다. 과금은 고른 상품 단가의 합(국민연금은 묶음 단가)이고 모두 실패하면 과금되지 않습니다.
 
+경찰청 교통민원 조회 13종(`requestEfine*`/`getEfine*`)은 본인 간편인증에 본인 주민등록번호(`rrn`, 13자리 또는 뒤 7자리)가 더 필요합니다. `requestEfineBundle()` 은 `EFINE_BUNDLE_PRODUCTS` 12개 중 `products` 로 고른 상품만 승인 한 번으로 실행하며 상품당 60P입니다. 서버는 `rrn` 을 암호화해 보관하고 응답에는 싣지 않습니다.
+
 ```js
 const nps = await client.requestNpsBundle({
   name: '홍길동', birthDate: '19900101', phone: '01011112222', authProvider: 'kakao', years: 5

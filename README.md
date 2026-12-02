@@ -173,6 +173,19 @@ Leave the allowed-IP list blank for unrestricted access. To restrict access, reg
 | `requestNpsBundle(input)` / `getNpsBundle(transactionId)` | 국민연금 통합 조회 / National pension bundle | JSON |
 | `requestHometaxBundle(input)` / `getHometaxBundle(transactionId)` | 개인 국세 통합 조회 / Personal tax bundle | JSON·PDF |
 | `requestHometaxBizBundle(input)` / `getHometaxBizBundle(transactionId)` | 사업자 국세 통합 조회 / Business tax bundle | JSON·PDF |
+| `requestEfineBundle(input)` / `getEfineBundle(transactionId)` | 교통민원 통합 조회(`products` 로 고른 상품만 실행) / Traffic civil-service bundle | JSON |
+| `requestEfineLicenseInfo(input)` / `getEfineLicenseInfo(transactionId)` | 운전면허 보유·상태 / Driver's licence status (`rrn` 필수) | JSON |
+| `requestEfinePenaltyPoints(input)` / `getEfinePenaltyPoints(transactionId)` | 운전면허 벌점·누산점수 / Penalty points (`rrn` 필수) | JSON |
+| `requestEfineLicenseSuspension(input)` / `getEfineLicenseSuspension(transactionId)` | 운전면허 정지기간 / Suspension period (`rrn` 필수) | JSON |
+| `requestEfineLicenseIncapacity(input)` / `getEfineLicenseIncapacity(transactionId)` | 운전면허 결격기간 / Disqualification period (`rrn` 필수) | JSON |
+| `requestEfineInternationalLicense(input)` / `getEfineInternationalLicense(transactionId)` | 국제운전면허 발급 / International licence (`rrn` 필수) | JSON |
+| `requestEfineMuinList(input)` / `getEfineMuinList(transactionId)` | 무인단속내역 / Automated enforcement records (`rrn` 필수) | JSON |
+| `requestEfineFineUnpaid(input)` / `getEfineFineUnpaid(transactionId)` | 미납 과태료 / Unpaid fines (`rrn` 필수) | JSON |
+| `requestEfineFinePaid(input)` / `getEfineFinePaid(transactionId)` | 기납 과태료 / Paid fines (`rrn` 필수) | JSON |
+| `requestEfinePenaltyUnpaid(input)` / `getEfinePenaltyUnpaid(transactionId)` | 미납 범칙금 / Unpaid penalties (`rrn` 필수) | JSON |
+| `requestEfinePenaltyPaid(input)` / `getEfinePenaltyPaid(transactionId)` | 기납 범칙금 / Paid penalties (`rrn` 필수) | JSON |
+| `requestEfineViolationCheck(input)` / `getEfineViolationCheck(transactionId)` | 위반 사실확인 요청 / Violation confirmation requests (`rrn` 필수) | JSON |
+| `requestEfineAccidentConfirm(input)` / `getEfineAccidentConfirm(transactionId)` | 교통사고 사실확인원 대상 / Accident confirmation cases (`rrn` 필수) | JSON |
 | `requestEmploymentInsuranceBurden(input)` / `getEmploymentInsuranceBurden(transactionId)` | 고용·산재보험 사업장별 보험료 부담 조회 / Employment & accident insurance premium burden | JSON |
 | `requestGwangjuWaterBill(input)` / `getGwangjuWaterBill(transactionId)` | 광주 상수도 요금 조회 / Gwangju water bill | JSON |
 | `requestTechCertVerify(input)` / `getTechCertVerify(transactionId)` | 자격증 진위확인 / Technical certificate verification | JSON |
@@ -511,7 +524,19 @@ const business = await apick.requestHometaxBizBundle({
 const income = await pollDataResult(id => apick.getHometaxBundle(id), personal);
 ```
 
-`NPS_BUNDLE_PRODUCTS`(3) · `HOMETAX_BUNDLE_PRODUCTS`(9) · `HOMETAX_BIZ_BUNDLE_PRODUCTS`(15) 가 각 묶음에서 고를 수 있는 키입니다. `/ `NPS_BUNDLE_PRODUCTS`, `HOMETAX_BUNDLE_PRODUCTS` and `HOMETAX_BIZ_BUNDLE_PRODUCTS` list the selectable keys per bundle.
+`NPS_BUNDLE_PRODUCTS`(3) · `HOMETAX_BUNDLE_PRODUCTS`(9) · `HOMETAX_BIZ_BUNDLE_PRODUCTS`(15) 가 각 묶음에서 고를 수 있는 키입니다.
+
+경찰청 교통민원 조회(운전면허·벌점·정지·결격·국제면허, 무인단속·과태료·범칙금·사실확인)는 본인 간편인증에 **본인 주민등록번호(`rrn`, 13자리 또는 뒤 7자리)** 가 더 필요합니다. 서버는 암호화해 보관하고 응답에는 싣지 않습니다. 상품당 60P이고 `requestEfineBundle()` 은 `EFINE_BUNDLE_PRODUCTS`(12) 중 `products` 로 고른 상품만 승인 한 번으로 실행합니다.
+Police traffic civil-service lookups (licence status, penalty points, suspension, disqualification, international licence, automated enforcement, fines and penalties, violation confirmations) need your own resident registration number (`rrn`, 13 digits or the last 7) in addition to the simple-auth fields; it is stored encrypted and never returned. Each product costs 60P, and `requestEfineBundle()` runs only the products named in `products` from `EFINE_BUNDLE_PRODUCTS` (12) under a single approval.
+
+```js
+const traffic = await apick.requestEfineBundle({
+  name: '홍길동', birthDate: '19900101', phone: '01012345678', authProvider: 'kakao',
+  rrn: '9001011234567',
+  products: ['efine_penalty_points', 'efine_fine_unpaid', 'efine_muin_list']
+});
+const result = await pollDataResult(id => apick.getEfineBundle(id), traffic);
+``` `/ `NPS_BUNDLE_PRODUCTS`, `HOMETAX_BUNDLE_PRODUCTS` and `HOMETAX_BIZ_BUNDLE_PRODUCTS` list the selectable keys per bundle.
 
 ### 공동인증서로 인증 / Certificate authentication
 

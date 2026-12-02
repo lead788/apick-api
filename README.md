@@ -99,6 +99,12 @@ Leave the allowed-IP list blank for unrestricted access. To restrict access, reg
 | `linkedinJob(url)` | 링크드인 채용공고 / LinkedIn job posting | JSON |
 | `courtAuction(caseNo, court)` | 법원 경매사건 조회 / Court auction case | JSON |
 | `courtAuctionSearch(options)` | 법원 경매 목록 검색 / Court auction item search | JSON |
+| `courtAuctionChanges(options)` | 법원 경매 신규·변경 피드 / Court auction new & changed feed | JSON |
+| `courtAuctionPhotos(options)` | 법원 경매 물건 사진 / Court auction item photos | JSON |
+| `courtAuctionDocs(options)` | 법원 경매 문서(매각물건명세서·현황조사서) / Court auction documents | JSON |
+| `courtAuctionDocsStatus(jobId)` | 문서 작업 상태 / Document job status | JSON |
+| `courtAuctionJob(jobId)` | 사진·문서 작업 상태 / Photo & document job status | JSON |
+| `courtAuctionJobFile(jobId, options)` | 사진·문서 파일 내려받기 / Photo & document file download | Binary |
 | `bidNotice(options)` | 입찰 공고 분석 / Bid notice analytics | JSON |
 | `bidAward(options)` | 낙찰 경쟁 분석 / Bid award analytics | JSON |
 | `dartDisclosure(options)` | 공시 이벤트 분석 / Disclosure event analytics | JSON |
@@ -633,6 +639,23 @@ for (const item of result.data.items) console.log(item.caseNo, item.address, ite
 ```
 
 Court auction item search `courtAuctionSearch(options)` finds upcoming auction items by court, property kind, region, sale date and minimum bid price, without a case number. All conditions are optional; one call returns up to 100 items (`pageSize`) ordered by sale date. It costs 40P per call, an empty result (`total` 0) is still a billed lookup, and invalid conditions return `data.error` without charge. Pass an item's `caseNo` and `courtCode` to `courtAuction(caseNo, court)` for case details, documents and sale results. The list is refreshed daily; `synced_at` is the last refresh time.
+
+법원 경매 신규·변경 피드 `courtAuctionChanges(options)` 는 `since`(ISO 시각) 이후 새로 올라오거나 매각기일·최저매각가격·매각결과가 바뀐 물건만 기록 순서로 받습니다(호출 1회 60P, 한 번에 최대 500건). 응답의 `next_cursor` 를 다음 호출의 `nextCursor` 로 보내면 같은 변경을 두 번 받거나 빠뜨리지 않습니다. 변경이 없어도 정상 조회로 과금되며, 매각·유찰 결과는 매각기일 다음날부터 최대 7일 동안만 제공되므로 하루에 한 번 이상 받는 것을 권합니다.
+
+`courtAuctionPhotos(options)` 는 물건 사진을 전 장 원본 그대로 받습니다(호출 1회 20P, 장수와 무관). 처음 요청하는 물건은 HTTP 202 와 `data.job_id` 를 돌려주므로 `courtAuctionJob(jobId)` 로 `status` 가 `ready` 가 될 때까지 확인한 뒤 `courtAuctionJobFile(jobId, { seq })` 로 파일을 받습니다. `courtAuctionDocs(options)` 는 매각물건명세서(이미지로 만든 PDF·쪽 이미지)와 현황조사서(JSON)를 호출 1회 120P 로 받습니다. 문서는 매각기일이 임박했을 때만 공개되어, 공개 전이면 과금 없이 `COURT_AUCTION_NOT_PUBLISHED` 와 공개 시작일(`publish_from`)이 옵니다. 감정평가서·배당내역·전입세대는 제공하지 않습니다. 응답의 `data.source` 문구를 이용 화면에 함께 표시해 주세요.
+
+```js
+let job = (await client.courtAuctionDocs({ court: '서울중앙지방법원', caseNo: '2025타경12345', itemNo: 1 })).data;
+while (job.status === 'preparing') {
+  await new Promise((resolve) => setTimeout(resolve, 5000));
+  job = (await client.courtAuctionJob(job.job_id)).data;
+}
+const pdf = await client.courtAuctionJobFile(job.job_id, { kind: 'pdf' }); // ApickBinaryResult
+```
+
+Court auction new & changed feed `courtAuctionChanges(options)` returns only items that are new or changed since `since` (an ISO time), in change order (60P per call, up to 500 per call). Send the response's `next_cursor` as `nextCursor` to continue without duplicates or gaps. An empty result is still a billed lookup, and sale results are available only for 7 days after the sale date, so fetch at least once a day.
+
+`courtAuctionPhotos(options)` returns every photo of an item at original resolution (20P per call regardless of the number of photos). A first request answers HTTP 202 with `data.job_id`; poll `courtAuctionJob(jobId)` until `status` is `ready`, then download with `courtAuctionJobFile(jobId, { seq })`. `courtAuctionDocs(options)` returns the sale specification (a PDF built from page images, plus the page images) and the site investigation report (JSON) for 120P per call. Documents are published only shortly before the sale date; before that the call fails without a charge with `COURT_AUCTION_NOT_PUBLISHED` and the date it opens (`publish_from`). Appraisal reports, distribution schedules and move-in records are not provided. Please display the `data.source` text wherever you show the results.
 
 등기·증명서 발급확인 `registryDocVerify(issueNo, options)` 는 증명서에 인쇄된 발급확인번호 12자리(하이픈·공백 허용)와 문서 종류 `options.kind`(`realestate` 기본, `corporate`, `movable`)를 받습니다. 응답은 `verified`·`status`·`message`·`document`·`issued_date`·`registry_office` 이며 증명서 원문은 포함되지 않습니다. 발급일로부터 3개월 이내 발급분만 확인됩니다.
 `registryDocVerify(issueNo, options)` verifies the 12-character verification number printed on an issued registration certificate (hyphens and spaces are accepted); `options.kind` selects `realestate` (default), `corporate` or `movable`. The result carries `verified`, `status`, `message`, `document`, `issued_date` and `registry_office` — never the certificate itself — and only certificates issued within the last three months can be verified.

@@ -1,3 +1,12 @@
+## 6.27.0 (2026-12-02)
+
+- 법원 경매 신규·변경 피드 `courtAuctionChanges(options)`(`POST /rest/court_auction_changes`, 호출 1회 60P)를 추가했습니다. `since`·`nextCursor`·`limit`(≤500)·`court`·`kind`·`changeType` 조건이며, `next_cursor` 로 같은 변경을 두 번 받거나 빠뜨리지 않고 이어 받습니다. 변경이 없어도 정상 조회로 과금되고, 잘못된 조건은 과금 없이 `data.error` 로 옵니다.
+- 법원 경매 물건 사진 `courtAuctionPhotos(options)`(호출 1회 20P, 전 장 원본)와 문서 `courtAuctionDocs(options)`(호출 1회 120P: 매각물건명세서는 이미지로 만든 PDF·쪽 이미지, 현황조사서는 JSON)를 추가했습니다. 준비 중이면 HTTP 202 와 `job_id` 를 주며, `courtAuctionJob(jobId)`·`courtAuctionDocsStatus(jobId)` 로 상태를 확인하고 `courtAuctionJobFile(jobId, { seq, kind })` 로 파일을 받습니다. 문서는 매각기일이 임박했을 때만 공개되어 공개 전이면 과금 없이 `COURT_AUCTION_NOT_PUBLISHED` 와 `publish_from` 이 옵니다. 감정평가서·배당내역·전입세대는 제공하지 않습니다.
+- 타입 `CourtAuctionChangesOptions`·`CourtAuctionChanges`·`CourtAuctionChange`·`CourtAuctionFileOptions`·`CourtAuctionDocsOptions`·`CourtAuctionFileJob`·`CourtAuctionFileEntry` 를 추가했습니다.
+- Added `courtAuctionChanges(options)` for `POST /rest/court_auction_changes` (60P per call): items that are new or changed since a time, continued without duplicates or gaps through `next_cursor`. An empty result is still billed; invalid conditions return `data.error` without a charge.
+- Added court auction item photos `courtAuctionPhotos(options)` (20P per call, all photos at original resolution) and documents `courtAuctionDocs(options)` (120P per call: the sale specification as a PDF built from page images plus the images, and the site investigation report as JSON). A first request answers HTTP 202 with a `job_id`; check it with `courtAuctionJob(jobId)` or `courtAuctionDocsStatus(jobId)` and download with `courtAuctionJobFile(jobId, { seq, kind })`. Documents are published only shortly before the sale date; before that the call fails without a charge with `COURT_AUCTION_NOT_PUBLISHED` and `publish_from`. Appraisal reports, distribution schedules and move-in records are not provided.
+- Added the matching TypeScript types.
+
 ## 6.26.0 (2026-12-02)
 
 - 경찰청 교통민원 조회 13종을 추가했습니다. 본인 간편인증에 본인 주민등록번호 `rrn`(13자리 또는 뒤 7자리)이 더 필요하며 서버는 암호화해 보관하고 응답에 싣지 않습니다. `requestEfineLicenseInfo`·`PenaltyPoints`·`LicenseSuspension`·`LicenseIncapacity`·`InternationalLicense`·`MuinList`·`FineUnpaid`·`FinePaid`·`PenaltyUnpaid`·`PenaltyPaid`·`ViolationCheck`·`AccidentConfirm` 와 짝이 되는 `getEfine*` (상품당 60P), 그리고 승인 한 번으로 고른 상품만 실행하는 `requestEfineBundle` / `getEfineBundle` 입니다.

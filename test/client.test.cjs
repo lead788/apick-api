@@ -59,7 +59,7 @@ test('vehicleCatalog sends brand-only and paging filters and validates limits be
 });
 
 test('exports a focused catalog of 183 named services', () => {
-	assert.equal(Object.keys(SERVICES).length, 183);
+	assert.equal(Object.keys(SERVICES).length, 189);
 	for (const name of Object.keys(SERVICES)) {
 		assert.equal(typeof ApickClient.prototype[name], 'function');
 		assert.match(SERVICES[name].endpoint, /^\/rest\//);
@@ -1455,4 +1455,51 @@ test('courtAuctionSearch sends only the conditions given and validates them befo
 	assert.throws(() => client.courtAuctionSearch({ page: 0 }), /page/);
 	assert.throws(() => client.courtAuctionSearch([]), /options/);
 	assert.equal(requests.length, 2);
+});
+
+test('court auction changes, photos and docs validate input and use the job endpoints', async () => {
+	const requests = [];
+	const client = new ApickClient({
+		apiKey: 'test-key',
+		fetch: async (url, options) => {
+			requests.push({ url, method: options.method, body: options.body });
+			if (String(url).endsWith('/file') || String(url).includes('/file?')) {
+				return new Response(new Uint8Array([37, 80, 68, 70]), { status: 200, headers: { 'content-type': 'application/pdf' } });
+			}
+			return jsonResponse({ data: { success: 1, job_id: 'abc123', status: 'preparing', changes: [], next_cursor: 'c1', has_more: false }, api: { success: true, cost: 0 } }, { status: 202 });
+		}
+	});
+	await client.courtAuctionChanges({ since: '2026-12-01T00:00:00+09:00', limit: 50, changeType: 'sold' });
+	assert.ok(requests[0].url.endsWith('/rest/court_auction_changes'));
+	assert.equal(requests[0].body.get('since'), '2026-12-01T00:00:00+09:00');
+	assert.equal(requests[0].body.get('limit'), '50');
+	assert.equal(requests[0].body.get('change_type'), 'sold');
+	await client.courtAuctionChanges();
+	assert.equal([...requests[1].body.keys()].length, 0);
+	assert.throws(() => client.courtAuctionChanges({ changeType: 'gone' }), /changeType/);
+	assert.throws(() => client.courtAuctionChanges({ limit: 501 }), /limit/);
+
+	const photos = await client.courtAuctionPhotos({ court: '서울중앙지방법원', caseNo: '2025타경12345', itemNo: 2, idempotencyKey: 'photos-1' });
+	assert.equal(photos.data.status, 'preparing');
+	assert.ok(requests[2].url.endsWith('/rest/court_auction_photos'));
+	assert.equal(requests[2].body.get('item_no'), '2');
+	assert.equal(requests[2].body.get('idempotency_key'), 'photos-1');
+	await client.courtAuctionDocs({ court: 'B000210', caseNo: '2025타경12345', docType: 'specification' });
+	assert.equal(requests[3].body.get('doc_type'), 'specification');
+	assert.equal(requests[3].body.get('item_no'), '1');
+	assert.throws(() => client.courtAuctionDocs({ court: 'B000210', caseNo: '2025타경12345', docType: 'appraisal' }), /docType/);
+	assert.throws(() => client.courtAuctionPhotos({ caseNo: '2025타경12345' }), /court/);
+	await client.courtAuctionDocsStatus('abc123');
+	assert.ok(requests[4].url.endsWith('/rest/court_auction_docs/status'));
+	assert.equal(requests[4].body.get('job_id'), 'abc123');
+
+	await client.courtAuctionJob('abc123');
+	assert.equal(requests[5].method, 'GET');
+	assert.ok(requests[5].url.endsWith('/rest/court_auction_jobs/abc123'));
+	const file = await client.courtAuctionJobFile('abc123', { seq: 1, kind: 'pdf' });
+	assert.equal(requests[6].method, 'GET');
+	assert.ok(requests[6].url.endsWith('/rest/court_auction_jobs/abc123/file?seq=1&kind=pdf'));
+	assert.equal(file.contentType, 'application/pdf');
+	assert.throws(() => client.courtAuctionJob('../x'), /jobId/);
+	assert.throws(() => client.courtAuctionJobFile('abc123', { kind: 'exe' }), /kind/);
 });

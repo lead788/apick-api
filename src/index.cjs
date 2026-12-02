@@ -92,6 +92,12 @@ const SERVICE_DEFINITIONS = Object.freeze({
 	linkedinJob: { endpoint: '/rest/linkedin_job', timeoutMs: 110_000, output: 'json' },
 	courtAuction: { endpoint: '/rest/court_auction', timeoutMs: 45_000, output: 'json' },
 	courtAuctionSearch: { endpoint: '/rest/court_auction_search', timeoutMs: 20_000, output: 'json' },
+	courtAuctionChanges: { endpoint: '/rest/court_auction_changes', timeoutMs: 20_000, output: 'json' },
+	courtAuctionPhotos: { endpoint: '/rest/court_auction_photos', timeoutMs: 30_000, output: 'json' },
+	courtAuctionDocs: { endpoint: '/rest/court_auction_docs', timeoutMs: 30_000, output: 'json' },
+	courtAuctionDocsStatus: { endpoint: '/rest/court_auction_docs/status', timeoutMs: 20_000, output: 'json' },
+	courtAuctionJob: { endpoint: '/rest/court_auction_jobs', method: 'GET', timeoutMs: 20_000, output: 'json' },
+	courtAuctionJobFile: { endpoint: '/rest/court_auction_jobs', method: 'GET', timeoutMs: 120_000, output: 'binary', filename: 'court_auction_file' },
 	bidNotice: { endpoint: '/rest/bid_notice', timeoutMs: 45_000, output: 'json' },
 	bidAward: { endpoint: '/rest/bid_award', timeoutMs: 45_000, output: 'json' },
 	dartDisclosure: { endpoint: '/rest/dart_disclosure', timeoutMs: 30_000, output: 'json' },
@@ -1011,6 +1017,26 @@ class ApickBinaryResult {
 	}
 }
 
+// 법원 경매 사진·문서 접수 입력. 법원(이름 또는 코드)·사건번호·물건번호가 필요하다.
+function courtAuctionFileInput(options, withDocType) {
+	const config = options;
+	if (!config || typeof config !== 'object' || Array.isArray(config)) throw new TypeError('options must be an object.');
+	const input = {
+		court: requiredString('court', config.court, 64),
+		case_no: requiredString('caseNo', config.caseNo, 64),
+		item_no: optionalRangeInteger('itemNo', config.itemNo === undefined ? 1 : config.itemNo, 1, 9999),
+		idempotency_key: optionalText('idempotencyKey', config.idempotencyKey, 128)
+	};
+	if (withDocType) {
+		const docType = config.docType === undefined || config.docType === null || config.docType === '' ? undefined : String(config.docType);
+		if (docType !== undefined && !['specification', 'status_report', 'all'].includes(docType)) {
+			throw new RangeError("docType must be 'specification', 'status_report' or 'all'.");
+		}
+		input.doc_type = docType;
+	}
+	return input;
+}
+
 class ApickClient {
 	#apiKey;
 	#fetch;
@@ -1452,6 +1478,64 @@ class ApickClient {
 			page: optionalRangeInteger('page', config.page, 1, 200),
 			page_size: optionalRangeInteger('pageSize', config.pageSize, 1, 100)
 		});
+	}
+
+	// 법원 경매 신규·변경 피드(호출 1회 60P). since(ISO 시각) 이후의 변경을 기록 순서로 받고, 다음 호출은 응답의 next_cursor 를 next_cursor 로 보낸다.
+	// limit(≤500, 기본 100)·court·kind·changeType('new'|'changed'|'sold'|'failed'|'removed')은 선택이다. 변경이 없어도 정상 조회로 과금되며, 잘못된 조건은 과금 없이 data.error 로 온다.
+	// 매각·유찰 결과는 매각기일 다음날부터 최대 7일 동안만 제공되므로 하루에 한 번 이상 받는 것을 권한다.
+	courtAuctionChanges(options) {
+		const config = options || {};
+		if (typeof config !== 'object' || Array.isArray(config)) throw new TypeError('options must be an object.');
+		const changeType = config.changeType === undefined || config.changeType === null || config.changeType === '' ? undefined : String(config.changeType);
+		if (changeType !== undefined && !['new', 'changed', 'sold', 'failed', 'removed'].includes(changeType)) {
+			throw new RangeError("changeType must be 'new', 'changed', 'sold', 'failed' or 'removed'.");
+		}
+		return this._call('courtAuctionChanges', {
+			since: optionalText('since', config.since, 40),
+			next_cursor: optionalText('nextCursor', config.nextCursor, 64),
+			limit: optionalRangeInteger('limit', config.limit, 1, 500),
+			court: optionalText('court', config.court, 64),
+			kind: optionalText('kind', config.kind, 64),
+			change_type: changeType
+		});
+	}
+
+	// 법원 경매 물건 사진(호출 1회 20P, 전 장 원본). 준비된 물건은 data.photos[] 를 바로 돌려주고, 처음 요청하는 물건은 HTTP 202 와
+	// data.job_id(status 'preparing')를 준다. 같은 요청을 다시 보내거나 courtAuctionJob(jobId)로 준비가 끝날 때까지 확인한 뒤
+	// courtAuctionJobFile(jobId, { seq })로 파일을 내려받는다. 같은 idempotencyKey 는 한 번만 차감된다.
+	courtAuctionPhotos(options) {
+		return this._call('courtAuctionPhotos', courtAuctionFileInput(options, false));
+	}
+
+	// 법원 경매 문서(호출 1회 120P). docType: 'specification'(매각물건명세서, 이미지로 만든 PDF), 'status_report'(현황조사서, JSON),
+	// 'all'(기본, 둘 다). 기일 임박 때만 공개되며 공개 전이면 과금 없이 data.error_code 'COURT_AUCTION_NOT_PUBLISHED' 와
+	// data.publish_from 이 온다. 감정평가서·배당내역·전입세대는 제공하지 않는다. 접수는 HTTP 202 와 data.job_id 를 줄 수 있다.
+	courtAuctionDocs(options) {
+		return this._call('courtAuctionDocs', courtAuctionFileInput(options, true));
+	}
+
+	// 문서 작업 상태 조회(무과금). 준비되면 data.docs[]·data.images[]·data.json 이 온다.
+	courtAuctionDocsStatus(jobId) {
+		return this._call('courtAuctionDocsStatus', { job_id: requiredString('jobId', jobId, 64) });
+	}
+
+	// 사진·문서 작업 상태 조회(무과금, 작업을 접수한 계정만).
+	courtAuctionJob(jobId) {
+		const id = requiredString('jobId', jobId, 64);
+		if (!/^[A-Za-z0-9_-]+$/.test(id)) throw new TypeError('jobId has an invalid format.');
+		return this._call('courtAuctionJob', null, null, { endpoint: '/rest/court_auction_jobs/' + encodeURIComponent(id) });
+	}
+
+	// 사진·문서 파일 내려받기(무과금, 보관 기간 안). seq 는 응답 목록의 번호, kind 는 'pdf'|'image'|'text'|'json' 중 선택이다.
+	courtAuctionJobFile(jobId, options) {
+		const id = requiredString('jobId', jobId, 64);
+		if (!/^[A-Za-z0-9_-]+$/.test(id)) throw new TypeError('jobId has an invalid format.');
+		const config = options || {};
+		const seq = optionalRangeInteger('seq', config.seq, 1, 100000);
+		const kind = optionalText('kind', config.kind, 16);
+		if (kind !== undefined && !['pdf', 'image', 'text', 'json'].includes(kind)) throw new RangeError("kind must be 'pdf', 'image', 'text' or 'json'.");
+		const query = [seq !== undefined ? 'seq=' + seq : '', kind !== undefined ? 'kind=' + kind : ''].filter(Boolean).join('&');
+		return this._call('courtAuctionJobFile', null, null, { endpoint: '/rest/court_auction_jobs/' + encodeURIComponent(id) + '/file' + (query ? '?' + query : '') });
 	}
 
 	// 등기사항증명서 등 발급확인. issueNo 는 증명서에 인쇄된 발급확인번호 12자리다.

@@ -394,6 +394,89 @@ export interface CourtAuctionSearch {
 	readonly stale?: boolean;
 }
 
+/** 법원 경매 신규·변경 피드 조건. 모두 선택입니다. */
+export interface CourtAuctionChangesOptions {
+	/** 이 시각 이후의 변경(ISO 시각, 예 '2026-12-01T00:00:00+09:00'). nextCursor 가 있으면 무시됩니다. */
+	readonly since?: string;
+	/** 이전 응답의 next_cursor. 이어서 받을 때 그대로 보냅니다. */
+	readonly nextCursor?: string;
+	/** 한 번에 받을 건수(기본 100, 최대 500). */
+	readonly limit?: number;
+	readonly court?: string;
+	readonly kind?: string;
+	readonly changeType?: 'new' | 'changed' | 'sold' | 'failed' | 'removed';
+}
+
+export interface CourtAuctionChange {
+	readonly changeType: 'new' | 'changed' | 'sold' | 'failed' | 'removed';
+	readonly changedAt: string;
+	readonly court: string;
+	readonly courtCode: string;
+	readonly caseNo: string;
+	readonly itemNo: number;
+	/** 바뀐 값의 이전·이후. */
+	readonly fields?: readonly { readonly field: string; readonly before: unknown; readonly after: unknown }[];
+	/** 현재 물건 요약. */
+	readonly item?: CourtAuctionSearchItem;
+}
+
+export interface CourtAuctionChanges {
+	readonly success: number;
+	readonly changes: readonly CourtAuctionChange[];
+	readonly next_cursor: string;
+	readonly has_more: boolean;
+	readonly synced_at: string | null;
+	readonly source?: string;
+}
+
+/** 법원 경매 사진·문서 접수 입력. */
+export interface CourtAuctionFileOptions {
+	/** 법원 이름 또는 코드. */
+	readonly court: string;
+	readonly caseNo: string;
+	/** 물건번호(기본 1). */
+	readonly itemNo?: number;
+	readonly idempotencyKey?: string;
+}
+
+export interface CourtAuctionDocsOptions extends CourtAuctionFileOptions {
+	/** 'specification' 매각물건명세서(이미지로 만든 PDF), 'status_report' 현황조사서(JSON), 'all' 둘 다(기본). */
+	readonly docType?: 'specification' | 'status_report' | 'all';
+}
+
+export interface CourtAuctionFileEntry {
+	readonly seq: number;
+	readonly mime: string;
+	readonly bytes: number;
+	readonly sha256?: string;
+	readonly doc_type?: string;
+	readonly name?: string;
+	/** courtAuctionJobFile 로 받을 때 쓰는 주소. */
+	readonly url: string;
+}
+
+/** 사진·문서 작업 결과. 준비 중이면 HTTP 202 와 status 'preparing' 입니다. */
+export interface CourtAuctionFileJob {
+	readonly success?: number;
+	readonly job_id: string;
+	readonly status: 'preparing' | 'ready' | 'failed';
+	readonly source?: string;
+	readonly photos?: readonly CourtAuctionFileEntry[];
+	readonly docs?: readonly CourtAuctionFileEntry[];
+	readonly images?: readonly CourtAuctionFileEntry[];
+	readonly json?: Record<string, unknown>;
+	readonly ocr_status?: string;
+	readonly skipped_doc_types?: readonly { readonly doc_type: string; readonly reason: 'not_published' | 'unsupported'; readonly publish_from?: string; readonly publish_until?: string }[];
+	readonly charged_point?: number;
+	readonly expires_at?: string;
+	readonly error_code?: string;
+}
+
+export interface CourtAuctionFileDownloadOptions {
+	readonly seq?: number;
+	readonly kind?: 'pdf' | 'image' | 'text' | 'json';
+}
+
 export interface RegistryDocVerify {
 	readonly verified: boolean;
 	readonly status: 'confirmed' | 'not_found' | 'count_exhausted' | 'invalid_format' | 'not_opened' | 'unknown';
@@ -1831,6 +1914,12 @@ export class ApickClient {
 	linkedinJob(url: string): Promise<ApickResult<LinkedinJob>>;
 	courtAuction(caseNo: string, court: string): Promise<ApickResult<CourtAuction>>;
 	courtAuctionSearch(options?: CourtAuctionSearchOptions): Promise<ApickResult<CourtAuctionSearch>>;
+	courtAuctionChanges(options?: CourtAuctionChangesOptions): Promise<ApickResult<CourtAuctionChanges>>;
+	courtAuctionPhotos(options: CourtAuctionFileOptions): Promise<ApickResult<CourtAuctionFileJob>>;
+	courtAuctionDocs(options: CourtAuctionDocsOptions): Promise<ApickResult<CourtAuctionFileJob>>;
+	courtAuctionDocsStatus(jobId: string): Promise<ApickResult<CourtAuctionFileJob>>;
+	courtAuctionJob(jobId: string): Promise<ApickResult<CourtAuctionFileJob>>;
+	courtAuctionJobFile(jobId: string, options?: CourtAuctionFileDownloadOptions): Promise<ApickBinaryResult>;
 	registryDocVerify(issueNo: string, options?: { readonly kind?: 'realestate' | 'corporate' | 'movable' }): Promise<ApickResult<RegistryDocVerify>>;
 	bidNotice(options: BidQueryOptions): Promise<ApickResult<BidNotice>>;
 	bidAward(options: BidQueryOptions): Promise<ApickResult<BidAward>>;

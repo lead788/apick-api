@@ -1422,10 +1422,24 @@ export interface VehicleRegisterContent {
 	'연식(모델연도)'?: string;
 	색상?: string;
 }
+/** 추천 타이어 규격. 등급이 확정되면 그 등급의 순정 규격, 아니면 같은 연식·엔진의 선택 규격 중 상위 사양(가장 큰 휠) 기준 추정값이다. Recommended tire size: the factory size of the confirmed trim, otherwise an estimate from the top specification among the sizes for the same year and engine. */
+export interface TireRecommendation { 전륜: string; 후륜: string; 기준: string; }
+/** 등급별 순정 타이어 규격. Factory tire size per trim. */
+export interface TireGradeSize { 등급: string; 전륜: string; 후륜: string; }
+/** 차량 제원. 값이 있는 항목만 오며 항목 이름은 한글이다. 타이어 관련 항목은 아래와 같다. Vehicle specifications (only filled keys, Korean names); tire-related keys are typed below. */
+export type VehicleSpecResult = Record<string, unknown> & {
+	추천타이어?: TireRecommendation;
+	등급별타이어?: TireGradeSize[];
+	타이어옵션?: string[];
+	타이어기준?: string;
+	타이어안내?: string;
+	전륜타이어?: string;
+	후륜타이어?: string;
+};
 export interface VehicleRegisterDocResult {
 	문서내용?: VehicleRegisterContent;
 	/** 등록원부의 차명·연식으로 찾은 차량 제원(배기량·연료·치수·타이어·휠 등). 항상 함께 오며 추가 단가가 없다. 해당 차종 제원이 없으면 빠진다. Vehicle specifications always returned with the register at no extra charge; omitted when the model is not found. */
-	제원?: Record<string, unknown>;
+	제원?: VehicleSpecResult;
 	발급문서?: string;
 	문서확인번호?: string;
 	발급일자?: string;

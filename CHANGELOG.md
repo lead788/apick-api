@@ -1,3 +1,9 @@
+## 6.28.0 (2026-12-02)
+
+- 자동차등록원부 결과(`vehicleRegisterDoc.제원`)와 `vehicleModelInfo` 의 `제원` 에 타이어 추천 항목이 더해집니다. `추천타이어`(`{전륜, 후륜, 기준}`)는 등급이 확정되면 그 등급의 순정 규격이고, 등급이 없거나 정확하지 않으면 같은 연식·엔진의 선택 규격 중 상위 사양(가장 큰 휠)을 기준으로 한 추정값입니다. `등급별타이어`(`[{등급, 전륜, 후륜}]`)는 규격이 갈릴 때만 오고, `타이어안내` 는 실제 장착 규격과 다를 수 있다는 문구입니다. 등급에 따라 갈리는 차는 `전륜타이어`·`후륜타이어` 를 채우지 않으며 `타이어기준` 이 `등급에 따라 다름` 입니다. 앞·뒤 규격이 다른 차종은 `후륜` 을 따로 줍니다.
+- 타입 `VehicleSpecResult`·`TireRecommendation`·`TireGradeSize` 를 추가하고 `VehicleRegisterDocResult.제원` 에 연결했습니다. 기존 키와 메서드는 그대로입니다.
+- The `제원` of vehicle register results (`vehicleRegisterDoc.제원`) and of `vehicleModelInfo` now carries tire recommendation fields. `추천타이어` (`{전륜, 후륜, 기준}`) is the factory size of the confirmed trim, or — when the trim is missing or inexact — an estimate based on the top specification (largest wheel) among the sizes available for the same year and engine. `등급별타이어` (`[{등급, 전륜, 후륜}]`) appears only when sizes differ by trim, and `타이어안내` says the fitted size may differ. For cars whose size depends on the trim, `전륜타이어` and `후륜타이어` stay empty and `타이어기준` is `등급에 따라 다름`. Cars with different front and rear sizes report `후륜` separately.
+- Added the `VehicleSpecResult`, `TireRecommendation` and `TireGradeSize` types and linked them to `VehicleRegisterDocResult.제원`. Existing keys and methods are unchanged.
 ## 6.27.0 (2026-12-02)
 
 - 법원 경매 신규·변경 피드 `courtAuctionChanges(options)`(`POST /rest/court_auction_changes`, 호출 1회 60P)를 추가했습니다. `since`·`nextCursor`·`limit`(≤500)·`court`·`kind`·`changeType` 조건이며, `next_cursor` 로 같은 변경을 두 번 받거나 빠뜨리지 않고 이어 받습니다. 변경이 없어도 정상 조회로 과금되고, 잘못된 조건은 과금 없이 `data.error` 로 옵니다.

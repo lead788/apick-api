@@ -9,6 +9,7 @@ import ApickClient, {
 import type { TtsJobData, TtsVoiceId } from '../src/index.js';
 import type { DocumentInlineImageAttrs } from '../src/index.js';
 import type { ImageAiJobData, ImageAiResultData, ImageAiPendingData } from '../src/index.js';
+import type { TireGradeSize, TireRecommendation } from '../src/index.js';
 
 const client = new ApickClient('test-key');
 async function vehicleRegisterVin(transactionId: string): Promise<string | undefined> {
@@ -16,6 +17,14 @@ async function vehicleRegisterVin(transactionId: string): Promise<string | undef
   return result.data.result?.vehicleRegisterDoc.문서내용?.차대번호;
 }
 void vehicleRegisterVin;
+async function vehicleRegisterTire(transactionId: string): Promise<string | undefined> {
+  const result = await client.getVehicleRegisterDoc(transactionId);
+  const spec = result.data.result?.vehicleRegisterDoc.제원;
+  const picked: TireRecommendation | undefined = spec?.추천타이어;
+  const byGrade: TireGradeSize[] | undefined = spec?.등급별타이어;
+  return picked ? picked.전륜 + '/' + picked.후륜 + (byGrade ? ' ' + byGrade.length : '') : undefined;
+}
+void vehicleRegisterTire;
 
 const efineInput = { name: '홍길동', birthDate: '19900101', phone: '01011112222', authProvider: 'kakao' as const, rrn: '9001011234567' };
 void client.requestEfinePenaltyPoints(efineInput).then((r) => { const id: string | undefined = r.data?.transactionId; void id; });

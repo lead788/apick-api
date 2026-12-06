@@ -390,6 +390,8 @@ export interface CourtAuctionSearch {
 	readonly page_size: number;
 	/** 목록을 마지막으로 갱신한 시각. */
 	readonly synced_at: string | null;
+	/** 지금 전국 목록 순회가 진행 중이면 true. 진행 중에는 synced_at 이 이전 완료 회차입니다. */
+	readonly syncing: boolean;
 	/** 갱신이 36시간 넘게 없을 때만 true. */
 	readonly stale?: boolean;
 }

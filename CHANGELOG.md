@@ -1,3 +1,8 @@
+## 6.28.1 (2026-12-06)
+
+- `CourtAuctionSearch` 타입에 `syncing: boolean` 을 추가했습니다. 전국 목록 순회가 진행 중이면 `true` 이고, 이때 `synced_at` 은 이전 완료 회차입니다. 서버 응답 필드는 2026-12-06부터 내려갔으며 SDK 동작 변경은 없습니다.
+- Added `syncing: boolean` to `CourtAuctionSearch`. It is `true` while the nationwide list sweep is running; `synced_at` then refers to the previous completed sweep. The server has returned the field since 2026-12-06; no SDK behavior changed.
+
 ## 6.28.0 (2026-12-02)
 
 - 자동차등록원부 결과(`vehicleRegisterDoc.제원`)와 `vehicleModelInfo` 의 `제원` 에 타이어 추천 항목이 더해집니다. `추천타이어`(`{전륜, 후륜, 기준}`)는 등급이 확정되면 그 등급의 순정 규격이고, 등급이 없거나 정확하지 않으면 같은 연식·엔진의 선택 규격 중 상위 사양(가장 큰 휠)을 기준으로 한 추정값입니다. `등급별타이어`(`[{등급, 전륜, 후륜}]`)는 규격이 갈릴 때만 오고, `타이어안내` 는 실제 장착 규격과 다를 수 있다는 문구입니다. 등급에 따라 갈리는 차는 `전륜타이어`·`후륜타이어` 를 채우지 않으며 `타이어기준` 이 `등급에 따라 다름` 입니다. 앞·뒤 규격이 다른 차종은 `후륜` 을 따로 줍니다.

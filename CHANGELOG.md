@@ -1,3 +1,8 @@
+## 6.29.0 (2026-12-06)
+
+- `CourtAuctionSearch` 타입에 `has_more: boolean` 과 `coverage: CourtAuctionCoverage | null` 을 추가했습니다. `coverage` 는 마지막 전국 갱신에서 성공한 법원 수(`courts`)·전체 법원 수(`total`)·비율(`ratio`)이며, 자료가 없으면 `null` 입니다. `stale` 설명도 일부 법원만 갱신된 경우를 포함하도록 맞췄습니다.
+- Added `has_more: boolean` and `coverage: CourtAuctionCoverage | null` to `CourtAuctionSearch`. `coverage` carries the number of courts refreshed (`courts`), the total (`total`) and the ratio (`ratio`) from the last nationwide sweep, or `null` when unavailable. The `stale` comment now also covers a partially refreshed list.
+
 ## 6.28.1 (2026-12-06)
 
 - `CourtAuctionSearch` 타입에 `syncing: boolean` 을 추가했습니다. 전국 목록 순회가 진행 중이면 `true` 이고, 이때 `synced_at` 은 이전 완료 회차입니다. 서버 응답 필드는 2026-12-06부터 내려갔으며 SDK 동작 변경은 없습니다.

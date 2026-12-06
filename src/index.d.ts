@@ -382,17 +382,29 @@ export interface CourtAuctionSearchItem {
 	readonly changedAt: string | null;
 }
 
+/** 마지막 전국 목록 갱신에서 성공한 법원 수와 전체 법원 수. */
+export interface CourtAuctionCoverage {
+	readonly courts: number;
+	readonly total: number;
+	/** 성공 비율(0~1). */
+	readonly ratio: number;
+}
+
 export interface CourtAuctionSearch {
 	readonly success: number;
 	readonly items: readonly CourtAuctionSearchItem[];
 	readonly total: number;
 	readonly page: number;
 	readonly page_size: number;
+	/** 다음 쪽에 물건이 더 있으면 true. */
+	readonly has_more: boolean;
 	/** 목록을 마지막으로 갱신한 시각. */
 	readonly synced_at: string | null;
 	/** 지금 전국 목록 순회가 진행 중이면 true. 진행 중에는 synced_at 이 이전 완료 회차입니다. */
 	readonly syncing: boolean;
-	/** 갱신이 36시간 넘게 없을 때만 true. */
+	/** 마지막 전국 갱신의 법원별 성공 범위. 자료가 없으면 null. */
+	readonly coverage: CourtAuctionCoverage | null;
+	/** 갱신이 36시간 넘게 없거나 일부 법원만 갱신됐을 때만 true. */
 	readonly stale?: boolean;
 }
 

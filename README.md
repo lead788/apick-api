@@ -52,6 +52,21 @@ Get an API key from your account page after signing up at [apick.app](https://ap
 마이페이지의 허용 IP가 공란이면 제한 없이 호출할 수 있습니다. 제한하려면 APICK에 도착하는 공인 IPv4를 단일 주소 또는 CIDR(`/32` 등)로 등록하세요. 저장 즉시 반영되며 별도 동기화는 필요하지 않습니다.
 Leave the allowed-IP list blank for unrestricted access. To restrict access, register the public IPv4 address seen by APICK as an exact address or CIDR such as `/32`. Changes apply immediately with no separate synchronization.
 
+## 기능별 패키지 / Feature packages
+
+필요한 기능 하나만 쓰고 싶다면 기능별 독립 패키지를 쓰세요. 각 패키지는 의존성이 없고 같은 인증키로 동작하며, `test: true` 로 요금 없이 먼저 확인할 수 있습니다. 전체 목록: [awesome-korean-api](https://github.com/lead788/awesome-korean-api)
+
+| 필요한 기능 | 패키지 |
+| --- | --- |
+| 계좌 예금주 조회 | [`korean-account-holder`](https://www.npmjs.com/package/korean-account-holder) |
+| 신분증 진위확인 | [`korean-id-verify`](https://www.npmjs.com/package/korean-id-verify) |
+| 법인 등기부등본 | [`korean-corp-registry`](https://www.npmjs.com/package/korean-corp-registry) |
+| 부동산 등기부등본 | [`korean-realestate-registry`](https://www.npmjs.com/package/korean-realestate-registry) |
+| 사업자 상세정보 | [`korean-biz-detail`](https://www.npmjs.com/package/korean-biz-detail) |
+| 차량 이력·등록원부 | [`korean-vehicle-history`](https://www.npmjs.com/package/korean-vehicle-history) |
+| 택배 배송조회 | [`korean-parcel-tracking`](https://www.npmjs.com/package/korean-parcel-tracking) |
+| 문서 OCR | [`korean-ocr`](https://www.npmjs.com/package/korean-ocr) |
+
 ## 제공 서비스 / Included services
 
 | Method | APICK service | Result |
@@ -845,6 +860,3 @@ Pass earlier turns to `documentAssist` as `history` (`{role, text}`, last 8) so 
 `documentAssist` and `documentReview` provide assistance and review. Manage files with `documentAttachmentList`, `documentAttachmentAdd` and `documentAttachmentRemove`. Attachment review uses a separate quote/start with `action: 'attachment_review'`, `document_id` and `version`, at 20P per file, under its own budget. Unread images or objects remain unverified.
 
 Run `documentVerify` after saving. Only finalize when no blocking issues remain, using the current version and returned `verification_hash` with `documentFinalize`. Grounding does not guarantee real-world facts or legal effect. Changes require re-verification. `documentDownloadPdf` and `documentDownloadBundle` share the DOCX purchase entitlement. The original eight document methods remain compatible.
-## 프록시 HTTP 압축 정책 전수조사 결과 (2026-11-12)
-
-전수조사(2026-11-05~2026-11-12 변경 폴더 대상) 결과, 이 프로젝트에는 프록시를 경유하는 HTTP 요청이 없다(직접 연결·브라우저 네트워크 스택 위임·진단/방어 전용 등). 따라서 응답 압축 협상(`Accept-Encoding`) 최대화 정책의 적용 대상이 없다.

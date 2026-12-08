@@ -1,3 +1,8 @@
+## 6.29.1 (2026-12-08)
+
+- 서식 자동작성이 338종으로 늘었습니다(상속·가사·투자·금융·직장 내 괴롭힘·공문 등 신규 36종, 노무·세무·부동산·민원 등 기존 133종 개정, 서식 표 열 너비 개선). 문서의 서식 수를 맞췄고 SDK 동작 변경은 없습니다. 서식 키는 무료 `formList` 로 확인합니다.
+- Form generation now covers 338 forms (36 new: inheritance, family, investment, finance, workplace harassment, official letters and more; 133 existing forms revised; better table column widths). Docs updated; no SDK behavior changed. List the keys with the free `formList`.
+
 ## 6.29.0 (2026-12-06)
 
 - `CourtAuctionSearch` 타입에 `has_more: boolean` 과 `coverage: CourtAuctionCoverage | null` 을 추가했습니다. `coverage` 는 마지막 전국 갱신에서 성공한 법원 수(`courts`)·전체 법원 수(`total`)·비율(`ratio`)이며, 자료가 없으면 `null` 입니다. `stale` 설명도 일부 법원만 갱신된 경우를 포함하도록 맞췄습니다.

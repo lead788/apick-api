@@ -1,3 +1,8 @@
+## 6.30.1 (2026-12-10)
+
+- README 의 전체 상품 표를 서버에 열린 상품 353개·기능별 패키지 111종 기준으로 갱신했습니다. SDK 동작 변경은 없습니다.
+- README product table refreshed (353 products, 111 per-feature packages). No SDK behavior changes.
+
 ## 6.30.0 (2026-12-09)
 
 - 서브에이전트 `kind` 타입(`SubagentKind`)에 `outline`·`answer`·`locate`·`triage`·`scan`·`changes`를 추가하고 `docs/subagent.md`에 종류별 쓰임새와 위임 기준을 적었습니다. 메서드와 요청 형식은 그대로입니다.

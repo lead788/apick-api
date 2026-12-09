@@ -36,4 +36,8 @@ Submission returns a job ID promptly. Replay the same idempotency key and payloa
 
 `subagentUsage` returns calls, tokens, reservations, charges, releases, cache and transfer metrics. Estimated avoided cache cost uses the original job's calculated cost and is not a measured reduction in the main model's bill.
 
+`kind`는 `outline`(구조 목차·모델 미사용), `locate`(정의·사용 위치), `answer`(질문 근거), `extract`(사실 문장), `triage`(로그·오류 단서), `scan`(체크리스트 후보), `changes`(diff 변경점), `summarize`, `compare`, `inventory`(목록) 중 하나입니다. 파일 5개 이상이거나 30KB 이상이면 직접 읽기 전에 먼저 맡기고, 결과의 파일·줄 근거만 `subagentEvidence`로 확인하세요. 접수 응답의 `scope`와 `subagentUsage`의 `token_savings_estimate`는 원문 크기 기반 추정치이며 실제 주 모델 청구 절감액이 아닙니다.
+
+`kind` is one of `outline` (structure, no model), `locate`, `answer`, `extract`, `triage`, `scan` (candidates, not verdicts), `changes`, `summarize`, `compare` or `inventory`. Delegate first when a task needs 5+ files or 30 KB+ of reading, then open only the cited lines. `scope` on submission and `token_savings_estimate` in usage are size-based estimates, not measured main-model savings.
+
 [전체 REST·MCP 가이드 / Full guide](https://apick.app/dev_guide/subagent)

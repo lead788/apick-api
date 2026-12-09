@@ -2367,7 +2367,8 @@ export interface VideoJobData {
 	error?: { code: string; message: string };
 }
 
-export interface SubagentTask { kind:'inventory'|'extract'|'summarize'|'compare';goal:string;file_ids:string[];focus?:string[];acceptance?:string[];retention?:'seven_days'|'none'; }
+export type SubagentKind = 'inventory'|'outline'|'extract'|'answer'|'locate'|'triage'|'scan'|'changes'|'summarize'|'compare';
+export interface SubagentTask { kind:SubagentKind;goal:string;file_ids:string[];focus?:string[];acceptance?:string[];retention?:'seven_days'|'none'; }
 export interface SubagentFile { file_id:string;path:string;sha256:string;bytes:number;state:string;expires_at:string;part_bytes?:number; }
 export interface SubagentJob { job_id:string;kind:SubagentTask['kind'];state:string;billing_state:string;cache_hit:boolean;reserved_points:number;charged_points:number;accrued_points:string;result_hash?:string;result?:Record<string,unknown>; }
 

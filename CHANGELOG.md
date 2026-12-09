@@ -1,3 +1,8 @@
+## 6.30.0 (2026-12-09)
+
+- 서브에이전트 `kind` 타입(`SubagentKind`)에 `outline`·`answer`·`locate`·`triage`·`scan`·`changes`를 추가하고 `docs/subagent.md`에 종류별 쓰임새와 위임 기준을 적었습니다. 메서드와 요청 형식은 그대로입니다.
+- Added `outline`, `answer`, `locate`, `triage`, `scan` and `changes` to the `SubagentKind` type and documented when to use each kind. Methods and request shapes are unchanged.
+
 ## 6.29.2 (2026-12-08)
 
 - README 에 에이픽 전체 지원 상품 표와 기능별 패키지·apick-mcp·REST API 이용 안내를 추가했습니다.

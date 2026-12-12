@@ -1,3 +1,8 @@
+## 6.30.2 (2026-12-12)
+
+- `vehicleModelInfo` 응답 문서에 `data.이미지`(공식 이미지)와 `data.대표이미지`(공식 이미지가 없는 차종의 모델 대표 이미지, AI 편집)를 적었습니다. `대표이미지` 는 `url`·`구분`·`정확도`·`출처`(원본·원본주소·저작자·라이선스)로 이루어지며, 원본 이미지의 라이선스에 따라 `출처` 를 함께 표시해야 합니다. 메서드와 요청 형식은 그대로입니다.
+- Documented `data.이미지` (official images) and `data.대표이미지` (a representative model image, AI-edited, returned when a model has no official image) in the `vehicleModelInfo` response. `대표이미지` carries `url`, `구분`, `정확도` and `출처` (original, source URL, author, license); show the `출처` as the original image license requires. Methods and request shapes are unchanged.
+
 ## 6.30.1 (2026-12-10)
 
 - README 의 전체 상품 표를 서버에 열린 상품 353개·기능별 패키지 111종 기준으로 갱신했습니다. SDK 동작 변경은 없습니다.

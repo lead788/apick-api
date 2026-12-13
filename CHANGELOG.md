@@ -631,3 +631,7 @@ Adds the Subagent integration and usage-based installed-agent contract. Existing
 - Added JSON, multipart image upload, and binary file response support.
 - Added ESM, CommonJS, and TypeScript declarations.
 
+## 6.31.1 (2026-12-14)
+
+- README 에 안내 이미지 4종(대표·가입 4단계·무료 체험·전체 API 분야)과 무료 가입·충전 안내를 추가했습니다. / Added four guide images and a start-free section to the README.
+- 기능 동작은 바뀌지 않았습니다. / No functional changes.

@@ -2,6 +2,10 @@
 
 # APICK API for Node.js
 
+<!-- hero-image:start -->
+[![apick-api — 에이픽 API](https://raw.githubusercontent.com/lead788/apick-api/main/assets/hero.png)](https://apick.app/?utm_source=github&utm_medium=readme&utm_campaign=apick-api)
+<!-- hero-image:end -->
+
 **에이픽 데이터·AI·이미지 API를 API 키 하나로 호출하는 공식 Node.js SDK**
 
 **Official zero-dependency Node.js SDK for APICK data, AI, and image APIs**
@@ -54,6 +58,10 @@ Leave the allowed-IP list blank for unrestricted access. To restrict access, reg
 
 <!-- product-reference:start -->
 ## 상품별 사용법·응답 샘플 / Usage and sample responses per product
+
+[![가입부터 첫 호출까지 4단계](https://raw.githubusercontent.com/lead788/apick-api/main/assets/flow.png)](https://apick.app/?utm_source=github&utm_medium=readme&utm_campaign=apick-api)
+
+[![무료 포인트와 무료 체험 안내](https://raw.githubusercontent.com/lead788/apick-api/main/assets/free-start.png)](https://apick.app/?utm_source=github&utm_medium=readme&utm_campaign=apick-api)
 
 기능 하나마다 **사용법, 입력값(한·영 설명), 응답 샘플(개인정보·키 가림), 응답 필드, 오류**를 정리한 문서가 있습니다. 샘플은 개발가이드의 가상 예시입니다. / Each feature has a guide with **usage, inputs (Korean and English), a sample response (personal data and keys masked), response fields and errors**. Samples are fictional examples from the developer guide.
 
@@ -182,6 +190,16 @@ curl -X POST https://apick.app/rest/biz_detail \
 | 입지 점수·주변 생활시설 분석 | Location score and neighborhood amenity analysis | [korean-location-score](https://github.com/lead788/apick-api/blob/main/reference/korean-location-score.md) |
 | 택배 배송조회(운송사 자동 인식) | Korean parcel tracking with automatic carrier detection | [korean-parcel-auto-tracking](https://github.com/lead788/apick-api/blob/main/reference/korean-parcel-auto-tracking.md) |
 | 링크드인 회사·채용공고 조회 | LinkedIn company and job posting lookup | [korean-linkedin-company](https://github.com/lead788/apick-api/blob/main/reference/korean-linkedin-company.md) |
+
+[![에이픽이 제공하는 API 분야](https://raw.githubusercontent.com/lead788/apick-api/main/assets/all-apis.png)](https://apick.app/all_products_list?utm_source=github&utm_medium=readme&utm_campaign=apick-api)
+
+### 지금 시작하기 / Get started now
+
+1. [무료 회원가입](https://apick.app/?utm_source=github&utm_medium=readme&utm_campaign=apick-api) — 승인·계약 없이 가입하면 무료 포인트가 지급됩니다. / Sign up with no approval or contract; free points are granted.
+2. 인증키를 발급받아 `/test` 로 무료 체험한 뒤 실제 호출로 전환합니다. / Get your key, try `/test` for free, then switch to real calls.
+3. 더 쓰고 싶을 때만 사이트에서 포인트를 충전합니다. 월 고정비 없이 쓴 만큼만 차감되고 같은 키로 모든 API를 씁니다. / Top up only when you need more — no monthly fee, one key for every API.
+
+**[→ 에이픽에서 무료로 시작하기 / Start free at APICK](https://apick.app/?utm_source=github&utm_medium=readme&utm_campaign=apick-api)**
 
 <!-- product-reference:end -->
 

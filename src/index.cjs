@@ -240,7 +240,26 @@ const SERVICE_DEFINITIONS = Object.freeze({
 	requestConsumerUsageTotal: { endpoint: '/rest/req_consumer_usage_total', timeoutMs: 35_000, output: 'json' },
 	requestStandardPayHistory: { endpoint: '/rest/req_standard_pay_history', timeoutMs: 35_000, output: 'json' },
 	requestPassportStatus: { endpoint: '/rest/req_passport_status', timeoutMs: 35_000, output: 'json' },
-	requestPassportHistory: { endpoint: '/rest/req_passport_history', timeoutMs: 35_000, output: 'json' }
+	requestPassportHistory: { endpoint: '/rest/req_passport_history', timeoutMs: 35_000, output: 'json' },
+	// 웹 데이터 18종(2026-12-13). 모든 요청은 JSON 본문을 쓴다(중첩 schema·배열 전달).
+	webScrape: { endpoint: '/rest/web_scrape', timeoutMs: 90_000, output: 'json', json: true },
+	webReader: { endpoint: '/rest/web_reader', timeoutMs: 90_000, output: 'json', json: true },
+	webMap: { endpoint: '/rest/web_map', timeoutMs: 90_000, output: 'json', json: true },
+	webLinks: { endpoint: '/rest/web_links', timeoutMs: 60_000, output: 'json', json: true },
+	webMetadata: { endpoint: '/rest/web_metadata', timeoutMs: 60_000, output: 'json', json: true },
+	webSitemap: { endpoint: '/rest/web_sitemap', timeoutMs: 90_000, output: 'json', json: true },
+	webParsePdf: { endpoint: '/rest/web_parse_pdf', timeoutMs: 90_000, output: 'json', json: true },
+	webDiff: { endpoint: '/rest/web_diff', timeoutMs: 90_000, output: 'json', json: true },
+	webExtract: { endpoint: '/rest/web_extract', timeoutMs: 120_000, output: 'json', json: true },
+	webSiteSearch: { endpoint: '/rest/web_site_search', timeoutMs: 120_000, output: 'json', json: true },
+	webSearch: { endpoint: '/rest/web_search', timeoutMs: 180_000, output: 'json', json: true },
+	webCrawl: { endpoint: '/rest/web_crawl', timeoutMs: 180_000, output: 'json', json: true },
+	webBatchScrape: { endpoint: '/rest/web_batch_scrape', timeoutMs: 180_000, output: 'json', json: true },
+	priceWatch: { endpoint: '/rest/price_watch', timeoutMs: 90_000, output: 'json', json: true },
+	subsidyProgram: { endpoint: '/rest/subsidy_program', timeoutMs: 90_000, output: 'json', json: true },
+	companyNews: { endpoint: '/rest/company_news', timeoutMs: 90_000, output: 'json', json: true },
+	realestateNews: { endpoint: '/rest/realestate_news', timeoutMs: 90_000, output: 'json', json: true },
+	getWebJob: { endpoint: '/rest/web_jobs/status', method: 'GET', timeoutMs: 30_000, output: 'json' }
 });
 
 const SERVICES = Object.freeze(Object.fromEntries(
@@ -278,6 +297,41 @@ function coupangInput(value) {
 // 네이버 브랜드스토어 상품 입력: 상품 주소만 받는다.
 function naverInput(value) {
 	return { url: requiredString('url', value, 2048) };
+}
+
+function webUrl(name, value) {
+	const text = requiredString(name, value, 2000);
+	if (!/^https?:\/\//i.test(text)) throw new TypeError(`${name} must be an http(s) URL.`);
+	return text;
+}
+
+function webKeyword(name, value) {
+	return requiredString(name, value, 100);
+}
+
+function webList(name, value, max) {
+	return nonEmptyList(name, value, max).map(function (item, index) {
+		return webUrl(`${name}[${index}]`, item);
+	});
+}
+
+// 웹 데이터 선택 입력: camelCase 옵션을 서버 필드(snake_case)로 바꾼다.
+function webOptions(options) {
+	const config = options || {};
+	const out = {};
+	const map = {
+		formats: 'formats', onlyMainContent: 'only_main_content', maxChars: 'max_chars',
+		maxAgeMs: 'max_age_ms', includeTags: 'include_tags', excludeTags: 'exclude_tags',
+		javascript: 'javascript', waitMs: 'wait_ms', limit: 'limit', search: 'search',
+		format: 'format', maxLinks: 'max_links', sameOrigin: 'same_origin',
+		timeoutMs: 'timeout_ms', previousText: 'previous_text', previousUrl: 'previous_url',
+		currentText: 'current_text', previousPrice: 'previous_price', selector: 'selector',
+		prompt: 'prompt', sources: 'sources', maxDepth: 'max_depth'
+	};
+	for (const [key, field] of Object.entries(map)) {
+		if (config[key] !== undefined) out[field] = config[key];
+	}
+	return out;
 }
 
 // LinkedIn 입력: 프로필(/in/), 회사(/company/), 채용공고(/jobs/view/) 주소.
@@ -1180,6 +1234,108 @@ class ApickClient {
 
 	businessDetails(businessNumber) {
 		return this._call('businessDetails', { biz_no: normalizeBusinessNumber(businessNumber) });
+	}
+
+	// 웹 데이터 18종(2026-12-13). URL·검색어만 필수이고 나머지는 옵션이다.
+	webScrape(options) {
+		const config = options || {};
+		return this._call('webScrape', Object.assign({ url: webUrl('url', config.url) }, webOptions(config)));
+	}
+
+	webReader(url, options) {
+		return this._call('webReader', Object.assign({ url: webUrl('url', url) }, webOptions(options)));
+	}
+
+	webMap(url, options) {
+		return this._call('webMap', Object.assign({ url: webUrl('url', url) }, webOptions(options)));
+	}
+
+	webLinks(url, options) {
+		return this._call('webLinks', Object.assign({ url: webUrl('url', url) }, webOptions(options)));
+	}
+
+	webMetadata(url, options) {
+		return this._call('webMetadata', Object.assign({ url: webUrl('url', url) }, webOptions(options)));
+	}
+
+	webSitemap(url, options) {
+		return this._call('webSitemap', Object.assign({ url: webUrl('url', url) }, webOptions(options)));
+	}
+
+	webParsePdf(url, options) {
+		return this._call('webParsePdf', Object.assign({ url: webUrl('url', url) }, webOptions(options)));
+	}
+
+	webDiff(options) {
+		const config = options || {};
+		const input = { url: webUrl('url', config.url) };
+		for (const key of ['previous_text', 'previous_url', 'current_text']) {
+			if (config[key] !== undefined) input[key] = String(config[key]);
+		}
+		const picked = webOptions(config);
+		for (const key of ['previous_text', 'previous_url', 'current_text']) {
+			if (picked[key] !== undefined) input[key] = picked[key];
+		}
+		return this._call('webDiff', input);
+	}
+
+	webExtract(options) {
+		const config = options || {};
+		if (!config.schema || typeof config.schema !== 'object' || Array.isArray(config.schema)) {
+			throw new TypeError('schema must be an object.');
+		}
+		return this._call('webExtract', Object.assign({ url: webUrl('url', config.url), schema: config.schema }, webOptions(config)));
+	}
+
+	webSiteSearch(url, search, options) {
+		return this._call('webSiteSearch', Object.assign({
+			url: webUrl('url', url),
+			search: requiredString('search', search, 100)
+		}, webOptions(options)));
+	}
+
+	webSearch(options) {
+		const config = options || {};
+		const input = { query: requiredString('query', config.query, 200) };
+		if (config.sources !== undefined) {
+			input.sources = nonEmptyList('sources', config.sources, 3);
+			for (const source of input.sources) {
+				if (!['naver', 'daum', 'google'].includes(source)) throw new RangeError('sources must contain naver, daum or google.');
+			}
+		}
+		return this._call('webSearch', Object.assign(input, webOptions(config)));
+	}
+
+	webCrawl(options) {
+		const config = options || {};
+		return this._call('webCrawl', Object.assign({ url: webUrl('url', config.url) }, webOptions(config)));
+	}
+
+	webBatchScrape(options) {
+		const config = options || {};
+		return this._call('webBatchScrape', Object.assign({ urls: webList('urls', config.urls, 50) }, webOptions(config)));
+	}
+
+	priceWatch(url, options) {
+		return this._call('priceWatch', Object.assign({ url: webUrl('url', url) }, webOptions(options)));
+	}
+
+	subsidyProgram(keyword, options) {
+		return this._call('subsidyProgram', Object.assign({ keyword: webKeyword('keyword', keyword) }, webOptions(options)));
+	}
+
+	companyNews(keyword, options) {
+		return this._call('companyNews', Object.assign({ keyword: webKeyword('keyword', keyword) }, webOptions(options)));
+	}
+
+	realestateNews(keyword, options) {
+		return this._call('realestateNews', Object.assign({ keyword: webKeyword('keyword', keyword) }, webOptions(options)));
+	}
+
+	// 접수형(web_search·web_crawl·web_batch_scrape)의 상태·결과 조회.
+	getWebJob(jobId) {
+		const id = requiredString('jobId', jobId, 128);
+		return this._call('getWebJob', null, null, { endpoint: '/rest/web_jobs/status?job_id=' + encodeURIComponent(id) });
 	}
 
 	ventureBusiness(businessNumber) {

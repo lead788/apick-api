@@ -3,6 +3,12 @@
 - 상품별 사용법 문서(`reference/`) 112종과 README 구역을 추가했습니다: 입력값(한·영 설명), 응답 샘플(개인정보·키 가림), 응답 필드, 오류. 코드 동작 변경은 없습니다.
 - Added 112 per-product guides (`reference/`) and a README section: inputs (Korean and English), sample responses (personal data and keys masked), response fields and errors. No code changes.
 
+## 6.31.0 (2026-12-13)
+
+- 웹 데이터 상품 18종을 추가했습니다. 동기 17종(`webScrape`·`webReader`·`webMap`·`webLinks`·`webMetadata`·`webSitemap`·`webParsePdf`·`webDiff`·`webExtract`·`webSiteSearch`·`priceWatch`·`subsidyProgram`·`companyNews`·`realestateNews` 등)은 호출 한 번에 결과를 받고, 접수형 3종(`webSearch`·`webCrawl`·`webBatchScrape`)은 `getWebJob(job_id)` 로 결과를 조회합니다. 입력은 JSON 으로 보내고 `formats`·`onlyMainContent`·`maxAgeMs` 같은 camelCase 옵션을 서버 필드로 바꿉니다.
+- Added 18 web data services. Synchronous calls return the result immediately; `webSearch`, `webCrawl` and `webBatchScrape` return a job that `getWebJob(jobId)` resolves. Request bodies are JSON and camelCase options map to the server's snake_case fields.
+
+
 ## 6.30.2 (2026-12-12)
 
 - `vehicleModelInfo` 응답 문서에 `data.이미지`(공식 이미지)와 `data.대표이미지`(공식 이미지가 없는 차종의 모델 대표 이미지, AI 편집)를 적었습니다. `대표이미지` 는 `url`·`구분`·`정확도`·`출처`(원본·원본주소·저작자·라이선스)로 이루어지며, 원본 이미지의 라이선스에 따라 `출처` 를 함께 표시해야 합니다. 메서드와 요청 형식은 그대로입니다.

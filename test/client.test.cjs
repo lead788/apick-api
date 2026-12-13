@@ -58,12 +58,40 @@ test('vehicleCatalog sends brand-only and paging filters and validates limits be
 	assert.equal(requests.length, 3);
 });
 
-test('exports a focused catalog of 183 named services', () => {
-	assert.equal(Object.keys(SERVICES).length, 189);
+test('exports a focused catalog of 207 named services', () => {
+	assert.equal(Object.keys(SERVICES).length, 207);
 	for (const name of Object.keys(SERVICES)) {
 		assert.equal(typeof ApickClient.prototype[name], 'function');
 		assert.match(SERVICES[name].endpoint, /^\/rest\//);
 	}
+});
+
+test('web data services send JSON and map camelCase options to snake_case', async () => {
+	const requests = [];
+	const client = new ApickClient({ apiKey: 'test-key', baseUrl: 'https://api.example.test', fetch: async (url, options) => {
+		requests.push({ url, method: options.method, type: options.headers['Content-Type'], body: options.body ? JSON.parse(options.body) : null });
+		return jsonResponse({ data: { ok: true }, api: { success: true, cost: 30 } });
+	} });
+	await client.webScrape({ url: 'https://example.com/a', formats: ['markdown'], onlyMainContent: true, maxAgeMs: 0 });
+	await client.webReader('https://example.com/b', { format: 'text' });
+	await client.webDiff({ url: 'https://example.com/c', previousText: 'before', currentText: 'after' });
+	await client.webExtract({ url: 'https://example.com/d', schema: { title: 'h1' }, prompt: '제목' });
+	await client.webSearch({ query: '에이픽', sources: ['naver', 'google'], limit: 10 });
+	await client.webBatchScrape({ urls: ['https://example.com/e', 'https://example.com/f'], formats: ['markdown'] });
+	await client.getWebJob('job-123');
+	assert.equal(requests[0].url, 'https://api.example.test/rest/web_scrape');
+	assert.equal(requests[0].type, 'application/json');
+	assert.deepEqual(requests[0].body, { url: 'https://example.com/a', formats: ['markdown'], only_main_content: true, max_age_ms: 0 });
+	assert.deepEqual(requests[1].body, { url: 'https://example.com/b', format: 'text' });
+	assert.deepEqual(requests[2].body, { url: 'https://example.com/c', previous_text: 'before', current_text: 'after' });
+	assert.deepEqual(requests[3].body, { url: 'https://example.com/d', schema: { title: 'h1' }, prompt: '제목' });
+	assert.deepEqual(requests[4].body, { query: '에이픽', sources: ['naver', 'google'], limit: 10 });
+	assert.deepEqual(requests[5].body, { urls: ['https://example.com/e', 'https://example.com/f'], formats: ['markdown'] });
+	assert.equal(requests[6].url, 'https://api.example.test/rest/web_jobs/status?job_id=job-123');
+	assert.equal(requests[6].method, 'GET');
+	assert.throws(() => client.webReader('ftp://example.com/a'), TypeError);
+	assert.throws(() => client.webExtract({ url: 'https://example.com/a', schema: [] }), TypeError);
+	assert.throws(() => client.webSearch({ query: 'x', sources: ['bing'] }), RangeError);
 });
 
 test('keeps the API key out of enumerable client state', () => {

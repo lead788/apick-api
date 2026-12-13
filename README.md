@@ -185,6 +185,32 @@ curl -X POST https://apick.app/rest/biz_detail \
 
 <!-- product-reference:end -->
 
+## 웹 데이터 / Web data
+
+한국어 사이트(EUC-KR·CP949)와 자바스크립트 렌더링 페이지를 같은 키로 수집합니다. Jina Reader·Firecrawl 과 비슷한 입력을 쓰고, 결과는 `data`·`api` 봉투로 돌려줍니다.
+
+```js
+const page = await apick.webReader('https://example.com/news/1', { format: 'markdown' });
+const map = await apick.webMap('https://example.com', { limit: 500 });
+const found = await apick.webSearch({ query: '에이픽', sources: ['naver', 'google'], limit: 10 });
+const job = await apick.getWebJob(found.data.job_id);
+const items = await apick.webExtract({
+  url: 'https://example.com/item/1',
+  schema: { title: 'h1', price: '.price' },
+});
+```
+
+| 메서드 | 상품 | 방식 |
+| --- | --- | --- |
+| `webScrape` · `webReader` · `webLinks` · `webMetadata` · `webParsePdf` | 본문·링크·메타·PDF | 동기 |
+| `webMap` · `webSitemap` · `webDiff` · `webExtract` · `webSiteSearch` | 지도·비교·구조화 추출 | 동기 |
+| `webSearch` · `webCrawl` · `webBatchScrape` | 검색·크롤·배치 | 접수 후 `getWebJob` |
+| `priceWatch` · `subsidyProgram` · `companyNews` · `realestateNews` | 가격·지원사업·뉴스 | 동기 |
+
+접수형은 `POST` 응답의 `data.job_id` 로 `getWebJob(job_id)` 를 폴링합니다. `status` 가 `completed` 이면 `data.result` 에 결과가 있습니다.
+
+Web data products share the same key and response envelope. Async products return a `job_id`; poll with `getWebJob`.
+
 ## 에이픽이 지원하는 전체 상품 (353개)
 
 에이픽의 모든 상품은 **같은 인증키 하나**로 쓸 수 있습니다. 상품마다 이용 방법은 세 가지입니다.

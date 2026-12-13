@@ -1887,12 +1887,79 @@ export interface VehicleCatalogSpecData {
 	안내?: string;
 }
 
+/** 웹 데이터 공통 옵션. 모든 응답은 `data`(결과)와 `api`(과금·성공 여부)로 나뉜다. */
+export interface WebCommonOptions {
+	formats?: string[];
+	format?: 'markdown' | 'text' | 'html';
+	onlyMainContent?: boolean;
+	maxChars?: number;
+	maxAgeMs?: number;
+	includeTags?: string[];
+	excludeTags?: string[];
+	javascript?: boolean;
+	waitMs?: number;
+	limit?: number;
+	search?: string;
+	maxLinks?: number;
+	sameOrigin?: boolean;
+	timeoutMs?: number;
+	previousText?: string;
+	previousUrl?: string;
+	currentText?: string;
+	previousPrice?: number;
+	selector?: string;
+	prompt?: string;
+	maxDepth?: number;
+}
+export interface WebScrapeOptions extends WebCommonOptions { url: string }
+export interface WebExtractOptions extends WebCommonOptions { url: string; schema: Record<string, unknown> }
+export interface WebDiffOptions extends WebCommonOptions { url: string }
+export interface WebSearchOptions extends WebCommonOptions { query: string; sources?: Array<'naver' | 'daum' | 'google'> }
+export interface WebCrawlOptions extends WebCommonOptions { url: string }
+export interface WebBatchScrapeOptions extends WebCommonOptions { urls: string[] }
+
 export class ApickClient {
 	createVideoJob(model: VideoModel, prompt: string, options?: VideoJobOptions): Promise<ApickResult<VideoJobData>>;
 	getVideoJob(model: VideoModel, jobId: string): Promise<ApickResult<VideoJobData>>;
 	downloadVideoResult(model: VideoModel, jobId: string): Promise<ApickBinaryResult>;
 	constructor(apiKeyOrOptions: string | ApickClientOptions);
 	businessDetails(businessNumber: string): Promise<ApickResult>;
+	/** 웹 페이지를 Markdown·링크·메타데이터로 수집한다. */
+	webScrape(options: WebScrapeOptions): Promise<ApickResult>;
+	/** URL 하나를 본문 Markdown 으로 바꾼다(Jina Reader 호환). */
+	webReader(url: string, options?: WebCommonOptions): Promise<ApickResult>;
+	/** 사이트의 URL 지도를 만든다. */
+	webMap(url: string, options?: WebCommonOptions): Promise<ApickResult>;
+	/** 페이지 안의 링크를 추출한다. */
+	webLinks(url: string, options?: WebCommonOptions): Promise<ApickResult>;
+	/** 제목·설명·OG 이미지·JSON-LD 를 읽는다. */
+	webMetadata(url: string, options?: WebCommonOptions): Promise<ApickResult>;
+	/** sitemap.xml 의 URL 목록을 읽는다. */
+	webSitemap(url: string, options?: WebCommonOptions): Promise<ApickResult>;
+	/** PDF 텍스트를 추출한다. */
+	webParsePdf(url: string, options?: WebCommonOptions): Promise<ApickResult>;
+	/** 이전 본문과 현재 페이지를 비교한다. */
+	webDiff(options: WebDiffOptions): Promise<ApickResult>;
+	/** CSS 선택자 또는 AI 프롬프트로 필드를 추출한다. */
+	webExtract(options: WebExtractOptions): Promise<ApickResult>;
+	/** 사이트 안에서 키워드가 걸린 페이지를 찾는다. */
+	webSiteSearch(url: string, search: string, options?: WebCommonOptions): Promise<ApickResult>;
+	/** 네이버·다음·구글 검색 결과를 모은다(접수형). */
+	webSearch(options: WebSearchOptions): Promise<ApickResult>;
+	/** 여러 페이지를 크롤한다(접수형). */
+	webCrawl(options: WebCrawlOptions): Promise<ApickResult>;
+	/** URL 목록을 한 번에 수집한다(접수형). */
+	webBatchScrape(options: WebBatchScrapeOptions): Promise<ApickResult>;
+	/** 상품 페이지 가격과 변동을 확인한다. */
+	priceWatch(url: string, options?: WebCommonOptions): Promise<ApickResult>;
+	/** 기업마당 지원사업 공고를 검색한다. */
+	subsidyProgram(keyword: string, options?: WebCommonOptions): Promise<ApickResult>;
+	/** 기업 뉴스를 검색한다. */
+	companyNews(keyword: string, options?: WebCommonOptions): Promise<ApickResult>;
+	/** 부동산 뉴스를 검색한다. */
+	realestateNews(keyword: string, options?: WebCommonOptions): Promise<ApickResult>;
+	/** 접수형 작업의 상태·결과를 조회한다. `status === 'completed'` 이면 `data.result` 에 결과가 있다. */
+	getWebJob(jobId: string): Promise<ApickResult>;
 	ventureBusiness(businessNumber: string): Promise<ApickResult>;
 	/** 통신판매업 신고 이력 전부(건당 10P, 결제 이력 필요, 이력 0건은 차감 없음). */
 	ecommerceRegistration(businessNumber: string): Promise<ApickResult<EcommerceRegistration>>;

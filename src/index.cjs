@@ -574,6 +574,11 @@ function registryCorporateTarget(input) {
 	return corp ? { corp_reg_no: corp } : { biz_no: biz };
 }
 
+// 등기 검색 쪽 번호. 1~50 정수, 생략하면 서버가 1쪽을 돌려준다.
+function registrySearchPage(options) {
+	return optionalRangeInteger('page', (options || {}).page, 1, 50);
+}
+
 function geoTarget(input, name) {
 	const config = input || {};
 	if (typeof config === 'string') return { address: requiredString(name, config, 300) };
@@ -1903,14 +1908,20 @@ class ApickClient {
 		return this._call('geoNeighborhood', geoTarget(input, 'input'));
 	}
 
-	// 부동산 등기 검색. 주소(도로명·지번) 또는 부동산고유번호 14자리. 결과가 없으면 과금되지 않는다.
-	registryRealestateSearch(query) {
-		return this._call('registryRealestateSearch', { query: requiredString('query', query, 200) });
+	// 부동산 등기 검색. 주소(도로명·지번) 또는 부동산고유번호 14자리. 결과가 많으면 { page } 로 다음 10건을 받는다(쪽마다 40P).
+	registryRealestateSearch(query, options) {
+		const body = { query: requiredString('query', query, 200) };
+		const page = registrySearchPage(options);
+		if (page !== undefined) body.page = page;
+		return this._call('registryRealestateSearch', body);
 	}
 
-	// 법인 등기 검색. corpRegNo(법인등록번호 13자리) 또는 bizNo(사업자등록번호 10자리) 중 하나.
+	// 법인 등기 검색. corpRegNo(법인등록번호 13자리) 또는 bizNo(사업자등록번호 10자리) 중 하나. page(1~50)를 주면 10건씩 나눠 받는다.
 	registryCorporateSearch(input) {
-		return this._call('registryCorporateSearch', registryCorporateTarget(input));
+		const body = registryCorporateTarget(input);
+		const page = registrySearchPage(input);
+		if (page !== undefined) body.page = page;
+		return this._call('registryCorporateSearch', body);
 	}
 
 	// 등기 열람·발급은 '접수 → 결과 조회' 2단계다(서버 2026-11-17 변경).

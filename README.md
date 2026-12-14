@@ -423,8 +423,8 @@ Web data products share the same key and response envelope. Async products retur
 | `registryDocVerify(issueNo, options)` | 등기·증명서 발급확인 / Registry certificate verification | JSON |
 | `corpFinance(crno, options)` | 기업 재무정보 / Corporate financial statements | JSON |
 | `buildingRegister(options)` | 건축물대장 / Building register | JSON |
-| `registryRealestateSearch(query)` | 부동산 등기 검색 / Real-estate registry search | JSON |
-| `registryCorporateSearch({ corpRegNo | bizNo })` | 법인 등기 검색 / Corporate registry search | JSON |
+| `registryRealestateSearch(query, { page })` | 부동산 등기 검색 / Real-estate registry search | JSON |
+| `registryCorporateSearch({ corpRegNo | bizNo, page })` | 법인 등기 검색 / Corporate registry search | JSON |
 | `createRegistryRealestateJob(options)` / `createRegistryCorporateJob(options)` | 등기 열람·발급: 접수 후 완료까지 기다려 PDF 반환(열람 1300P·발급 1700P, 실패 시 결과 조회 때 환급) / Registry view or issue: submits and waits for the PDF (refund on the result call when it fails) | PDF |
 | `submitRegistryRealestateJob(options)` / `submitRegistryCorporateJob(options)` | 등기 접수만(`jobId` 반환) / Submit a registry job only | JSON |
 | `getRegistryResult(jobId, { format })` / `waitRegistryResult(jobId, options)` | 등기 결과 조회 1회·완료까지 반복(처리 중 0P, 완료 첫 조회 0P, 재조회 30P) / Registry result once or until done | PDF·JSON |

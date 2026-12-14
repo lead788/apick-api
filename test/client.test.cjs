@@ -1274,6 +1274,11 @@ test('registry issue submits, polls the result endpoint and returns the PDF', as
 	assert.equal(client.getRegistryJob, undefined);
 	assert.equal(client.downloadRegistryPdf, undefined);
 	assert.throws(() => client.registryCorporateSearch({}), /corpRegNo or bizNo/);
+	await client.registryRealestateSearch('서울특별시 가상구 가상로 1', { page: 2 });
+	await client.registryCorporateSearch({ bizNo: '123-45-67890', page: 3 });
+	assert.deepEqual(requests.slice(-2).map(r => r.body), [{ query: '서울특별시 가상구 가상로 1', page: '2' }, { biz_no: '1234567890', page: '3' }]);
+	assert.throws(() => client.registryRealestateSearch('서울특별시 가상구 가상로 1', { page: 0 }), /page/);
+	assert.throws(() => client.registryCorporateSearch({ corpRegNo: '1101110000001', page: 51 }), /page/);
 	assert.throws(() => client.createRegistryRealestateJob({}), /query or pin/);
 	assert.throws(() => client.createRegistryRealestateJob({ pin: '11461996012345', waitTimeoutMs: 10 }), /timeoutMs/);
 	assert.throws(() => client.getRegistryResult('../x'), /jobId/);

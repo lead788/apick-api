@@ -640,3 +640,8 @@ Adds the Subagent integration and usage-based installed-agent contract. Existing
 
 - 상품별 사용법 문서에 법원경매 분석·유튜브 계정·커머스 감시·URL 도구 등 신규 상품 문서를 추가하고 목록을 갱신했습니다. / Added per-product guides for the new products and refreshed the index.
 - 기능 동작은 바뀌지 않았습니다. / No functional changes.
+
+## 6.32.0 (2026-12-14)
+
+- 등기 검색에 쪽 번호를 추가했습니다. `registryRealestateSearch(query, { page })`, `registryCorporateSearch({ corpRegNo | bizNo, page })` 로 10건씩 나눠 받고(1~50, 쪽마다 40P), 응답의 `has_next` 로 다음 쪽을 확인합니다. `page` 를 생략하면 이전과 같습니다.
+- Added `page` to the registry searches: `registryRealestateSearch(query, { page })` and `registryCorporateSearch({ corpRegNo | bizNo, page })` return 10 results per page (1~50, 40P per page); check `has_next` for another page. Without `page` behavior is unchanged.

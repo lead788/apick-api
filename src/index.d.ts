@@ -795,6 +795,11 @@ export interface GeoTarget {
 
 export type RegistryCorporateTarget = { readonly corpRegNo: string; readonly bizNo?: undefined } | { readonly bizNo: string; readonly corpRegNo?: undefined };
 
+/** 등기 검색 쪽 번호. 쪽당 10건, 1~50, 쪽마다 40P. 생략하면 1쪽. */
+export interface RegistrySearchPageOptions {
+	readonly page?: number;
+}
+
 export interface RegistryRealestateJobOptions {
 	/** 검색에 사용한 주소 또는 부동산고유번호. pin 과 둘 중 하나는 필요하다. */
 	readonly query?: string;
@@ -2044,8 +2049,8 @@ export class ApickClient {
 	geoAddressAutocomplete(query: string, options?: { readonly category?: GeoAddrType; readonly size?: number }): Promise<ApickResult>;
 	geoDistrictBoundary(query: string | number, options?: { readonly level?: 'L1' | 'L2' | 'L3' | 'L4'; readonly simplify?: number; readonly includeGeometry?: boolean }): Promise<ApickResult>;
 	geoNeighborhood(input: string | GeoNeighborhoodInput): Promise<ApickResult>;
-	registryRealestateSearch(query: string): Promise<ApickResult>;
-	registryCorporateSearch(input: RegistryCorporateTarget): Promise<ApickResult>;
+	registryRealestateSearch(query: string, options?: RegistrySearchPageOptions): Promise<ApickResult>;
+	registryCorporateSearch(input: RegistryCorporateTarget & RegistrySearchPageOptions): Promise<ApickResult>;
 	/** 접수 후 완료될 때까지 결과 조회를 반복해 PDF 를 돌려준다(jobId 포함). 실패면 jobId·refunded 를 담은 ApickApiError. */
 	createRegistryRealestateJob(options: RegistryRealestateJobOptions & RegistryIssueWaitOptions): Promise<ApickBinaryResult>;
 	createRegistryCorporateJob(options: RegistryCorporateJobOptions & RegistryIssueWaitOptions): Promise<ApickBinaryResult>;

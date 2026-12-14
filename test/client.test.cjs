@@ -58,8 +58,8 @@ test('vehicleCatalog sends brand-only and paging filters and validates limits be
 	assert.equal(requests.length, 3);
 });
 
-test('exports a focused catalog of 207 named services', () => {
-	assert.equal(Object.keys(SERVICES).length, 207);
+test('exports a focused catalog of 214 named services', () => {
+	assert.equal(Object.keys(SERVICES).length, 214);
 	for (const name of Object.keys(SERVICES)) {
 		assert.equal(typeof ApickClient.prototype[name], 'function');
 		assert.match(SERVICES[name].endpoint, /^\/rest\//);
@@ -92,6 +92,29 @@ test('web data services send JSON and map camelCase options to snake_case', asyn
 	assert.throws(() => client.webReader('ftp://example.com/a'), TypeError);
 	assert.throws(() => client.webExtract({ url: 'https://example.com/a', schema: [] }), TypeError);
 	assert.throws(() => client.webSearch({ query: 'x', sources: ['bing'] }), RangeError);
+});
+
+test('firecrawl and jina compatible methods call the compat endpoints synchronously', async () => {
+	const requests = [];
+	const client = new ApickClient({ apiKey: 'test-key', baseUrl: 'https://api.example.test', fetch: async (url, options) => {
+		requests.push({ url, method: options.method, body: options.body ? JSON.parse(options.body) : null });
+		return jsonResponse({ success: true, data: { markdown: '# ok' } });
+	} });
+	await client.firecrawlScrape({ url: 'https://example.com/a', formats: ['markdown'], actions: [{ type: 'click', selector: '#more' }], mobile: true });
+	await client.firecrawlSearch({ query: '에이픽', limit: 5 });
+	await client.firecrawlExtract({ urls: ['https://example.com/b'], prompt: '가격만' });
+	await client.jinaReader('https://example.com/c', { format: 'text' });
+	await client.jinaSearch('에이픽', { limit: 3 });
+	assert.equal(requests[0].url, 'https://api.example.test/rest/v1/scrape');
+	assert.deepEqual(requests[0].body, { url: 'https://example.com/a', formats: ['markdown'], actions: [{ type: 'click', selector: '#more' }], mobile: true });
+	assert.equal(requests[1].url, 'https://api.example.test/rest/v1/search');
+	assert.deepEqual(requests[1].body, { query: '에이픽', limit: 5 });
+	assert.equal(requests[2].url, 'https://api.example.test/rest/v1/extract');
+	assert.deepEqual(requests[2].body, { urls: ['https://example.com/b'], prompt: '가격만' });
+	assert.equal(requests[3].url, 'https://api.example.test/rest/r/https://example.com/c?format=text');
+	assert.equal(requests[3].method, 'GET');
+	assert.equal(requests[4].url, 'https://api.example.test/rest/jina/search?q=' + encodeURIComponent('에이픽') + '&limit=3');
+	assert.throws(() => client.firecrawlExtract({ url: 'https://example.com/d' }), TypeError);
 });
 
 test('keeps the API key out of enumerable client state', () => {

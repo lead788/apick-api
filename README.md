@@ -214,29 +214,39 @@ curl -X POST https://apick.app/rest/biz_detail \
 
 ## 웹 데이터 / Web data
 
-한국어 사이트(EUC-KR·CP949)와 자바스크립트 렌더링 페이지를 같은 키로 수집합니다. Jina Reader·Firecrawl 과 비슷한 입력을 쓰고, 결과는 `data`·`api` 봉투로 돌려줍니다.
+한국어 사이트(EUC-KR·CP949)와 자바스크립트 렌더링 페이지를 같은 키로 수집합니다. Jina Reader·Firecrawl 과 같은 입력·호환 경로(`/rest/r/*`, `/rest/s/*`, `/rest/v1/*`, `/rest/v2/*`)를 쓰고, 모든 호출이 요청 안에서 결과를 돌려줍니다. 결과는 `data`·`api` 봉투에 담깁니다.
 
 ```js
 const page = await apick.webReader('https://example.com/news/1', { format: 'markdown' });
 const map = await apick.webMap('https://example.com', { limit: 500 });
 const found = await apick.webSearch({ query: '에이픽', sources: ['naver', 'google'], limit: 10 });
-const job = await apick.getWebJob(found.data.job_id);
+const crawl = await apick.webCrawl({
+  url: 'https://example.com', limit: 10, maxDepth: 1, includePaths: ['/news/'],
+});
+const batch = await apick.webBatchScrape({ urls: ['https://example.com/a', 'https://example.com/b'], formats: ['markdown'] });
 const items = await apick.webExtract({
   url: 'https://example.com/item/1',
   schema: { title: 'h1', price: '.price' },
 });
+const scraped = await apick.firecrawlScrape({
+  url: 'https://example.com', actions: [{ type: 'click', selector: '#more' }], mobile: true,
+});
+const jina = await apick.jinaReader('https://example.com');
+const results = await apick.jinaSearch('에이픽', { limit: 10 });
 ```
 
 | 메서드 | 상품 | 방식 |
 | --- | --- | --- |
 | `webScrape` · `webReader` · `webLinks` · `webMetadata` · `webParsePdf` | 본문·링크·메타·PDF | 동기 |
 | `webMap` · `webSitemap` · `webDiff` · `webExtract` · `webSiteSearch` | 지도·비교·구조화 추출 | 동기 |
-| `webSearch` · `webCrawl` · `webBatchScrape` | 검색·크롤·배치 | 접수 후 `getWebJob` |
+| `webSearch` · `webCrawl` · `webBatchScrape` | 검색·크롤·배치 | 동기(성공 결과만 과금) |
+| `firecrawlScrape` · `firecrawlMap` · `firecrawlCrawl` · `firecrawlSearch` · `firecrawlBatchScrape` · `firecrawlExtract` | Firecrawl `/v1` 호환 | 동기 |
+| `jinaReader` · `jinaSearch` | Jina Reader·Search 호환 | 동기 |
 | `priceWatch` · `subsidyProgram` · `companyNews` · `realestateNews` | 가격·지원사업·뉴스 | 동기 |
 
-접수형은 `POST` 응답의 `data.job_id` 로 `getWebJob(job_id)` 를 폴링합니다. `status` 가 `completed` 이면 `data.result` 에 결과가 있습니다.
+`webCrawl`·`webBatchScrape` 는 성공한 페이지만 과금합니다(실패·빈 결과 0P). 공통 옵션 `actions`(wait·click·write·press·scroll), `mobile`, `removeBase64Images`, `jsonOptions`, `storeInCache`, `waitFor`, `includePaths`·`excludePaths`·`ignoreQueryParameters`·`allowExternalLinks`·`delay` 를 쓸 수 있습니다. 과거 접수형 작업은 `getWebJob(job_id)` 으로 조회합니다.
 
-Web data products share the same key and response envelope. Async products return a `job_id`; poll with `getWebJob`.
+All web data calls are synchronous. Crawl and batch scrape bill only successful pages (0P for failures and empty results), and the Firecrawl/Jina compatible methods return the same `data`·`api` envelope.
 
 ## 에이픽이 지원하는 전체 상품 (353개)
 

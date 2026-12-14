@@ -1892,6 +1892,14 @@ export interface VehicleCatalogSpecData {
 	안내?: string;
 }
 
+/** Firecrawl actions: 페이지를 연 뒤 차례로 실행한다. */
+export type WebAction =
+	| { type: 'wait'; milliseconds?: number; selector?: string; timeout?: number }
+	| { type: 'click'; selector: string }
+	| { type: 'write'; text: string; selector?: string }
+	| { type: 'press'; key: string }
+	| { type: 'scroll'; direction?: 'up' | 'down'; amount?: number };
+
 /** 웹 데이터 공통 옵션. 모든 응답은 `data`(결과)와 `api`(과금·성공 여부)로 나뉜다. */
 export interface WebCommonOptions {
 	formats?: string[];
@@ -1903,6 +1911,12 @@ export interface WebCommonOptions {
 	excludeTags?: string[];
 	javascript?: boolean;
 	waitMs?: number;
+	waitFor?: number | string;
+	actions?: WebAction[];
+	mobile?: boolean;
+	removeBase64Images?: boolean;
+	jsonOptions?: { prompt?: string; schema?: Record<string, unknown> };
+	storeInCache?: boolean;
 	limit?: number;
 	search?: string;
 	maxLinks?: number;
@@ -1915,13 +1929,31 @@ export interface WebCommonOptions {
 	selector?: string;
 	prompt?: string;
 	maxDepth?: number;
+	includePaths?: string[];
+	excludePaths?: string[];
+	ignoreQueryParameters?: boolean;
+	allowExternalLinks?: boolean;
+	delay?: number;
+	enableWebSearch?: boolean;
 }
 export interface WebScrapeOptions extends WebCommonOptions { url: string }
-export interface WebExtractOptions extends WebCommonOptions { url: string; schema: Record<string, unknown> }
+export interface WebExtractOptions extends WebCommonOptions {
+	url?: string;
+	urls?: string[];
+	schema?: Record<string, unknown>;
+	prompt?: string;
+}
 export interface WebDiffOptions extends WebCommonOptions { url: string }
 export interface WebSearchOptions extends WebCommonOptions { query: string; sources?: Array<'naver' | 'daum' | 'google'> }
 export interface WebCrawlOptions extends WebCommonOptions { url: string }
 export interface WebBatchScrapeOptions extends WebCommonOptions { urls: string[] }
+export interface FirecrawlSearchOptions extends WebCommonOptions { query: string }
+export interface FirecrawlExtractOptions extends WebCommonOptions {
+	url?: string;
+	urls?: string[];
+	schema?: Record<string, unknown>;
+	prompt?: string;
+}
 
 export class ApickClient {
 	createVideoJob(model: VideoModel, prompt: string, options?: VideoJobOptions): Promise<ApickResult<VideoJobData>>;
@@ -1949,11 +1981,11 @@ export class ApickClient {
 	webExtract(options: WebExtractOptions): Promise<ApickResult>;
 	/** 사이트 안에서 키워드가 걸린 페이지를 찾는다. */
 	webSiteSearch(url: string, search: string, options?: WebCommonOptions): Promise<ApickResult>;
-	/** 네이버·다음·구글 검색 결과를 모은다(접수형). */
+	/** 네이버·다음·구글 검색 결과를 요청 안에서 돌려준다. */
 	webSearch(options: WebSearchOptions): Promise<ApickResult>;
-	/** 여러 페이지를 크롤한다(접수형). */
+	/** 여러 페이지를 요청 안에서 크롤한다(성공 페이지당 5P). */
 	webCrawl(options: WebCrawlOptions): Promise<ApickResult>;
-	/** URL 목록을 한 번에 수집한다(접수형). */
+	/** URL 목록을 한 번에 수집한다(성공 페이지당 10P). */
 	webBatchScrape(options: WebBatchScrapeOptions): Promise<ApickResult>;
 	/** 상품 페이지 가격과 변동을 확인한다. */
 	priceWatch(url: string, options?: WebCommonOptions): Promise<ApickResult>;
@@ -1963,8 +1995,24 @@ export class ApickClient {
 	companyNews(keyword: string, options?: WebCommonOptions): Promise<ApickResult>;
 	/** 부동산 뉴스를 검색한다. */
 	realestateNews(keyword: string, options?: WebCommonOptions): Promise<ApickResult>;
-	/** 접수형 작업의 상태·결과를 조회한다. `status === 'completed'` 이면 `data.result` 에 결과가 있다. */
+	/** 옛 접수형 작업의 상태·결과를 조회한다(async:true 로 접수한 작업만). */
 	getWebJob(jobId: string): Promise<ApickResult>;
+	/** Firecrawl `/v1/scrape` 호환. body·응답 필드는 Firecrawl 과 같다. */
+	firecrawlScrape(options: WebScrapeOptions): Promise<ApickResult>;
+	/** Firecrawl `/v1/map` 호환. */
+	firecrawlMap(url: string, options?: WebCommonOptions): Promise<ApickResult>;
+	/** Firecrawl `/v1/crawl` 호환(동기 기본). */
+	firecrawlCrawl(options: WebCrawlOptions): Promise<ApickResult>;
+	/** Firecrawl `/v1/search` 호환(동기 기본). */
+	firecrawlSearch(options: FirecrawlSearchOptions): Promise<ApickResult>;
+	/** Firecrawl `/v1/batch/scrape` 호환(동기 기본). */
+	firecrawlBatchScrape(options: WebBatchScrapeOptions): Promise<ApickResult>;
+	/** Firecrawl `/v1/extract` 호환. */
+	firecrawlExtract(options: FirecrawlExtractOptions): Promise<ApickResult>;
+	/** Jina Reader 호환. `r.jina.ai/<url>` 처럼 GET 한다. */
+	jinaReader(url: string, options?: { format?: 'markdown' | 'text' | 'html' | 'screenshot' }): Promise<ApickResult>;
+	/** Jina Search 호환. */
+	jinaSearch(query: string, options?: { limit?: number }): Promise<ApickResult>;
 	ventureBusiness(businessNumber: string): Promise<ApickResult>;
 	/** 통신판매업 신고 이력 전부(건당 10P, 결제 이력 필요, 이력 0건은 차감 없음). */
 	ecommerceRegistration(businessNumber: string): Promise<ApickResult<EcommerceRegistration>>;

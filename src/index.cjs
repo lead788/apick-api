@@ -259,7 +259,16 @@ const SERVICE_DEFINITIONS = Object.freeze({
 	subsidyProgram: { endpoint: '/rest/subsidy_program', timeoutMs: 90_000, output: 'json', json: true },
 	companyNews: { endpoint: '/rest/company_news', timeoutMs: 90_000, output: 'json', json: true },
 	realestateNews: { endpoint: '/rest/realestate_news', timeoutMs: 90_000, output: 'json', json: true },
-	getWebJob: { endpoint: '/rest/web_jobs/status', method: 'GET', timeoutMs: 30_000, output: 'json' }
+	getWebJob: { endpoint: '/rest/web_jobs/status', method: 'GET', timeoutMs: 30_000, output: 'json' },
+	// Firecrawl 호환(동기 기본). 경로만 다르고 본문·응답 필드는 Firecrawl 과 같다.
+	firecrawlScrape: { endpoint: '/rest/v1/scrape', timeoutMs: 90_000, output: 'json', json: true },
+	firecrawlMap: { endpoint: '/rest/v1/map', timeoutMs: 90_000, output: 'json', json: true },
+	firecrawlCrawl: { endpoint: '/rest/v1/crawl', timeoutMs: 180_000, output: 'json', json: true },
+	firecrawlSearch: { endpoint: '/rest/v1/search', timeoutMs: 120_000, output: 'json', json: true },
+	firecrawlBatchScrape: { endpoint: '/rest/v1/batch/scrape', timeoutMs: 180_000, output: 'json', json: true },
+	firecrawlExtract: { endpoint: '/rest/v1/extract', timeoutMs: 180_000, output: 'json', json: true },
+	// Jina 호환.
+	jinaSearch: { endpoint: '/rest/jina/search', method: 'GET', timeoutMs: 120_000, output: 'json' }
 });
 
 const SERVICES = Object.freeze(Object.fromEntries(
@@ -326,7 +335,11 @@ function webOptions(options) {
 		format: 'format', maxLinks: 'max_links', sameOrigin: 'same_origin',
 		timeoutMs: 'timeout_ms', previousText: 'previous_text', previousUrl: 'previous_url',
 		currentText: 'current_text', previousPrice: 'previous_price', selector: 'selector',
-		prompt: 'prompt', sources: 'sources', maxDepth: 'max_depth'
+		prompt: 'prompt', sources: 'sources', maxDepth: 'max_depth',
+		actions: 'actions', mobile: 'mobile', waitFor: 'wait_for', removeBase64Images: 'remove_base64_images',
+		jsonOptions: 'json_options', storeInCache: 'store_in_cache', includePaths: 'include_paths',
+		excludePaths: 'exclude_paths', ignoreQueryParameters: 'ignore_query_parameters',
+		allowExternalLinks: 'allow_external_links', delay: 'delay', enableWebSearch: 'enable_web_search'
 	};
 	for (const [key, field] of Object.entries(map)) {
 		if (config[key] !== undefined) out[field] = config[key];
@@ -1284,12 +1297,22 @@ class ApickClient {
 		return this._call('webDiff', input);
 	}
 
+	// 선택자(schema)·프롬프트 추출. urls 여러 개와 enableWebSearch 도 받는다(동기).
 	webExtract(options) {
 		const config = options || {};
-		if (!config.schema || typeof config.schema !== 'object' || Array.isArray(config.schema)) {
-			throw new TypeError('schema must be an object.');
+		const input = {};
+		if (config.urls !== undefined) input.urls = webList('urls', config.urls, 20);
+		else if (config.url !== undefined) input.url = webUrl('url', config.url);
+		if (config.schema !== undefined) {
+			if (!config.schema || typeof config.schema !== 'object' || Array.isArray(config.schema)) {
+				throw new TypeError('schema must be an object.');
+			}
+			input.schema = config.schema;
 		}
-		return this._call('webExtract', Object.assign({ url: webUrl('url', config.url), schema: config.schema }, webOptions(config)));
+		if (config.prompt !== undefined) input.prompt = requiredString('prompt', config.prompt, 4000);
+		if (!input.schema && !input.prompt) throw new TypeError('schema or prompt is required.');
+		if (!input.urls && !input.url && config.enableWebSearch !== true) throw new TypeError('url, urls or enableWebSearch is required.');
+		return this._call('webExtract', Object.assign(input, webOptions(config)));
 	}
 
 	webSiteSearch(url, search, options) {
@@ -1337,10 +1360,63 @@ class ApickClient {
 		return this._call('realestateNews', Object.assign({ keyword: webKeyword('keyword', keyword) }, webOptions(options)));
 	}
 
-	// 접수형(web_search·web_crawl·web_batch_scrape)의 상태·결과 조회.
+	// 옛 접수형 작업의 상태·결과 조회(신규 요청은 모두 동기다. async:true 로 접수한 작업만 해당).
 	getWebJob(jobId) {
 		const id = requiredString('jobId', jobId, 128);
 		return this._call('getWebJob', null, null, { endpoint: '/rest/web_jobs/status?job_id=' + encodeURIComponent(id) });
+	}
+
+	// Firecrawl 호환(동기 기본). body·응답 필드는 Firecrawl 과 같다.
+	firecrawlScrape(options) {
+		const config = options || {};
+		return this._call('firecrawlScrape', Object.assign({ url: webUrl('url', config.url) }, webOptions(config)));
+	}
+
+	firecrawlMap(url, options) {
+		return this._call('firecrawlMap', Object.assign({ url: webUrl('url', url) }, webOptions(options)));
+	}
+
+	firecrawlCrawl(options) {
+		const config = options || {};
+		return this._call('firecrawlCrawl', Object.assign({ url: webUrl('url', config.url) }, webOptions(config)));
+	}
+
+	firecrawlSearch(options) {
+		const config = options || {};
+		const input = { query: requiredString('query', config.query, 300) };
+		return this._call('firecrawlSearch', Object.assign(input, webOptions(config)));
+	}
+
+	firecrawlBatchScrape(options) {
+		const config = options || {};
+		return this._call('firecrawlBatchScrape', Object.assign({ urls: webList('urls', config.urls, 50) }, webOptions(config)));
+	}
+
+	firecrawlExtract(options) {
+		const config = options || {};
+		const input = {};
+		if (config.urls !== undefined) input.urls = webList('urls', config.urls, 20);
+		else if (config.url !== undefined) input.url = webUrl('url', config.url);
+		if (config.prompt !== undefined) input.prompt = requiredString('prompt', config.prompt, 4000);
+		if (config.schema !== undefined) input.schema = config.schema;
+		if (config.enableWebSearch === true) input.enable_web_search = true;
+		if (!input.schema && !input.prompt) throw new TypeError('schema or prompt is required.');
+		return this._call('firecrawlExtract', Object.assign(input, webOptions(config)));
+	}
+
+	// Jina Reader 호환. r.jina.ai/<url> 처럼 URL 을 경로에 붙여 GET 한다.
+	jinaReader(url, options) {
+		const config = options || {};
+		const target = webUrl('url', url);
+		const endpoint = '/rest/r/' + target + (config.format ? '?format=' + encodeURIComponent(String(config.format)) : '');
+		return this._call('webReader', null, null, { endpoint: endpoint, method: 'GET' });
+	}
+
+	// Jina Search 호환(s.jina.ai/<query>).
+	jinaSearch(query, options) {
+		const config = options || {};
+		const q = requiredString('query', query, 300);
+		return this._call('jinaSearch', null, null, { endpoint: '/rest/jina/search?q=' + encodeURIComponent(q) + (config.limit ? '&limit=' + encodeURIComponent(String(config.limit)) : '') });
 	}
 
 	ventureBusiness(businessNumber) {

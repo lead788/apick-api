@@ -1,3 +1,10 @@
+## 6.33.0 (2026-12-14)
+
+- `webSearch`·`webCrawl`·`webBatchScrape` 가 접수형에서 **동기형**으로 바뀌었습니다. 호출 한 번에 결과를 받고, `webCrawl`·`webBatchScrape` 는 성공한 페이지만 과금합니다(실패·빈 결과 0P).
+- Firecrawl 호환 메서드를 추가했습니다: `firecrawlScrape`·`firecrawlMap`·`firecrawlCrawl`·`firecrawlSearch`·`firecrawlBatchScrape`·`firecrawlExtract`. Jina 호환 `jinaReader`·`jinaSearch` 도 추가했습니다.
+- 공통 옵션에 `actions`(wait·click·write·press·scroll), `mobile`, `removeBase64Images`, `jsonOptions`, `storeInCache`, `waitFor`, 크롤 필터(`includePaths`·`excludePaths`·`ignoreQueryParameters`·`allowExternalLinks`·`delay`)를 추가했습니다.
+- `webSearch`, `webCrawl` and `webBatchScrape` are now synchronous. Firecrawl-compatible methods (`firecrawlScrape`/`Map`/`Crawl`/`Search`/`BatchScrape`/`Extract`) and Jina-compatible `jinaReader`/`jinaSearch` were added, along with browser `actions`, `mobile`, `removeBase64Images`, `jsonOptions`, `storeInCache` and crawl filters.
+
 ## 6.30.3 (2026-12-13)
 
 - 상품별 사용법 문서(`reference/`) 112종과 README 구역을 추가했습니다: 입력값(한·영 설명), 응답 샘플(개인정보·키 가림), 응답 필드, 오류. 코드 동작 변경은 없습니다.

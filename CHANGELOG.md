@@ -1,3 +1,10 @@
+## 6.34.0 (2026-12-14)
+
+- `webLlmstxt`(사이트를 llms.txt 로 요약, 읽은 페이지당 과금)와 `webResearch`(질문 하나로 검색·읽기·종합, 근거 번호가 달린 `finalAnalysis`·`sources`)를 추가했습니다.
+- 호환 메서드를 추가했습니다: Firecrawl `firecrawlLlmstxt`(`/v2/llmstxt`)·`firecrawlDeepResearch`(`/v2/deep-research`), Jina `jinaReaderPost`(`POST /r`, url 또는 html)·`jinaDeepSearch`(chat.completions 모양).
+- `webScrape` 가 `url` 대신 `html` 을 받습니다. 공통 옵션에 `blockAds`·`withIframe`·`removeSelector`·`headers`, `webSearch` 에 `withContent`·`scrapeLimit`(결과 본문 함께 받기)를 더했습니다.
+- Added `webLlmstxt` (llms.txt for a site, billed per page read) and `webResearch` (search, read and synthesize with numbered sources). Added Firecrawl `firecrawlLlmstxt`/`firecrawlDeepResearch` and Jina `jinaReaderPost`/`jinaDeepSearch` compatible methods. `webScrape` accepts raw `html`; new options `blockAds`, `withIframe`, `removeSelector`, `headers`, and `webSearch` `withContent`/`scrapeLimit`.
+
 ## 6.33.0 (2026-12-14)
 
 - `webSearch`·`webCrawl`·`webBatchScrape` 가 접수형에서 **동기형**으로 바뀌었습니다. 호출 한 번에 결과를 받고, `webCrawl`·`webBatchScrape` 는 성공한 페이지만 과금합니다(실패·빈 결과 0P).

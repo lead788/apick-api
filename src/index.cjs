@@ -260,6 +260,9 @@ const SERVICE_DEFINITIONS = Object.freeze({
 	companyNews: { endpoint: '/rest/company_news', timeoutMs: 90_000, output: 'json', json: true },
 	realestateNews: { endpoint: '/rest/realestate_news', timeoutMs: 90_000, output: 'json', json: true },
 	getWebJob: { endpoint: '/rest/web_jobs/status', method: 'GET', timeoutMs: 30_000, output: 'json' },
+	// 2026-12-14: llms.txt 생성(페이지당 과금)·딥 리서치(근거 번호가 달린 종합 답변).
+	webLlmstxt: { endpoint: '/rest/web_llmstxt', timeoutMs: 150_000, output: 'json', json: true },
+	webResearch: { endpoint: '/rest/web_research', timeoutMs: 200_000, output: 'json', json: true },
 	// Firecrawl 호환(동기 기본). 경로만 다르고 본문·응답 필드는 Firecrawl 과 같다.
 	firecrawlScrape: { endpoint: '/rest/v1/scrape', timeoutMs: 90_000, output: 'json', json: true },
 	firecrawlMap: { endpoint: '/rest/v1/map', timeoutMs: 90_000, output: 'json', json: true },
@@ -268,7 +271,11 @@ const SERVICE_DEFINITIONS = Object.freeze({
 	firecrawlBatchScrape: { endpoint: '/rest/v1/batch/scrape', timeoutMs: 180_000, output: 'json', json: true },
 	firecrawlExtract: { endpoint: '/rest/v1/extract', timeoutMs: 180_000, output: 'json', json: true },
 	// Jina 호환.
-	jinaSearch: { endpoint: '/rest/jina/search', method: 'GET', timeoutMs: 120_000, output: 'json' }
+	jinaSearch: { endpoint: '/rest/jina/search', method: 'GET', timeoutMs: 120_000, output: 'json' },
+	firecrawlLlmstxt: { endpoint: '/rest/v2/llmstxt', timeoutMs: 150_000, output: 'json', json: true },
+	firecrawlDeepResearch: { endpoint: '/rest/v2/deep-research', timeoutMs: 200_000, output: 'json', json: true },
+	jinaReaderPost: { endpoint: '/rest/r', timeoutMs: 90_000, output: 'json', json: true },
+	jinaDeepSearch: { endpoint: '/rest/deepsearch/v1/chat/completions', timeoutMs: 200_000, output: 'json', json: true }
 });
 
 const SERVICES = Object.freeze(Object.fromEntries(
@@ -339,7 +346,11 @@ function webOptions(options) {
 		actions: 'actions', mobile: 'mobile', waitFor: 'wait_for', removeBase64Images: 'remove_base64_images',
 		jsonOptions: 'json_options', storeInCache: 'store_in_cache', includePaths: 'include_paths',
 		excludePaths: 'exclude_paths', ignoreQueryParameters: 'ignore_query_parameters',
-		allowExternalLinks: 'allow_external_links', delay: 'delay', enableWebSearch: 'enable_web_search'
+		allowExternalLinks: 'allow_external_links', delay: 'delay', enableWebSearch: 'enable_web_search',
+		// 2026-12-14: 광고 제거·iframe 펼치기·선택자 제거·전달 헤더, 검색 본문 함께 받기, llms.txt·딥 리서치 옵션.
+		blockAds: 'block_ads', withIframe: 'with_iframe', removeSelector: 'remove_selector', headers: 'headers',
+		withContent: 'with_content', scrapeLimit: 'scrape_limit', maxUrls: 'max_urls', showFullText: 'show_full_text',
+		analysisPrompt: 'analysis_prompt'
 	};
 	for (const [key, field] of Object.entries(map)) {
 		if (config[key] !== undefined) out[field] = config[key];
@@ -1257,7 +1268,11 @@ class ApickClient {
 	// 웹 데이터 18종(2026-12-13). URL·검색어만 필수이고 나머지는 옵션이다.
 	webScrape(options) {
 		const config = options || {};
-		return this._call('webScrape', Object.assign({ url: webUrl('url', config.url) }, webOptions(config)));
+		// url 대신 html(문자열, 5MB 이하)을 넣으면 받은 HTML 을 그대로 정제한다.
+		const input = config.html !== undefined && config.url === undefined
+			? { html: requiredString('html', config.html, 5 * 1024 * 1024) }
+			: { url: webUrl('url', config.url) };
+		return this._call('webScrape', Object.assign(input, webOptions(config)));
 	}
 
 	webReader(url, options) {
@@ -1360,6 +1375,16 @@ class ApickClient {
 		return this._call('realestateNews', Object.assign({ keyword: webKeyword('keyword', keyword) }, webOptions(options)));
 	}
 
+	// 사이트를 llms.txt 형식으로 요약한다(읽은 페이지당 과금, maxUrls 1~50, showFullText 로 llms-full.txt 도 받는다).
+	webLlmstxt(url, options) {
+		return this._call('webLlmstxt', Object.assign({ url: webUrl('url', url) }, webOptions(options)));
+	}
+
+	// 질문 하나로 검색·읽기·종합한다(finalAnalysis·sources). maxUrls 1~10, maxDepth 1~3.
+	webResearch(query, options) {
+		return this._call('webResearch', Object.assign({ query: requiredString('query', query, 1000) }, webOptions(options)));
+	}
+
 	// 옛 접수형 작업의 상태·결과 조회(신규 요청은 모두 동기다. async:true 로 접수한 작업만 해당).
 	getWebJob(jobId) {
 		const id = requiredString('jobId', jobId, 128);
@@ -1410,6 +1435,39 @@ class ApickClient {
 		const target = webUrl('url', url);
 		const endpoint = '/rest/r/' + target + (config.format ? '?format=' + encodeURIComponent(String(config.format)) : '');
 		return this._call('webReader', null, null, { endpoint: endpoint, method: 'GET' });
+	}
+
+	// Jina Reader POST 호환. url 또는 html 을 본문으로 보낸다.
+	jinaReaderPost(options) {
+		const config = options || {};
+		const input = {};
+		if (config.url !== undefined) input.url = webUrl('url', config.url);
+		if (config.html !== undefined) input.html = requiredString('html', config.html, 5 * 1024 * 1024);
+		if (!input.url && !input.html) throw new TypeError('url or html is required.');
+		return this._call('jinaReaderPost', input);
+	}
+
+	// Firecrawl `/v2/llmstxt` 호환.
+	firecrawlLlmstxt(options) {
+		const config = options || {};
+		return this._call('firecrawlLlmstxt', Object.assign({ url: webUrl('url', config.url) }, config.maxUrls !== undefined ? { maxUrls: config.maxUrls } : {}, config.showFullText !== undefined ? { showFullText: config.showFullText } : {}));
+	}
+
+	// Firecrawl `/v2/deep-research` 호환.
+	firecrawlDeepResearch(options) {
+		const config = options || {};
+		const input = { query: requiredString('query', config.query, 1000) };
+		for (const key of ['maxUrls', 'maxDepth', 'timeLimit', 'analysisPrompt']) if (config[key] !== undefined) input[key] = config[key];
+		return this._call('firecrawlDeepResearch', input);
+	}
+
+	// Jina DeepSearch 호환(OpenAI chat.completions 모양). 질문 문자열이나 messages 배열을 받는다.
+	jinaDeepSearch(queryOrMessages, options) {
+		const messages = Array.isArray(queryOrMessages)
+			? queryOrMessages
+			: [{ role: 'user', content: requiredString('query', queryOrMessages, 1000) }];
+		if (!messages.length) throw new TypeError('messages must not be empty.');
+		return this._call('jinaDeepSearch', Object.assign({ model: 'jina-deepsearch-v1', messages: messages }, options || {}));
 	}
 
 	// Jina Search 호환(s.jina.ai/<query>).

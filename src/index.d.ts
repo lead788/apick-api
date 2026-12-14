@@ -1935,8 +1935,27 @@ export interface WebCommonOptions {
 	allowExternalLinks?: boolean;
 	delay?: number;
 	enableWebSearch?: boolean;
+	/** 광고 네트워크 영역을 지운다(기본 true). */
+	blockAds?: boolean;
+	/** 같은 사이트 iframe 본문을 펼쳐 붙인다. */
+	withIframe?: boolean;
+	/** 지울 CSS 선택자(쉼표 문자열 또는 배열). */
+	removeSelector?: string | string[];
+	/** 대상 사이트로 넘길 헤더(cookie·user-agent·accept-language·referer 만). */
+	headers?: Record<string, string>;
+	/** webSearch: 결과 페이지 본문도 함께 받는다(1건당 추가 차감). */
+	withContent?: boolean;
+	/** webSearch: 본문을 읽을 결과 수(1~10). */
+	scrapeLimit?: number;
+	/** webLlmstxt·webResearch: 읽을 페이지 수. */
+	maxUrls?: number;
+	/** webLlmstxt: llms-full.txt 도 받는다. */
+	showFullText?: boolean;
+	/** webResearch: 종합 답변 작성 지시. */
+	analysisPrompt?: string;
 }
-export interface WebScrapeOptions extends WebCommonOptions { url: string }
+/** url 또는 html 중 하나가 필요하다. */
+export interface WebScrapeOptions extends WebCommonOptions { url?: string; html?: string }
 export interface WebExtractOptions extends WebCommonOptions {
 	url?: string;
 	urls?: string[];
@@ -1989,12 +2008,16 @@ export class ApickClient {
 	webBatchScrape(options: WebBatchScrapeOptions): Promise<ApickResult>;
 	/** 상품 페이지 가격과 변동을 확인한다. */
 	priceWatch(url: string, options?: WebCommonOptions): Promise<ApickResult>;
-	/** 기업마당 지원사업 공고를 검색한다. */
+	/** 정부 지원사업 공고를 검색한다. */
 	subsidyProgram(keyword: string, options?: WebCommonOptions): Promise<ApickResult>;
 	/** 기업 뉴스를 검색한다. */
 	companyNews(keyword: string, options?: WebCommonOptions): Promise<ApickResult>;
 	/** 부동산 뉴스를 검색한다. */
 	realestateNews(keyword: string, options?: WebCommonOptions): Promise<ApickResult>;
+	/** 사이트를 llms.txt 형식으로 요약한다(읽은 페이지당 과금). */
+	webLlmstxt(url: string, options?: WebCommonOptions): Promise<ApickResult>;
+	/** 질문 하나로 검색·읽기·종합한 답변(finalAnalysis·sources)을 받는다. */
+	webResearch(query: string, options?: WebCommonOptions): Promise<ApickResult>;
 	/** 옛 접수형 작업의 상태·결과를 조회한다(async:true 로 접수한 작업만). */
 	getWebJob(jobId: string): Promise<ApickResult>;
 	/** Firecrawl `/v1/scrape` 호환. body·응답 필드는 Firecrawl 과 같다. */
@@ -2011,6 +2034,14 @@ export class ApickClient {
 	firecrawlExtract(options: FirecrawlExtractOptions): Promise<ApickResult>;
 	/** Jina Reader 호환. `r.jina.ai/<url>` 처럼 GET 한다. */
 	jinaReader(url: string, options?: { format?: 'markdown' | 'text' | 'html' | 'screenshot' }): Promise<ApickResult>;
+	/** Jina Reader POST 호환(url 또는 html 본문). */
+	jinaReaderPost(options: { url?: string; html?: string }): Promise<ApickResult>;
+	/** Firecrawl `/v2/llmstxt` 호환. */
+	firecrawlLlmstxt(options: { url: string; maxUrls?: number; showFullText?: boolean }): Promise<ApickResult>;
+	/** Firecrawl `/v2/deep-research` 호환. */
+	firecrawlDeepResearch(options: { query: string; maxUrls?: number; maxDepth?: number; timeLimit?: number; analysisPrompt?: string }): Promise<ApickResult>;
+	/** Jina DeepSearch 호환(OpenAI chat.completions 모양 응답). */
+	jinaDeepSearch(queryOrMessages: string | Array<{ role: 'user' | 'assistant' | 'system'; content: string }>, options?: Record<string, unknown>): Promise<ApickResult>;
 	/** Jina Search 호환. */
 	jinaSearch(query: string, options?: { limit?: number }): Promise<ApickResult>;
 	ventureBusiness(businessNumber: string): Promise<ApickResult>;

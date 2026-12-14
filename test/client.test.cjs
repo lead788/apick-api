@@ -58,8 +58,8 @@ test('vehicleCatalog sends brand-only and paging filters and validates limits be
 	assert.equal(requests.length, 3);
 });
 
-test('exports a focused catalog of 214 named services', () => {
-	assert.equal(Object.keys(SERVICES).length, 214);
+test('exports a focused catalog of 220 named services', () => {
+	assert.equal(Object.keys(SERVICES).length, 220);
 	for (const name of Object.keys(SERVICES)) {
 		assert.equal(typeof ApickClient.prototype[name], 'function');
 		assert.match(SERVICES[name].endpoint, /^\/rest\//);
@@ -115,6 +115,35 @@ test('firecrawl and jina compatible methods call the compat endpoints synchronou
 	assert.equal(requests[3].method, 'GET');
 	assert.equal(requests[4].url, 'https://api.example.test/rest/jina/search?q=' + encodeURIComponent('에이픽') + '&limit=3');
 	assert.throws(() => client.firecrawlExtract({ url: 'https://example.com/d' }), TypeError);
+});
+
+test('llms.txt·deep research·html input and new compat endpoints', async () => {
+	const requests = [];
+	const client = new ApickClient({ apiKey: 'test-key', baseUrl: 'https://api.example.test', fetch: async (url, options) => {
+		requests.push({ url, method: options.method, body: options.body ? JSON.parse(options.body) : null });
+		return jsonResponse({ success: true, data: { markdown: '# ok' } });
+	} });
+	await client.webLlmstxt('https://example.com', { maxUrls: 3, showFullText: true });
+	await client.webResearch('최저임금', { maxUrls: 4, maxDepth: 2, analysisPrompt: '표로' });
+	await client.webScrape({ html: '<h1>안녕하세요 반갑습니다</h1>', blockAds: true, removeSelector: '.ad' });
+	await client.webSearch({ query: '에이픽', withContent: true, scrapeLimit: 2 });
+	await client.jinaReaderPost({ html: '<p>본문</p>' });
+	await client.firecrawlLlmstxt({ url: 'https://example.com', maxUrls: 2 });
+	await client.firecrawlDeepResearch({ query: '질문', maxDepth: 1 });
+	await client.jinaDeepSearch('질문');
+	assert.equal(requests[0].url, 'https://api.example.test/rest/web_llmstxt');
+	assert.deepEqual(requests[0].body, { url: 'https://example.com', max_urls: 3, show_full_text: true });
+	assert.equal(requests[1].url, 'https://api.example.test/rest/web_research');
+	assert.deepEqual(requests[1].body, { query: '최저임금', max_urls: 4, max_depth: 2, analysis_prompt: '표로' });
+	assert.deepEqual(requests[2].body, { html: '<h1>안녕하세요 반갑습니다</h1>', block_ads: true, remove_selector: '.ad' });
+	assert.deepEqual(requests[3].body, { query: '에이픽', with_content: true, scrape_limit: 2 });
+	assert.equal(requests[4].url, 'https://api.example.test/rest/r');
+	assert.equal(requests[5].url, 'https://api.example.test/rest/v2/llmstxt');
+	assert.equal(requests[6].url, 'https://api.example.test/rest/v2/deep-research');
+	assert.equal(requests[7].url, 'https://api.example.test/rest/deepsearch/v1/chat/completions');
+	assert.deepEqual(requests[7].body.messages, [{ role: 'user', content: '질문' }]);
+	assert.throws(() => client.webScrape({}), TypeError);
+	assert.throws(() => client.jinaReaderPost({}), TypeError);
 });
 
 test('keeps the API key out of enumerable client state', () => {

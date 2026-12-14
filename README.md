@@ -233,6 +233,12 @@ const scraped = await apick.firecrawlScrape({
 });
 const jina = await apick.jinaReader('https://example.com');
 const results = await apick.jinaSearch('에이픽', { limit: 10 });
+
+// llms.txt 생성·딥 리서치·HTML 직접 정제·검색 결과 본문 함께 받기
+const llms = await apick.webLlmstxt('https://example.com', { maxUrls: 10, showFullText: true });
+const answer = await apick.webResearch('2027년 최저임금 결정 과정', { maxUrls: 5, maxDepth: 2 });
+const cleaned = await apick.webScrape({ html: '<html>...</html>', blockAds: true, removeSelector: '.banner' });
+const withBody = await apick.webSearch({ query: '에이픽', withContent: true, scrapeLimit: 3 });
 ```
 
 | 메서드 | 상품 | 방식 |
@@ -241,10 +247,12 @@ const results = await apick.jinaSearch('에이픽', { limit: 10 });
 | `webMap` · `webSitemap` · `webDiff` · `webExtract` · `webSiteSearch` | 지도·비교·구조화 추출 | 동기 |
 | `webSearch` · `webCrawl` · `webBatchScrape` | 검색·크롤·배치 | 동기(성공 결과만 과금) |
 | `firecrawlScrape` · `firecrawlMap` · `firecrawlCrawl` · `firecrawlSearch` · `firecrawlBatchScrape` · `firecrawlExtract` | Firecrawl `/v1` 호환 | 동기 |
-| `jinaReader` · `jinaSearch` | Jina Reader·Search 호환 | 동기 |
+| `webLlmstxt` · `webResearch` | llms.txt 생성(페이지당)·딥 리서치(근거 번호가 달린 답변) | 동기 |
+| `firecrawlLlmstxt` · `firecrawlDeepResearch` | Firecrawl `/v2/llmstxt`·`/v2/deep-research` 호환 | 동기 |
+| `jinaReader` · `jinaReaderPost` · `jinaSearch` · `jinaDeepSearch` | Jina Reader(GET·POST)·Search·DeepSearch 호환 | 동기 |
 | `priceWatch` · `subsidyProgram` · `companyNews` · `realestateNews` | 가격·지원사업·뉴스 | 동기 |
 
-`webCrawl`·`webBatchScrape` 는 성공한 페이지만 과금합니다(실패·빈 결과 0P). 공통 옵션 `actions`(wait·click·write·press·scroll), `mobile`, `removeBase64Images`, `jsonOptions`, `storeInCache`, `waitFor`, `includePaths`·`excludePaths`·`ignoreQueryParameters`·`allowExternalLinks`·`delay` 를 쓸 수 있습니다. 과거 접수형 작업은 `getWebJob(job_id)` 으로 조회합니다.
+`webCrawl`·`webBatchScrape`·`webLlmstxt` 는 성공한 페이지만 과금합니다(실패·빈 결과 0P). `webSearch` 에 `withContent: true` 를 주면 결과 페이지 본문 1건당 추가 차감됩니다. `webScrape` 는 `url` 대신 `html` 을 받을 수 있고 `blockAds`·`withIframe`·`removeSelector`·`headers` 옵션을 씁니다. 공통 옵션 `actions`(wait·click·write·press·scroll), `mobile`, `removeBase64Images`, `jsonOptions`, `storeInCache`, `waitFor`, `includePaths`·`excludePaths`·`ignoreQueryParameters`·`allowExternalLinks`·`delay` 를 쓸 수 있습니다. 과거 접수형 작업은 `getWebJob(job_id)` 으로 조회합니다.
 
 All web data calls are synchronous. Crawl and batch scrape bill only successful pages (0P for failures and empty results), and the Firecrawl/Jina compatible methods return the same `data`·`api` envelope.
 

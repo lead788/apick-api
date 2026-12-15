@@ -285,6 +285,17 @@ console.log(full.data.alternatives); // 반대 가정으로 다시 계산한 배
 // 서류 간 불일치에는 배당 영향 effect('none' | 'possible')가 붙는다
 full.data.insights.checks.forEach((c) => console.log(c.level, c.basis, c.level_note, c.effect, c.title));
 
+// 감정평가서의 토지·건물 감정가를 주면 매각대금을 토지·건물 재원으로 나눠 배당합니다
+// (합계가 매각물건명세서 감정평가액과 같을 때만, 다르면 나누지 않고 점검 항목으로 알림)
+const split = await client.registryAiAnalysis({
+  documents: [{ pdf: landPdf }, { pdf: buildingPdf }, { pdf: statementPdf }],
+  appraisal: { land: 1130090400, building: 753393600, extra: 0 },
+});
+console.log(split.data.distribution.apportioned, split.data.distribution.pools); // true, { land, building }
+split.data.distribution.rows.forEach((r) => console.log(r.label, r.by_pool)); // 행마다 토지분·건물분
+console.log(split.data.price_thresholds); // 낙찰가 구간별로 어느 채권까지 전액 배당되는지
+console.log(split.data.quality.passed);   // 출고 전 자동 점검(배당 합계·표지와 본문 일치 등) 결과
+
 // 승인형(간편인증) 상품: 인증 요청 → 휴대폰 승인 → 결과 받기
 const { data } = await client.requestFamilyCertBasic({ name: '홍길동', birthDate: '19900101', phone: '01012345678', authProvider: 'kakao', rrn: '9001011234567' });
 const result = await client.getFamilyCertBasic(data.transactionId);

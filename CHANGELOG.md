@@ -1,3 +1,9 @@
+## 6.38.2 (2026-12-16)
+
+- `registryAiAnalysis` 사용 예시에 감정가 안분 입력 `appraisal`(`land`·`building`·`extra`·`priced_at`, 원)을 적었습니다. 합계가 매각물건명세서 감정평가액과 같으면 매각대금을 토지·건물 재원으로 나눠 배당하고(`distribution.apportioned`·`pools`·`rows[].by_pool`), 다르면 나누지 않고 점검 항목으로 알립니다.
+- 응답의 낙찰가 구간별 배당 `price_thresholds`와 출고 전 자동 점검 결과 `quality`를 예시에 적었습니다. 보고서 판본은 2.3입니다(`report.engine_build` 추가).
+- Documented the registry AI `appraisal` input (land/building apportionment), `price_thresholds` and `quality` fields.
+
 ## 6.38.1 (2026-12-16)
 
 - `registryAiAnalysis` 응답 예시에 점검 항목 필드를 적었습니다: `insights.checks[].basis`(`confirmed` 서류로 확인 | `conditional` 가정에 기댐, 가정에 기댄 항목은 최고 등급을 받지 않고 `level_note` 에 '확인 전'), 서류 간 불일치의 배당 영향 `effect`(`none`|`possible`). 토지 등기부만 넣으면 `summary_cards.small_tenants` 는 판단할 수 없어 `null` 입니다.

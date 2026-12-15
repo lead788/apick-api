@@ -1,3 +1,8 @@
+## 6.37.1 (2026-12-16)
+
+- `registryAiAnalysis`·`registryRealestateAi` 사용 예시에 새 입력을 적었습니다: `auction_lookup`(법원 경매 진행 정보 결합, 성공 시 80P)·`case_no`·`court`·`item_no`, 대안 가정 `subrogee_small_tenant`(`deny`|`allow`)·`claim_basis`(`max`|`claim`). 반대 가정의 배당표는 응답 `data.alternatives` 에 담깁니다.
+- Documented the new registry AI analysis inputs and the `data.alternatives` response field.
+
 ## 6.37.0 (2026-12-15)
 
 - 예/아니오 판정 메서드를 추가했습니다: `registryTrustCheck`·`registrySharedOwnership`(이미 발급받은 등기부 `jobId` 로 신탁 등기·공유 소유), `buildingAgeCheck`(사용승인 후 기준 연수 경과, 기본 30년), `bizActiveCheck`(계속사업자 여부), `bizCeoMatch`(대표자 이름 일치).

@@ -273,6 +273,15 @@ const rights = await client.callApi('court_auction_rights', { case_no: '2024타�
 const report = await client.registryAiAnalysis({ pdf: pdfBase64, format: 'pdf' });
 await report.save('report.pdf');
 
+// 등기부 여러 개 + 매각물건명세서, 법원 경매 진행 정보 결합(80P)과 대안 가정
+const full = await client.registryAiAnalysis({
+  documents: [{ pdf: landPdf }, { pdf: buildingPdf }, { pdf: statementPdf }],
+  auction_lookup: true,
+  subrogee_small_tenant: 'deny', // 보증기관 승계분 최우선변제 인정 안 함(기본) | 'allow'
+  claim_basis: 'max',            // 신청채권자 근저당권 채권최고액(기본) | 'claim'(경매 청구금액)
+});
+console.log(full.data.alternatives); // 반대 가정으로 다시 계산한 배당표
+
 // 승인형(간편인증) 상품: 인증 요청 → 휴대폰 승인 → 결과 받기
 const { data } = await client.requestFamilyCertBasic({ name: '홍길동', birthDate: '19900101', phone: '01012345678', authProvider: 'kakao', rrn: '9001011234567' });
 const result = await client.getFamilyCertBasic(data.transactionId);

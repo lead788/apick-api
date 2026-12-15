@@ -1,3 +1,9 @@
+## 6.39.0 (2026-12-16)
+
+- `courtAuctionAppraisal(options)`·`courtAuctionAppraisalStatus(jobId)`(법원 경매 감정평가서, 호출 1회 120P)를 추가했습니다. 원본 PDF 와 감정가 내역(`data.appraisal`: 토지·건물·제시외 금액, 명세서 감정평가액 대조 `matches`, 토지·건물 비율, 가격시점, 목적물·제시외 목록, 감정평가 요점)을 받고, `registry_ai_input` 은 `registryAiAnalysis` 의 `appraisal` 입력에 그대로 넣을 수 있습니다. `courtAuctionDocs` 의 `docType` 에도 `'appraisal'` 을 받습니다.
+- `courtAuction(caseNo, court, options)` 에 `detail`·`itemNo` 를 추가했습니다. 물건 하나의 상세(회차별 최저가 이력·매각결정기일·명세서 항목·목적물별 감정가·층별 구조·제시외 건물·감정평가 요점)가 `data.items[].detail` 로 오고 `data.detail_status` 로 결과를 알립니다(요금 같음).
+- Added `courtAuctionAppraisal`/`courtAuctionAppraisalStatus` and the `detail`/`itemNo` options of `courtAuction`.
+
 ## 6.38.2 (2026-12-16)
 
 - `registryAiAnalysis` 사용 예시에 감정가 안분 입력 `appraisal`(`land`·`building`·`extra`·`priced_at`, 원)을 적었습니다. 합계가 매각물건명세서 감정평가액과 같으면 매각대금을 토지·건물 재원으로 나눠 배당하고(`distribution.apportioned`·`pools`·`rows[].by_pool`), 다르면 나누지 않고 점검 항목으로 알립니다.

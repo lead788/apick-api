@@ -453,9 +453,16 @@ export interface CourtAuctionFileOptions {
 	readonly idempotencyKey?: string;
 }
 
+export interface CourtAuctionLookupOptions {
+	/** true 이면 물건 하나의 상세를 data.items[].detail 로 함께 받는다(요금 같음). */
+	readonly detail?: boolean;
+	/** 상세를 받을 물건 번호(1 이상, 생략하면 첫 물건). */
+	readonly itemNo?: number;
+}
+
 export interface CourtAuctionDocsOptions extends CourtAuctionFileOptions {
 	/** 'specification' 매각물건명세서(이미지로 만든 PDF), 'status_report' 현황조사서(JSON), 'all' 둘 다(기본). */
-	readonly docType?: 'specification' | 'status_report' | 'all';
+	readonly docType?: 'specification' | 'status_report' | 'appraisal' | 'all';
 }
 
 export interface CourtAuctionFileEntry {
@@ -479,6 +486,8 @@ export interface CourtAuctionFileJob {
 	readonly docs?: readonly CourtAuctionFileEntry[];
 	readonly images?: readonly CourtAuctionFileEntry[];
 	readonly json?: Record<string, unknown>;
+	/** 감정평가서(courtAuctionAppraisal·docType 'appraisal')일 때 감정가 내역. registry_ai_input 은 registryAiAnalysis 의 appraisal 입력. */
+	readonly appraisal?: Record<string, unknown> & { readonly registry_ai_input?: { readonly land: number; readonly building: number; readonly extra: number; readonly priced_at: string | null } | null };
 	readonly ocr_status?: string;
 	readonly skipped_doc_types?: readonly { readonly doc_type: string; readonly reason: 'not_published' | 'unsupported'; readonly publish_from?: string; readonly publish_until?: string }[];
 	readonly charged_point?: number;
@@ -2102,12 +2111,14 @@ export class ApickClient {
 	linkedinProfile(url: string): Promise<ApickResult<LinkedinProfile>>;
 	linkedinCompany(url: string): Promise<ApickResult<LinkedinCompany>>;
 	linkedinJob(url: string): Promise<ApickResult<LinkedinJob>>;
-	courtAuction(caseNo: string, court: string): Promise<ApickResult<CourtAuction>>;
+	courtAuction(caseNo: string, court: string, options?: CourtAuctionLookupOptions): Promise<ApickResult<CourtAuction>>;
 	courtAuctionSearch(options?: CourtAuctionSearchOptions): Promise<ApickResult<CourtAuctionSearch>>;
 	courtAuctionChanges(options?: CourtAuctionChangesOptions): Promise<ApickResult<CourtAuctionChanges>>;
 	courtAuctionPhotos(options: CourtAuctionFileOptions): Promise<ApickResult<CourtAuctionFileJob>>;
 	courtAuctionDocs(options: CourtAuctionDocsOptions): Promise<ApickResult<CourtAuctionFileJob>>;
 	courtAuctionDocsStatus(jobId: string): Promise<ApickResult<CourtAuctionFileJob>>;
+	courtAuctionAppraisal(options: CourtAuctionFileOptions): Promise<ApickResult<CourtAuctionFileJob>>;
+	courtAuctionAppraisalStatus(jobId: string): Promise<ApickResult<CourtAuctionFileJob>>;
 	courtAuctionJob(jobId: string): Promise<ApickResult<CourtAuctionFileJob>>;
 	courtAuctionJobFile(jobId: string, options?: CourtAuctionFileDownloadOptions): Promise<ApickBinaryResult>;
 	registryDocVerify(issueNo: string, options?: { readonly kind?: 'realestate' | 'corporate' | 'movable' }): Promise<ApickResult<RegistryDocVerify>>;

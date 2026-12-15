@@ -96,6 +96,8 @@ const SERVICE_DEFINITIONS = Object.freeze({
 	courtAuctionPhotos: { endpoint: '/rest/court_auction_photos', timeoutMs: 30_000, output: 'json' },
 	courtAuctionDocs: { endpoint: '/rest/court_auction_docs', timeoutMs: 30_000, output: 'json' },
 	courtAuctionDocsStatus: { endpoint: '/rest/court_auction_docs/status', timeoutMs: 20_000, output: 'json' },
+	courtAuctionAppraisal: { endpoint: '/rest/court_auction_appraisal', timeoutMs: 30_000, output: 'json' },
+	courtAuctionAppraisalStatus: { endpoint: '/rest/court_auction_appraisal/status', timeoutMs: 20_000, output: 'json' },
 	courtAuctionJob: { endpoint: '/rest/court_auction_jobs', method: 'GET', timeoutMs: 20_000, output: 'json' },
 	courtAuctionJobFile: { endpoint: '/rest/court_auction_jobs', method: 'GET', timeoutMs: 120_000, output: 'binary', filename: 'court_auction_file' },
 	bidNotice: { endpoint: '/rest/bid_notice', timeoutMs: 45_000, output: 'json' },
@@ -1266,8 +1268,8 @@ function courtAuctionFileInput(options, withDocType) {
 	};
 	if (withDocType) {
 		const docType = config.docType === undefined || config.docType === null || config.docType === '' ? undefined : String(config.docType);
-		if (docType !== undefined && !['specification', 'status_report', 'all'].includes(docType)) {
-			throw new RangeError("docType must be 'specification', 'status_report' or 'all'.");
+		if (docType !== undefined && !['specification', 'status_report', 'appraisal', 'all'].includes(docType)) {
+			throw new RangeError("docType must be 'specification', 'status_report', 'appraisal' or 'all'.");
 		}
 		input.doc_type = docType;
 	}
@@ -1894,10 +1896,17 @@ class ApickClient {
 	}
 
 	// 법원 경매사건. 사건번호와 법원(이름 또는 법원 코드)이 함께 필요하다.
-	courtAuction(caseNo, court) {
+	// options.detail 이 true 이면 물건 하나(options.itemNo, 생략하면 첫 물건)의 상세를 data.items[].detail 로 함께 받는다
+	// (회차별 최저가·매각결정기일·목적물별 감정가·층별 구조·제시외 건물·감정평가 요점 등, 요금 같음, 10초 이상 걸릴 수 있음).
+	courtAuction(caseNo, court, options) {
+		const config = options === undefined || options === null ? {} : options;
+		if (typeof config !== 'object' || Array.isArray(config)) throw new TypeError('options must be an object.');
+		if (config.detail !== undefined && typeof config.detail !== 'boolean') throw new TypeError('detail must be a boolean.');
 		return this._call('courtAuction', {
 			case_no: requiredString('caseNo', caseNo, 64),
-			court: requiredString('court', court, 64)
+			court: requiredString('court', court, 64),
+			detail: config.detail ? 'true' : undefined,
+			item_no: optionalRangeInteger('itemNo', config.itemNo, 1, 9999)
 		});
 	}
 
@@ -1967,6 +1976,18 @@ class ApickClient {
 	// 문서 작업 상태 조회(무과금). 준비되면 data.docs[]·data.images[]·data.json 이 온다.
 	courtAuctionDocsStatus(jobId) {
 		return this._call('courtAuctionDocsStatus', { job_id: requiredString('jobId', jobId, 64) });
+	}
+
+	// 법원 경매 감정평가서(호출 1회 120P). 원본 PDF 와 감정가 내역(data.appraisal: 토지·건물·제시외 금액, 명세서 감정평가액 대조 matches,
+	// 비율, 가격시점, 감정평가 요점, registryAiAnalysis 의 appraisal 에 그대로 넣을 registry_ai_input)을 준다. 기일 2주 전부터 공개된다.
+	courtAuctionAppraisal(options) {
+		const input = courtAuctionFileInput(options, false);
+		return this._call('courtAuctionAppraisal', input);
+	}
+
+	// 감정평가서 작업 상태 조회(무과금).
+	courtAuctionAppraisalStatus(jobId) {
+		return this._call('courtAuctionAppraisalStatus', { job_id: requiredString('jobId', jobId, 64) });
 	}
 
 	// 사진·문서 작업 상태 조회(무과금, 작업을 접수한 계정만).

@@ -58,8 +58,8 @@ test('vehicleCatalog sends brand-only and paging filters and validates limits be
 	assert.equal(requests.length, 3);
 });
 
-test('exports a focused catalog of 323 named services', () => {
-	assert.equal(Object.keys(SERVICES).length, 323);
+test('exports a focused catalog of 325 named services', () => {
+	assert.equal(Object.keys(SERVICES).length, 325);
 	for (const name of Object.keys(SERVICES)) {
 		assert.equal(typeof ApickClient.prototype[name], 'function');
 		assert.match(SERVICES[name].endpoint, /^\/rest\//);
@@ -1143,6 +1143,18 @@ test('looks up a court auction case', async () => {
 	assert.throws(() => client.courtAuction('', '서울중앙지방법원'), /caseNo/);
 	assert.throws(() => client.courtAuction('2025타경104697', ''), /court/);
 	assert.equal(requests.length, 2);
+	assert.equal(requests[0].body.get('detail'), null);
+	await client.courtAuction('2025타경104697', 'B000210', { detail: true, itemNo: 2 });
+	assert.equal(requests[2].body.get('detail'), 'true');
+	assert.equal(requests[2].body.get('item_no'), '2');
+	assert.throws(() => client.courtAuction('2025타경104697', 'B000210', { detail: 'yes' }), /detail/);
+	assert.throws(() => client.courtAuction('2025타경104697', 'B000210', { itemNo: 0 }), /itemNo/);
+	await client.courtAuctionAppraisal({ court: 'B000250', caseNo: '2025타경12345' });
+	assert.ok(requests[3].url.endsWith('/rest/court_auction_appraisal'));
+	assert.equal(requests[3].body.get('item_no'), '1');
+	assert.equal(requests[3].body.get('doc_type'), null);
+	await client.courtAuctionAppraisalStatus('abc123');
+	assert.ok(requests[4].url.endsWith('/rest/court_auction_appraisal/status'));
 });
 
 test('verifies a registry document issue number', async () => {
@@ -1579,7 +1591,7 @@ test('court auction changes, photos and docs validate input and use the job endp
 	await client.courtAuctionDocs({ court: 'B000210', caseNo: '2025타경12345', docType: 'specification' });
 	assert.equal(requests[3].body.get('doc_type'), 'specification');
 	assert.equal(requests[3].body.get('item_no'), '1');
-	assert.throws(() => client.courtAuctionDocs({ court: 'B000210', caseNo: '2025타경12345', docType: 'appraisal' }), /docType/);
+	assert.throws(() => client.courtAuctionDocs({ court: 'B000210', caseNo: '2025타경12345', docType: 'distribution' }), /docType/);
 	assert.throws(() => client.courtAuctionPhotos({ caseNo: '2025타경12345' }), /court/);
 	await client.courtAuctionDocsStatus('abc123');
 	assert.ok(requests[4].url.endsWith('/rest/court_auction_docs/status'));

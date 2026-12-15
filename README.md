@@ -587,6 +587,7 @@ const result = await client.getFamilyCertBasic(data.transactionId);
 | `bizActiveCheck(businessNumber)` | 휴업·폐업이 아닌 계속사업자 여부 / Business currently active (yes/no) | JSON |
 | `bizCeoMatch(businessNumber, ceoName)` | 등록 대표자 일치 여부 / Representative name match (yes/no) | JSON |
 | `partnerOnboardingCheck(businessNumber, ceoName)` | 거래처 온보딩 묶음(영업·대표자·제재) / Partner onboarding bundle | JSON |
+| `saleRegistryCheck(jobId, ownerName)` | 매매 계약 전 등기부 점검 묶음(소유자·근저당·처분제한·신탁·공유) / Pre-purchase registry check bundle | JSON |
 | `vehicleTaxCalc(cc, options)` | 자동차세 계산 / Annual automobile tax | JSON |
 | `appReviews(appId, options)` | 앱스토어 리뷰 / App Store reviews | JSON |
 | `geoStandardize(input)` · `geoBatchGeocode(addresses)` · `geoReverse(input)` · `geoAdminCode(input)` | 주소 표준화·대량 좌표 변환·좌표→주소·행정코드 / Address standardisation, batch geocoding, reverse geocoding, admin codes | JSON |
@@ -632,6 +633,7 @@ const result = await client.getFamilyCertBasic(data.transactionId);
 | `requestNpsPaidCert(input)` / `getNpsPaidCert(transactionId)` | 국민연금보험료 납부확인서 발급 / NPS contribution payment confirmation | JSON·PDF |
 | `requestNpsContributionUnpaidCert(input)` / `getNpsContributionUnpaidCert(transactionId)` | 국민연금보험료 미납증명 발급 / NPS unpaid contribution certificate | JSON·PDF |
 | `requestDrivingLicense(input)` / `getDrivingLicense(transactionId)` | 운전면허 조회 / Driver's license check | JSON |
+| `requestDrivingLicenseValid(input)` / `getDrivingLicenseValid(transactionId)` | 운전면허 유효 여부 예/아니오(취소·정지·갱신기간 경과) / Driver's license validity (yes/no) | JSON |
 | `requestHealthCheckup(input)` / `getHealthCheckup(transactionId)` | 국가 건강검진 결과 조회 / National health checkup results | JSON |
 | `requestCashReceiptDeduction(input)` / `getCashReceiptDeduction(transactionId)` | 현금영수증 소득공제 내역 / Cash receipt income deductions | JSON |
 | `requestTaxReturnHistory(input)` / `getTaxReturnHistory(transactionId)` | 국세 신고내역 조회 / National tax return history | JSON |
@@ -1057,6 +1059,7 @@ Acceptance is billed at a flat rate; the result is billed only on its first succ
 | 국민연금보험료 납부확인서 발급 / NPS contribution payment confirmation | `requestNpsPaidCert` / `getNpsPaidCert` | `workplaceNo`, `fromYear`, `toYear` (`YYYY`), `purpose`, `pdf`, `format` |
 | 국민연금보험료 미납증명 발급 / NPS unpaid contribution certificate | `requestNpsContributionUnpaidCert` / `getNpsContributionUnpaidCert` | `purpose`, `pdf`, `format` |
 | 운전면허 조회 / Driver's license | `requestDrivingLicense` / `getDrivingLicense` | — |
+| 운전면허 유효 확인 / Driver's license validity | `requestDrivingLicenseValid` / `getDrivingLicenseValid` | — |
 | 국가 건강검진 결과 / Health checkup | `requestHealthCheckup` / `getHealthCheckup` | — |
 | 현금영수증 소득공제 내역 / Cash receipt deductions | `requestCashReceiptDeduction` / `getCashReceiptDeduction` | `incomeYears` (1–3) |
 | 국세 신고내역 조회 / Tax return history | `requestTaxReturnHistory` / `getTaxReturnHistory` | `years` (1–10) |

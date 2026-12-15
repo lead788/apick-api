@@ -58,8 +58,8 @@ test('vehicleCatalog sends brand-only and paging filters and validates limits be
 	assert.equal(requests.length, 3);
 });
 
-test('exports a focused catalog of 315 named services', () => {
-	assert.equal(Object.keys(SERVICES).length, 321);
+test('exports a focused catalog of 323 named services', () => {
+	assert.equal(Object.keys(SERVICES).length, 323);
 	for (const name of Object.keys(SERVICES)) {
 		assert.equal(typeof ApickClient.prototype[name], 'function');
 		assert.match(SERVICES[name].endpoint, /^\/rest\//);
@@ -635,6 +635,13 @@ test('implements the remaining four simple-auth data products with product-speci
 	assert.ok(license.requests[0].url.endsWith('/rest/req_driving_license'));
 	await licenseClient.getDrivingLicense(txId);
 	assert.ok(license.requests[1].url.endsWith('/rest/get_driving_license'));
+	// 6.38.0: 운전면허 유효 확인은 같은 본인 입력으로 접수하고 결과는 transactionId 로 받는다.
+	await licenseClient.requestDrivingLicenseValid({ name: '홍길동', birthDate: '19900101', phone: '01011112222', authProvider: 'pass' });
+	assert.ok(license.requests[2].url.endsWith('/rest/req_driving_license_valid'));
+	assert.equal(license.requests[2].options.body.get('name'), '홍길동');
+	await licenseClient.getDrivingLicenseValid(txId);
+	assert.ok(license.requests[3].url.endsWith('/rest/get_driving_license_valid'));
+	assert.throws(() => licenseClient.getDrivingLicenseValid(''), /transactionId/);
 
 	const checkup = fetchStub();
 	const checkupClient = new ApickClient({ apiKey: 'key', fetch: checkup.fetch });
@@ -1645,4 +1652,18 @@ test('week3 judgment and partner bundle methods send the documented REST fields'
 	assert.throws(() => client.buildingAgeCheck({ bun: '12' }), /pnu or sigunguCd/);
 	assert.throws(() => client.bizCeoMatch('1234567890'), /ceoName/);
 	assert.equal(requests.length, 6);
+});
+
+test('sale registry bundle sends the issued registry job and seller name', async () => {
+	const requests = [];
+	const client = new ApickClient({ apiKey: 'test-key', baseUrl: 'https://api.example.test', fetch: async (url, options) => {
+		requests.push({ url, body: Object.fromEntries(options.body) });
+		return jsonResponse({ data: { result: { package: 'pkg_sale_registry_check' } }, api: { success: true, cost: 80 } });
+	} });
+	await client.saleRegistryCheck('job_1', '홍길동');
+	assert.equal(requests[0].url, 'https://api.example.test/rest/pkg_sale_registry_check');
+	assert.deepEqual(requests[0].body, { job_id: 'job_1', owner_name: '홍길동' });
+	assert.throws(() => client.saleRegistryCheck('job_1'), /ownerName/);
+	assert.throws(() => client.saleRegistryCheck('', '홍길동'), /jobId/);
+	assert.equal(requests.length, 1);
 });

@@ -129,6 +129,7 @@ const SERVICE_DEFINITIONS = Object.freeze({
 	bizActiveCheck: { endpoint: '/rest/biz_active_check', timeoutMs: 40_000, output: 'json' },
 	bizCeoMatch: { endpoint: '/rest/biz_ceo_match', timeoutMs: 40_000, output: 'json' },
 	partnerOnboardingCheck: { endpoint: '/rest/pkg_partner_onboarding', timeoutMs: 45_000, output: 'json' },
+	saleRegistryCheck: { endpoint: '/rest/pkg_sale_registry_check', timeoutMs: 45_000, output: 'json' },
 	vehicleTaxCalc: { endpoint: '/rest/vehicle_tax_calc', timeoutMs: 15_000, output: 'json' },
 	// 공간정보는 배열·GeoJSON 객체를 그대로 보내도록 JSON 본문을 쓴다.
 	geoStandardize: { endpoint: '/rest/geo_standardize', timeoutMs: 30_000, output: 'json', json: true },
@@ -212,6 +213,7 @@ const SERVICE_DEFINITIONS = Object.freeze({
 	requestNpsPaidCert: { endpoint: '/rest/req_nps_paid_cert', timeoutMs: 35_000, output: 'json' },
 	requestNpsContributionUnpaidCert: { endpoint: '/rest/req_nps_contribution_unpaid_cert', timeoutMs: 35_000, output: 'json' },
 	requestDrivingLicense: { endpoint: '/rest/req_driving_license', timeoutMs: 35_000, output: 'json' },
+	requestDrivingLicenseValid: { endpoint: '/rest/req_driving_license_valid', timeoutMs: 35_000, output: 'json' },
 	requestHealthCheckup: { endpoint: '/rest/req_health_checkup', timeoutMs: 35_000, output: 'json' },
 	requestCashReceiptDeduction: { endpoint: '/rest/req_cash_receipt_deduction', timeoutMs: 35_000, output: 'json' },
 	requestTaxReturnHistory: { endpoint: '/rest/req_tax_return_history', timeoutMs: 35_000, output: 'json' },
@@ -2167,6 +2169,11 @@ class ApickClient {
 		return this._call('partnerOnboardingCheck', { bizno: normalizeBusinessNumber(businessNumber), ceo_name: requiredString('ceoName', ceoName, 100) });
 	}
 
+	// 매매 계약 전 등기부 점검 묶음: 소유자 일치·근저당·처분제한·신탁·공유 5종을 발급한 등기부 하나로 판정한다.
+	saleRegistryCheck(jobId, ownerName) {
+		return this._call('saleRegistryCheck', { job_id: registryJobId(jobId), owner_name: requiredString('ownerName', ownerName, 100) });
+	}
+
 	// 하이패스 미납 여부. 미납이 없으면 과금되지 않는다.
 	hipassUnpaid(carNo) {
 		return this._call('hipassUnpaid', { car_no: carNumber('carNo', carNo) });
@@ -2919,6 +2926,15 @@ class ApickClient {
 
 	getDrivingLicense(transactionId) {
 		return this._call('requestDrivingLicense', { transactionId: normalizeTransactionId(transactionId) }, null, { endpoint: '/rest/get_driving_license' });
+	}
+
+	// 운전면허 유효 확인: 본인 간편인증 후 취소·정지·갱신기간 경과 여부를 예/아니오로 돌려준다.
+	requestDrivingLicenseValid(input) {
+		return this._call('requestDrivingLicenseValid', dataRequestInput(input));
+	}
+
+	getDrivingLicenseValid(transactionId) {
+		return this._call('requestDrivingLicenseValid', { transactionId: normalizeTransactionId(transactionId) }, null, { endpoint: '/rest/get_driving_license_valid' });
 	}
 
 	requestHealthCheckup(input) {

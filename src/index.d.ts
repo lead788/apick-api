@@ -2140,6 +2140,7 @@ export class ApickClient {
 	bizActiveCheck(businessNumber: string): Promise<ApickResult<Judgment>>;
 	bizCeoMatch(businessNumber: string, ceoName: string): Promise<ApickResult<Judgment>>;
 	partnerOnboardingCheck(businessNumber: string, ceoName: string): Promise<ApickResult<JudgmentPackage>>;
+	saleRegistryCheck(jobId: string, ownerName: string): Promise<ApickResult<JudgmentPackage>>;
 	vehicleTaxCalc(cc: number, options?: { readonly carAgeYears?: number; readonly year?: number }): Promise<ApickResult<VehicleTaxCalc>>;
 	geoStandardize(input: string | GeoTarget): Promise<ApickResult>;
 	geoBatchGeocode(addresses: readonly string[], options?: { readonly addrType?: GeoAddrType; readonly dedupe?: boolean }): Promise<ApickResult>;
@@ -2274,6 +2275,8 @@ export class ApickClient {
 	getNpsContributionUnpaidCert(transactionId: string): Promise<ApickResult<DataRequestResult<NpsContributionUnpaidCertResultPayload>>>;
 	requestDrivingLicense(input: RequestDrivingLicenseInput): Promise<ApickResult<DataRequestAcceptedData>>;
 	getDrivingLicense(transactionId: string): Promise<ApickResult<DataRequestResult<DrivingLicenseResultPayload>>>;
+	requestDrivingLicenseValid(input: RequestDrivingLicenseInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getDrivingLicenseValid(transactionId: string): Promise<ApickResult<DataRequestResult<Judgment>>>;
 	requestHealthCheckup(input: RequestHealthCheckupInput): Promise<ApickResult<DataRequestAcceptedData>>;
 	getHealthCheckup(transactionId: string): Promise<ApickResult<DataRequestResult<HealthCheckupResultPayload>>>;
 	requestCashReceiptDeduction(input: RequestCashReceiptDeductionInput): Promise<ApickResult<DataRequestAcceptedData>>;

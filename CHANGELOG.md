@@ -1,3 +1,9 @@
+## 6.38.0 (2026-12-16)
+
+- 묶음 메서드 `saleRegistryCheck(jobId, ownerName)`(매매 계약 전 등기부 점검: 소유자 일치·근저당·처분제한·신탁·공유)를 추가했습니다. 이미 발급받은 등기부 하나로 5종을 판정합니다.
+- `requestDrivingLicenseValid`·`getDrivingLicenseValid`(운전면허 유효 확인)를 추가했습니다. 본인 간편인증 뒤 면허가 취소·정지되지 않았고 갱신기간이 지나지 않았는지 예/아니오로 답합니다. 판정하지 못하면 결과 요금이 차감되지 않습니다.
+- Added `saleRegistryCheck` (pre-purchase registry bundle) and `requestDrivingLicenseValid`/`getDrivingLicenseValid` (driver's license validity verdict).
+
 ## 6.37.1 (2026-12-16)
 
 - `registryAiAnalysis`·`registryRealestateAi` 사용 예시에 새 입력을 적었습니다: `auction_lookup`(법원 경매 진행 정보 결합, 성공 시 80P)·`case_no`·`court`·`item_no`, 대안 가정 `subrogee_small_tenant`(`deny`|`allow`)·`claim_basis`(`max`|`claim`). 반대 가정의 배당표는 응답 `data.alternatives` 에 담깁니다.

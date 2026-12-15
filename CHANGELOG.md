@@ -1,3 +1,8 @@
+## 6.38.1 (2026-12-16)
+
+- `registryAiAnalysis` 응답 예시에 점검 항목 필드를 적었습니다: `insights.checks[].basis`(`confirmed` 서류로 확인 | `conditional` 가정에 기댐, 가정에 기댄 항목은 최고 등급을 받지 않고 `level_note` 에 '확인 전'), 서류 간 불일치의 배당 영향 `effect`(`none`|`possible`). 토지 등기부만 넣으면 `summary_cards.small_tenants` 는 판단할 수 없어 `null` 입니다.
+- Documented the registry AI analysis check fields `basis`, `level_note` and `effect`.
+
 ## 6.38.0 (2026-12-16)
 
 - 묶음 메서드 `saleRegistryCheck(jobId, ownerName)`(매매 계약 전 등기부 점검: 소유자 일치·근저당·처분제한·신탁·공유)를 추가했습니다. 이미 발급받은 등기부 하나로 5종을 판정합니다.

@@ -281,6 +281,9 @@ const full = await client.registryAiAnalysis({
   claim_basis: 'max',            // 신청채권자 근저당권 채권최고액(기본) | 'claim'(경매 청구금액)
 });
 console.log(full.data.alternatives); // 반대 가정으로 다시 계산한 배당표
+// 점검 항목: basis 가 'conditional'(가정에 기댐)이면 최고 등급 대신 level_note '확인 전',
+// 서류 간 불일치에는 배당 영향 effect('none' | 'possible')가 붙는다
+full.data.insights.checks.forEach((c) => console.log(c.level, c.basis, c.level_note, c.effect, c.title));
 
 // 승인형(간편인증) 상품: 인증 요청 → 휴대폰 승인 → 결과 받기
 const { data } = await client.requestFamilyCertBasic({ name: '홍길동', birthDate: '19900101', phone: '01012345678', authProvider: 'kakao', rrn: '9001011234567' });

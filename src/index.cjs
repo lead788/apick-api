@@ -285,7 +285,95 @@ const SERVICE_DEFINITIONS = Object.freeze({
 	firecrawlLlmstxt: { endpoint: '/rest/v2/llmstxt', timeoutMs: 150_000, output: 'json', json: true },
 	firecrawlDeepResearch: { endpoint: '/rest/v2/deep-research', timeoutMs: 200_000, output: 'json', json: true },
 	jinaReaderPost: { endpoint: '/rest/r', timeoutMs: 90_000, output: 'json', json: true },
-	jinaDeepSearch: { endpoint: '/rest/deepsearch/v1/chat/completions', timeoutMs: 200_000, output: 'json', json: true }
+	jinaDeepSearch: { endpoint: '/rest/deepsearch/v1/chat/completions', timeoutMs: 200_000, output: 'json', json: true },
+	// 2026-12-15: 12월에 더한 공개 상품 85종(법원 경매 분석·사업자 검색·가족관계 증명서·등기 AI 등). 요청 본문은 JSON.
+	publicPrice: { endpoint: '/rest/public_price', timeoutMs: 63_000, output: 'json', json: true },
+	courtAuctionAddress: { endpoint: '/rest/court_auction_address', timeoutMs: 30_000, output: 'json', json: true },
+	courtAuctionEstimate: { endpoint: '/rest/court_auction_estimate', timeoutMs: 30_000, output: 'json', json: true },
+	courtAuctionStats: { endpoint: '/rest/court_auction_stats', timeoutMs: 30_000, output: 'json', json: true },
+	courtAuctionMarket: { endpoint: '/rest/court_auction_market', timeoutMs: 40_000, output: 'json', json: true },
+	courtAuctionRights: { endpoint: '/rest/court_auction_rights', timeoutMs: 63_000, output: 'json', json: true },
+	courtAuctionReport: { endpoint: '/rest/court_auction_report', timeoutMs: 70_000, output: 'json', json: true },
+	courtAuctionAi: { endpoint: '/rest/court_auction_ai', timeoutMs: 78_000, output: 'json', json: true },
+	courtAuctionBidCalc: { endpoint: '/rest/court_auction_bid_calc', timeoutMs: 30_000, output: 'json', json: true },
+	courtAuctionBatch: { endpoint: '/rest/court_auction_batch', timeoutMs: 130_000, output: 'json', json: true },
+	courtAuctionBrief: { endpoint: '/rest/court_auction_brief', timeoutMs: 70_000, output: 'json', json: true },
+	courtAuctionRecommend: { endpoint: '/rest/court_auction_recommend', timeoutMs: 78_000, output: 'json', json: true },
+	courtAuctionCompare: { endpoint: '/rest/court_auction_compare', timeoutMs: 100_000, output: 'json', json: true },
+	courtAuctionInvestment: { endpoint: '/rest/court_auction_investment', timeoutMs: 30_000, output: 'json', json: true },
+	courtAuctionMarketReport: { endpoint: '/rest/court_auction_market_report', timeoutMs: 85_000, output: 'json', json: true },
+	geocode: { endpoint: '/rest/geocode', timeoutMs: 55_000, output: 'json', json: true },
+	bizSearchPro: { endpoint: '/rest/biz_search_pro', timeoutMs: 33_000, output: 'json', json: true },
+	bizSearchMarketing: { endpoint: '/rest/biz_search_marketing', timeoutMs: 33_000, output: 'json', json: true },
+	bizSearchMobile: { endpoint: '/rest/biz_search_mobile', timeoutMs: 33_000, output: 'json', json: true },
+	bizSearchEmail: { endpoint: '/rest/biz_search_email', timeoutMs: 33_000, output: 'json', json: true },
+	bizSearchSeller: { endpoint: '/rest/biz_search_seller', timeoutMs: 33_000, output: 'json', json: true },
+	bizSearchFresh: { endpoint: '/rest/biz_search_fresh', timeoutMs: 33_000, output: 'json', json: true },
+	bizSearchClosed: { endpoint: '/rest/biz_search_closed', timeoutMs: 33_000, output: 'json', json: true },
+	bizSearchFood: { endpoint: '/rest/biz_search_food', timeoutMs: 33_000, output: 'json', json: true },
+	bizSearchCafe: { endpoint: '/rest/biz_search_cafe', timeoutMs: 33_000, output: 'json', json: true },
+	bizSearchMedical: { endpoint: '/rest/biz_search_medical', timeoutMs: 33_000, output: 'json', json: true },
+	bizSearchBeauty: { endpoint: '/rest/biz_search_beauty', timeoutMs: 33_000, output: 'json', json: true },
+	bizSearchAcademy: { endpoint: '/rest/biz_search_academy', timeoutMs: 33_000, output: 'json', json: true },
+	bizSearchFactory: { endpoint: '/rest/biz_search_factory', timeoutMs: 33_000, output: 'json', json: true },
+	bizSearchIt: { endpoint: '/rest/biz_search_it', timeoutMs: 33_000, output: 'json', json: true },
+	bizSearchConstruction: { endpoint: '/rest/biz_search_construction', timeoutMs: 33_000, output: 'json', json: true },
+	bizSearchRealty: { endpoint: '/rest/biz_search_realty', timeoutMs: 33_000, output: 'json', json: true },
+	bizSearchRegion: { endpoint: '/rest/biz_search_region', timeoutMs: 33_000, output: 'json', json: true },
+	bizSearchNearby: { endpoint: '/rest/biz_search_nearby', timeoutMs: 33_000, output: 'json', json: true },
+	bizSearchScale: { endpoint: '/rest/biz_search_scale', timeoutMs: 33_000, output: 'json', json: true },
+	bizSearchFinance: { endpoint: '/rest/biz_search_finance', timeoutMs: 33_000, output: 'json', json: true },
+	bizSearchVenture: { endpoint: '/rest/biz_search_venture', timeoutMs: 33_000, output: 'json', json: true },
+	bizSearchProcurement: { endpoint: '/rest/biz_search_procurement', timeoutMs: 33_000, output: 'json', json: true },
+	bizSearchStats: { endpoint: '/rest/biz_search_stats', timeoutMs: 33_000, output: 'json', json: true },
+	bizPackageLead: { endpoint: '/rest/biz_package_lead', timeoutMs: 33_000, output: 'json', json: true },
+	bizPackageCompany: { endpoint: '/rest/biz_package_company', timeoutMs: 33_000, output: 'json', json: true },
+	bizPackageRegion: { endpoint: '/rest/biz_package_region', timeoutMs: 33_000, output: 'json', json: true },
+	vehicleVin: { endpoint: '/rest/vehicle_vin', timeoutMs: 30_000, output: 'json', json: true },
+	vehicleMaintenanceKit: { endpoint: '/rest/vehicle_maintenance_kit', timeoutMs: 30_000, output: 'json', json: true },
+	ipIntel: { endpoint: '/rest/ip_intel', timeoutMs: 40_000, output: 'json', json: true },
+	requestFamilyCertBasic: { endpoint: '/rest/req_family_cert_basic', timeoutMs: 35_000, output: 'json', json: true },
+	requestFamilyCertFamily: { endpoint: '/rest/req_family_cert_family', timeoutMs: 35_000, output: 'json', json: true },
+	requestFamilyCertMarriage: { endpoint: '/rest/req_family_cert_marriage', timeoutMs: 35_000, output: 'json', json: true },
+	requestFamilyCertBasicDetail: { endpoint: '/rest/req_family_cert_basic_detail', timeoutMs: 35_000, output: 'json', json: true },
+	requestFamilyCertFamilyDetail: { endpoint: '/rest/req_family_cert_family_detail', timeoutMs: 35_000, output: 'json', json: true },
+	requestFamilyCertMarriageDetail: { endpoint: '/rest/req_family_cert_marriage_detail', timeoutMs: 35_000, output: 'json', json: true },
+	requestFamilyCertAdoption: { endpoint: '/rest/req_family_cert_adoption', timeoutMs: 35_000, output: 'json', json: true },
+	requestFamilyCertAdoptionDetail: { endpoint: '/rest/req_family_cert_adoption_detail', timeoutMs: 35_000, output: 'json', json: true },
+	requestFamilyCertFullAdoption: { endpoint: '/rest/req_family_cert_full_adoption', timeoutMs: 35_000, output: 'json', json: true },
+	requestFamilyCertFullAdoptionDetail: { endpoint: '/rest/req_family_cert_full_adoption_detail', timeoutMs: 35_000, output: 'json', json: true },
+	requestNhisPaymentCertificate: { endpoint: '/rest/req_nhis_payment_certificate', timeoutMs: 35_000, output: 'json', json: true },
+	requestWithholdingSubmitHistory: { endpoint: '/rest/req_withholding_submit_history', timeoutMs: 35_000, output: 'json', json: true },
+	requestWageIncomeStatement: { endpoint: '/rest/req_wage_income_statement', timeoutMs: 35_000, output: 'json', json: true },
+	requestVehicleOwnerVerify: { endpoint: '/rest/req_vehicle_owner_verify', timeoutMs: 35_000, output: 'json', json: true },
+	requestImmigrationFactCert: { endpoint: '/rest/req_immigration_fact_cert', timeoutMs: 35_000, output: 'json', json: true },
+	requestNhisBundle: { endpoint: '/rest/req_nhis_bundle', timeoutMs: 35_000, output: 'json', json: true },
+	requestFamilyCertBundle: { endpoint: '/rest/req_family_cert_bundle', timeoutMs: 35_000, output: 'json', json: true },
+	requestNpsCertBundle: { endpoint: '/rest/req_nps_cert_bundle', timeoutMs: 35_000, output: 'json', json: true },
+	requestNpsInsolvencyBundle: { endpoint: '/rest/req_nps_insolvency_bundle', timeoutMs: 35_000, output: 'json', json: true },
+	requestPkgDriverHiringCheck: { endpoint: '/rest/req_pkg_driver_hiring_check', timeoutMs: 35_000, output: 'json', json: true },
+	requestPkgCareerVerification: { endpoint: '/rest/req_pkg_career_verification', timeoutMs: 35_000, output: 'json', json: true },
+	requestPkgYearEndTaxCheck: { endpoint: '/rest/req_pkg_year_end_tax_check', timeoutMs: 35_000, output: 'json', json: true },
+	requestPkgPersonalRehabilitationCheck: { endpoint: '/rest/req_pkg_personal_rehabilitation_check', timeoutMs: 35_000, output: 'json', json: true },
+	requestPkgBusinessLoanCheck: { endpoint: '/rest/req_pkg_business_loan_check', timeoutMs: 35_000, output: 'json', json: true },
+	requestPkgBusinessClosureCheck: { endpoint: '/rest/req_pkg_business_closure_check', timeoutMs: 35_000, output: 'json', json: true },
+	requestPkgRentalEligibilityCheck: { endpoint: '/rest/req_pkg_rental_eligibility_check', timeoutMs: 35_000, output: 'json', json: true },
+	requestPkgTrafficAccidentCheck: { endpoint: '/rest/req_pkg_traffic_accident_check', timeoutMs: 35_000, output: 'json', json: true },
+	registryAiAnalysis: { endpoint: '/rest/registry_ai_analysis', timeoutMs: 145_000, output: 'auto', json: true, filename: 'registry_ai_report.pdf' },
+	registryRealestateAi: { endpoint: '/rest/registry_realestate_ai', timeoutMs: 240_000, output: 'auto', json: true, filename: 'registry_ai_report.pdf' },
+	registryRisk: { endpoint: '/rest/registry_risk', timeoutMs: 30_000, output: 'json', json: true },
+	leaseSafetyCheck: { endpoint: '/rest/lease_safety_check', timeoutMs: 190_000, output: 'json', json: true },
+	counterpartyComplianceReport: { endpoint: '/rest/counterparty_compliance_report', timeoutMs: 190_000, output: 'json', json: true },
+	naverRank: { endpoint: '/rest/naver_rank', timeoutMs: 100_000, output: 'json', json: true },
+	jobPostings: { endpoint: '/rest/job_postings', timeoutMs: 100_000, output: 'json', json: true },
+	hiringSignal: { endpoint: '/rest/hiring_signal', timeoutMs: 115_000, output: 'json', json: true },
+	usedCarPrice: { endpoint: '/rest/used_car_price', timeoutMs: 115_000, output: 'json', json: true },
+	carMarketTrend: { endpoint: '/rest/car_market_trend', timeoutMs: 115_000, output: 'json', json: true },
+	aptSchool: { endpoint: '/rest/apt_school', timeoutMs: 100_000, output: 'json', json: true },
+	commercialZone: { endpoint: '/rest/commercial_zone', timeoutMs: 130_000, output: 'json', json: true },
+	auctionInsight: { endpoint: '/rest/auction_insight', timeoutMs: 130_000, output: 'json', json: true },
+	// 모든 공개 상품을 상품 키로 부르는 범용 호출. 응답이 파일이면 ApickBinaryResult, JSON 이면 ApickResult.
+	callApi: { endpoint: '/rest/', timeoutMs: 120_000, output: 'auto', json: true, filename: 'apick_result' }
 });
 
 const SERVICES = Object.freeze(Object.fromEntries(
@@ -530,6 +618,38 @@ function normalizeTransactionId(value) {
 	if (!/^[a-f0-9]{32}$/.test(transactionId)) throw new TypeError('transactionId must be a 32-character lowercase hexadecimal string.');
 	return transactionId;
 }
+
+// 2026-12-15 범용·신규 상품 공용 입력 정리. 객체만 받고 함수·심볼은 버린다.
+const CALL_OPTION_KEYS = Object.freeze(['timeoutMs', 'idempotencyKey']);
+function plainParams(params) {
+	if (params === undefined || params === null) return {};
+	if (typeof params !== 'object' || Array.isArray(params)) throw new TypeError('params must be an object.');
+	const out = {};
+	for (const key of Object.keys(params)) {
+		const value = params[key];
+		if (value === undefined || typeof value === 'function' || typeof value === 'symbol') continue;
+		out[key] = value;
+	}
+	return out;
+}
+function callOptions(options) {
+	if (options === undefined || options === null) return undefined;
+	if (typeof options !== 'object' || Array.isArray(options)) throw new TypeError('options must be an object.');
+	const out = {};
+	for (const key of CALL_OPTION_KEYS) if (options[key] !== undefined) out[key] = options[key];
+	if (out.timeoutMs !== undefined) out.timeoutMs = positiveInteger('timeoutMs', out.timeoutMs);
+	return out;
+}
+// 승인형 상품: 간편인증(name·birthDate·phone·authProvider) 또는 공동인증서(certificate) 입력에 상품별 추가 입력을 더한다.
+const APPROVAL_AUTH_KEYS = new Set(['name', 'birthDate', 'phone', 'authProvider', 'certificate']);
+function approvalInput(input, allowCertificate, needsAuth) {
+	const config = plainParams(input);
+	const payload = needsAuth || config.name !== undefined || config.certificate !== undefined ? dataRequestInput(config, allowCertificate) : {};
+	for (const key of Object.keys(config)) if (!APPROVAL_AUTH_KEYS.has(key)) payload[key] = config[key];
+	return payload;
+}
+const SERVICE_TYPE_PATTERN = /^[a-z][a-z0-9_]{1,80}(?:\/[0-9]{1,2})?$/;
+
 
 function normalizeYearMonth(name, value) {
 	if (value === undefined || value === null || value === '') return undefined;
@@ -1187,7 +1307,7 @@ class ApickClient {
 		const timeoutMs = this.#timeoutMs || definition.timeoutMs || DEFAULT_TIMEOUT_MS;
 		const timer = setTimeout(() => controller.abort(), timeoutMs);
 		const headers = {
-			Accept: definition.output === 'binary' || definition.output === 'registry' ? '*/*' : 'application/json',
+			Accept: definition.output === 'binary' || definition.output === 'registry' || definition.output === 'auto' ? '*/*' : 'application/json',
 			Authorization: `Bearer ${this.#apiKey}`
 		};
 		const method = definition.method || 'POST';
@@ -1232,7 +1352,8 @@ class ApickClient {
 			return Object.freeze({ status: 'completed', jobId, pdf, data: null, estimateSeconds: null, meta: pdf.meta });
 		}
 
-		if (definition.output === 'binary' && !isJson && response.ok) {
+		// auto: 파일이면 ApickBinaryResult, JSON 이면 일반 결과(형식을 고르는 상품·범용 callApi).
+		if ((definition.output === 'binary' || definition.output === 'auto') && !isJson && response.ok) {
 			const bytes = new Uint8Array(await response.arrayBuffer());
 			const registryIssue = serviceName === 'createRegistryRealestateJob' || serviceName === 'createRegistryCorporateJob';
 			return new ApickBinaryResult(bytes, {
@@ -3220,6 +3341,466 @@ class ApickClient {
 	getPassportHistory(transactionId) {
 		return this._call('requestPassportHistory', { transactionId: normalizeTransactionId(transactionId) }, null, { endpoint: '/rest/get_passport_history' });
 	}
+
+	// 2026-12-15 신규 상품 85종.
+	publicPrice(params, options) {
+		return this._call('publicPrice', plainParams(params), null, callOptions(options));
+	}
+
+	courtAuctionAddress(params, options) {
+		return this._call('courtAuctionAddress', plainParams(params), null, callOptions(options));
+	}
+
+	courtAuctionEstimate(params, options) {
+		return this._call('courtAuctionEstimate', plainParams(params), null, callOptions(options));
+	}
+
+	courtAuctionStats(params, options) {
+		return this._call('courtAuctionStats', plainParams(params), null, callOptions(options));
+	}
+
+	courtAuctionMarket(params, options) {
+		return this._call('courtAuctionMarket', plainParams(params), null, callOptions(options));
+	}
+
+	courtAuctionRights(params, options) {
+		return this._call('courtAuctionRights', plainParams(params), null, callOptions(options));
+	}
+
+	courtAuctionReport(params, options) {
+		return this._call('courtAuctionReport', plainParams(params), null, callOptions(options));
+	}
+
+	courtAuctionAi(params, options) {
+		return this._call('courtAuctionAi', plainParams(params), null, callOptions(options));
+	}
+
+	courtAuctionBidCalc(params, options) {
+		return this._call('courtAuctionBidCalc', plainParams(params), null, callOptions(options));
+	}
+
+	courtAuctionBatch(params, options) {
+		return this._call('courtAuctionBatch', plainParams(params), null, callOptions(options));
+	}
+
+	courtAuctionBrief(params, options) {
+		return this._call('courtAuctionBrief', plainParams(params), null, callOptions(options));
+	}
+
+	courtAuctionRecommend(params, options) {
+		return this._call('courtAuctionRecommend', plainParams(params), null, callOptions(options));
+	}
+
+	courtAuctionCompare(params, options) {
+		return this._call('courtAuctionCompare', plainParams(params), null, callOptions(options));
+	}
+
+	courtAuctionInvestment(params, options) {
+		return this._call('courtAuctionInvestment', plainParams(params), null, callOptions(options));
+	}
+
+	courtAuctionMarketReport(params, options) {
+		return this._call('courtAuctionMarketReport', plainParams(params), null, callOptions(options));
+	}
+
+	geocode(params, options) {
+		return this._call('geocode', plainParams(params), null, callOptions(options));
+	}
+
+	bizSearchPro(params, options) {
+		return this._call('bizSearchPro', plainParams(params), null, callOptions(options));
+	}
+
+	bizSearchMarketing(params, options) {
+		return this._call('bizSearchMarketing', plainParams(params), null, callOptions(options));
+	}
+
+	bizSearchMobile(params, options) {
+		return this._call('bizSearchMobile', plainParams(params), null, callOptions(options));
+	}
+
+	bizSearchEmail(params, options) {
+		return this._call('bizSearchEmail', plainParams(params), null, callOptions(options));
+	}
+
+	bizSearchSeller(params, options) {
+		return this._call('bizSearchSeller', plainParams(params), null, callOptions(options));
+	}
+
+	bizSearchFresh(params, options) {
+		return this._call('bizSearchFresh', plainParams(params), null, callOptions(options));
+	}
+
+	bizSearchClosed(params, options) {
+		return this._call('bizSearchClosed', plainParams(params), null, callOptions(options));
+	}
+
+	bizSearchFood(params, options) {
+		return this._call('bizSearchFood', plainParams(params), null, callOptions(options));
+	}
+
+	bizSearchCafe(params, options) {
+		return this._call('bizSearchCafe', plainParams(params), null, callOptions(options));
+	}
+
+	bizSearchMedical(params, options) {
+		return this._call('bizSearchMedical', plainParams(params), null, callOptions(options));
+	}
+
+	bizSearchBeauty(params, options) {
+		return this._call('bizSearchBeauty', plainParams(params), null, callOptions(options));
+	}
+
+	bizSearchAcademy(params, options) {
+		return this._call('bizSearchAcademy', plainParams(params), null, callOptions(options));
+	}
+
+	bizSearchFactory(params, options) {
+		return this._call('bizSearchFactory', plainParams(params), null, callOptions(options));
+	}
+
+	bizSearchIt(params, options) {
+		return this._call('bizSearchIt', plainParams(params), null, callOptions(options));
+	}
+
+	bizSearchConstruction(params, options) {
+		return this._call('bizSearchConstruction', plainParams(params), null, callOptions(options));
+	}
+
+	bizSearchRealty(params, options) {
+		return this._call('bizSearchRealty', plainParams(params), null, callOptions(options));
+	}
+
+	bizSearchRegion(params, options) {
+		return this._call('bizSearchRegion', plainParams(params), null, callOptions(options));
+	}
+
+	bizSearchNearby(params, options) {
+		return this._call('bizSearchNearby', plainParams(params), null, callOptions(options));
+	}
+
+	bizSearchScale(params, options) {
+		return this._call('bizSearchScale', plainParams(params), null, callOptions(options));
+	}
+
+	bizSearchFinance(params, options) {
+		return this._call('bizSearchFinance', plainParams(params), null, callOptions(options));
+	}
+
+	bizSearchVenture(params, options) {
+		return this._call('bizSearchVenture', plainParams(params), null, callOptions(options));
+	}
+
+	bizSearchProcurement(params, options) {
+		return this._call('bizSearchProcurement', plainParams(params), null, callOptions(options));
+	}
+
+	bizSearchStats(params, options) {
+		return this._call('bizSearchStats', plainParams(params), null, callOptions(options));
+	}
+
+	bizPackageLead(params, options) {
+		return this._call('bizPackageLead', plainParams(params), null, callOptions(options));
+	}
+
+	bizPackageCompany(params, options) {
+		return this._call('bizPackageCompany', plainParams(params), null, callOptions(options));
+	}
+
+	bizPackageRegion(params, options) {
+		return this._call('bizPackageRegion', plainParams(params), null, callOptions(options));
+	}
+
+	vehicleVin(params, options) {
+		return this._call('vehicleVin', plainParams(params), null, callOptions(options));
+	}
+
+	vehicleMaintenanceKit(params, options) {
+		return this._call('vehicleMaintenanceKit', plainParams(params), null, callOptions(options));
+	}
+
+	ipIntel(params, options) {
+		return this._call('ipIntel', plainParams(params), null, callOptions(options));
+	}
+
+	requestFamilyCertBasic(input) {
+		return this._call('requestFamilyCertBasic', approvalInput(input, false, true));
+	}
+
+	getFamilyCertBasic(transactionId) {
+		return this._call('requestFamilyCertBasic', { transactionId: normalizeTransactionId(transactionId) }, null, { endpoint: '/rest/get_family_cert_basic' });
+	}
+
+	requestFamilyCertFamily(input) {
+		return this._call('requestFamilyCertFamily', approvalInput(input, false, true));
+	}
+
+	getFamilyCertFamily(transactionId) {
+		return this._call('requestFamilyCertFamily', { transactionId: normalizeTransactionId(transactionId) }, null, { endpoint: '/rest/get_family_cert_family' });
+	}
+
+	requestFamilyCertMarriage(input) {
+		return this._call('requestFamilyCertMarriage', approvalInput(input, false, true));
+	}
+
+	getFamilyCertMarriage(transactionId) {
+		return this._call('requestFamilyCertMarriage', { transactionId: normalizeTransactionId(transactionId) }, null, { endpoint: '/rest/get_family_cert_marriage' });
+	}
+
+	requestFamilyCertBasicDetail(input) {
+		return this._call('requestFamilyCertBasicDetail', approvalInput(input, false, true));
+	}
+
+	getFamilyCertBasicDetail(transactionId) {
+		return this._call('requestFamilyCertBasicDetail', { transactionId: normalizeTransactionId(transactionId) }, null, { endpoint: '/rest/get_family_cert_basic_detail' });
+	}
+
+	requestFamilyCertFamilyDetail(input) {
+		return this._call('requestFamilyCertFamilyDetail', approvalInput(input, false, true));
+	}
+
+	getFamilyCertFamilyDetail(transactionId) {
+		return this._call('requestFamilyCertFamilyDetail', { transactionId: normalizeTransactionId(transactionId) }, null, { endpoint: '/rest/get_family_cert_family_detail' });
+	}
+
+	requestFamilyCertMarriageDetail(input) {
+		return this._call('requestFamilyCertMarriageDetail', approvalInput(input, false, true));
+	}
+
+	getFamilyCertMarriageDetail(transactionId) {
+		return this._call('requestFamilyCertMarriageDetail', { transactionId: normalizeTransactionId(transactionId) }, null, { endpoint: '/rest/get_family_cert_marriage_detail' });
+	}
+
+	requestFamilyCertAdoption(input) {
+		return this._call('requestFamilyCertAdoption', approvalInput(input, false, true));
+	}
+
+	getFamilyCertAdoption(transactionId) {
+		return this._call('requestFamilyCertAdoption', { transactionId: normalizeTransactionId(transactionId) }, null, { endpoint: '/rest/get_family_cert_adoption' });
+	}
+
+	requestFamilyCertAdoptionDetail(input) {
+		return this._call('requestFamilyCertAdoptionDetail', approvalInput(input, false, true));
+	}
+
+	getFamilyCertAdoptionDetail(transactionId) {
+		return this._call('requestFamilyCertAdoptionDetail', { transactionId: normalizeTransactionId(transactionId) }, null, { endpoint: '/rest/get_family_cert_adoption_detail' });
+	}
+
+	requestFamilyCertFullAdoption(input) {
+		return this._call('requestFamilyCertFullAdoption', approvalInput(input, false, true));
+	}
+
+	getFamilyCertFullAdoption(transactionId) {
+		return this._call('requestFamilyCertFullAdoption', { transactionId: normalizeTransactionId(transactionId) }, null, { endpoint: '/rest/get_family_cert_full_adoption' });
+	}
+
+	requestFamilyCertFullAdoptionDetail(input) {
+		return this._call('requestFamilyCertFullAdoptionDetail', approvalInput(input, false, true));
+	}
+
+	getFamilyCertFullAdoptionDetail(transactionId) {
+		return this._call('requestFamilyCertFullAdoptionDetail', { transactionId: normalizeTransactionId(transactionId) }, null, { endpoint: '/rest/get_family_cert_full_adoption_detail' });
+	}
+
+	requestNhisPaymentCertificate(input) {
+		return this._call('requestNhisPaymentCertificate', approvalInput(input, false, true));
+	}
+
+	getNhisPaymentCertificate(transactionId) {
+		return this._call('requestNhisPaymentCertificate', { transactionId: normalizeTransactionId(transactionId) }, null, { endpoint: '/rest/get_nhis_payment_certificate' });
+	}
+
+	requestWithholdingSubmitHistory(input) {
+		return this._call('requestWithholdingSubmitHistory', approvalInput(input, false, true));
+	}
+
+	getWithholdingSubmitHistory(transactionId) {
+		return this._call('requestWithholdingSubmitHistory', { transactionId: normalizeTransactionId(transactionId) }, null, { endpoint: '/rest/get_withholding_submit_history' });
+	}
+
+	requestWageIncomeStatement(input) {
+		return this._call('requestWageIncomeStatement', approvalInput(input, false, true));
+	}
+
+	getWageIncomeStatement(transactionId) {
+		return this._call('requestWageIncomeStatement', { transactionId: normalizeTransactionId(transactionId) }, null, { endpoint: '/rest/get_wage_income_statement' });
+	}
+
+	requestVehicleOwnerVerify(input) {
+		return this._call('requestVehicleOwnerVerify', approvalInput(input, false, false));
+	}
+
+	getVehicleOwnerVerify(transactionId) {
+		return this._call('requestVehicleOwnerVerify', { transactionId: normalizeTransactionId(transactionId) }, null, { endpoint: '/rest/get_vehicle_owner_verify' });
+	}
+
+	requestImmigrationFactCert(input) {
+		return this._call('requestImmigrationFactCert', approvalInput(input, false, true));
+	}
+
+	getImmigrationFactCert(transactionId) {
+		return this._call('requestImmigrationFactCert', { transactionId: normalizeTransactionId(transactionId) }, null, { endpoint: '/rest/get_immigration_fact_cert' });
+	}
+
+	requestNhisBundle(input) {
+		return this._call('requestNhisBundle', approvalInput(input, false, true));
+	}
+
+	getNhisBundle(transactionId) {
+		return this._call('requestNhisBundle', { transactionId: normalizeTransactionId(transactionId) }, null, { endpoint: '/rest/get_nhis_bundle' });
+	}
+
+	requestFamilyCertBundle(input) {
+		return this._call('requestFamilyCertBundle', approvalInput(input, false, true));
+	}
+
+	getFamilyCertBundle(transactionId) {
+		return this._call('requestFamilyCertBundle', { transactionId: normalizeTransactionId(transactionId) }, null, { endpoint: '/rest/get_family_cert_bundle' });
+	}
+
+	requestNpsCertBundle(input) {
+		return this._call('requestNpsCertBundle', approvalInput(input, false, true));
+	}
+
+	getNpsCertBundle(transactionId) {
+		return this._call('requestNpsCertBundle', { transactionId: normalizeTransactionId(transactionId) }, null, { endpoint: '/rest/get_nps_cert_bundle' });
+	}
+
+	requestNpsInsolvencyBundle(input) {
+		return this._call('requestNpsInsolvencyBundle', approvalInput(input, false, true));
+	}
+
+	getNpsInsolvencyBundle(transactionId) {
+		return this._call('requestNpsInsolvencyBundle', { transactionId: normalizeTransactionId(transactionId) }, null, { endpoint: '/rest/get_nps_insolvency_bundle' });
+	}
+
+	requestPkgDriverHiringCheck(input) {
+		return this._call('requestPkgDriverHiringCheck', approvalInput(input, false, true));
+	}
+
+	getPkgDriverHiringCheck(transactionId) {
+		return this._call('requestPkgDriverHiringCheck', { transactionId: normalizeTransactionId(transactionId) }, null, { endpoint: '/rest/get_pkg_driver_hiring_check' });
+	}
+
+	requestPkgCareerVerification(input) {
+		return this._call('requestPkgCareerVerification', approvalInput(input, false, true));
+	}
+
+	getPkgCareerVerification(transactionId) {
+		return this._call('requestPkgCareerVerification', { transactionId: normalizeTransactionId(transactionId) }, null, { endpoint: '/rest/get_pkg_career_verification' });
+	}
+
+	requestPkgYearEndTaxCheck(input) {
+		return this._call('requestPkgYearEndTaxCheck', approvalInput(input, false, true));
+	}
+
+	getPkgYearEndTaxCheck(transactionId) {
+		return this._call('requestPkgYearEndTaxCheck', { transactionId: normalizeTransactionId(transactionId) }, null, { endpoint: '/rest/get_pkg_year_end_tax_check' });
+	}
+
+	requestPkgPersonalRehabilitationCheck(input) {
+		return this._call('requestPkgPersonalRehabilitationCheck', approvalInput(input, false, true));
+	}
+
+	getPkgPersonalRehabilitationCheck(transactionId) {
+		return this._call('requestPkgPersonalRehabilitationCheck', { transactionId: normalizeTransactionId(transactionId) }, null, { endpoint: '/rest/get_pkg_personal_rehabilitation_check' });
+	}
+
+	requestPkgBusinessLoanCheck(input) {
+		return this._call('requestPkgBusinessLoanCheck', approvalInput(input, false, true));
+	}
+
+	getPkgBusinessLoanCheck(transactionId) {
+		return this._call('requestPkgBusinessLoanCheck', { transactionId: normalizeTransactionId(transactionId) }, null, { endpoint: '/rest/get_pkg_business_loan_check' });
+	}
+
+	requestPkgBusinessClosureCheck(input) {
+		return this._call('requestPkgBusinessClosureCheck', approvalInput(input, false, true));
+	}
+
+	getPkgBusinessClosureCheck(transactionId) {
+		return this._call('requestPkgBusinessClosureCheck', { transactionId: normalizeTransactionId(transactionId) }, null, { endpoint: '/rest/get_pkg_business_closure_check' });
+	}
+
+	requestPkgRentalEligibilityCheck(input) {
+		return this._call('requestPkgRentalEligibilityCheck', approvalInput(input, false, true));
+	}
+
+	getPkgRentalEligibilityCheck(transactionId) {
+		return this._call('requestPkgRentalEligibilityCheck', { transactionId: normalizeTransactionId(transactionId) }, null, { endpoint: '/rest/get_pkg_rental_eligibility_check' });
+	}
+
+	requestPkgTrafficAccidentCheck(input) {
+		return this._call('requestPkgTrafficAccidentCheck', approvalInput(input, false, true));
+	}
+
+	getPkgTrafficAccidentCheck(transactionId) {
+		return this._call('requestPkgTrafficAccidentCheck', { transactionId: normalizeTransactionId(transactionId) }, null, { endpoint: '/rest/get_pkg_traffic_accident_check' });
+	}
+
+	registryAiAnalysis(params, options) {
+		return this._call('registryAiAnalysis', plainParams(params), null, callOptions(options));
+	}
+
+	registryRealestateAi(params, options) {
+		return this._call('registryRealestateAi', plainParams(params), null, callOptions(options));
+	}
+
+	registryRisk(params, options) {
+		return this._call('registryRisk', plainParams(params), null, callOptions(options));
+	}
+
+	leaseSafetyCheck(params, options) {
+		return this._call('leaseSafetyCheck', plainParams(params), null, callOptions(options));
+	}
+
+	counterpartyComplianceReport(params, options) {
+		return this._call('counterpartyComplianceReport', plainParams(params), null, callOptions(options));
+	}
+
+	naverRank(params, options) {
+		return this._call('naverRank', plainParams(params), null, callOptions(options));
+	}
+
+	jobPostings(params, options) {
+		return this._call('jobPostings', plainParams(params), null, callOptions(options));
+	}
+
+	hiringSignal(params, options) {
+		return this._call('hiringSignal', plainParams(params), null, callOptions(options));
+	}
+
+	usedCarPrice(params, options) {
+		return this._call('usedCarPrice', plainParams(params), null, callOptions(options));
+	}
+
+	carMarketTrend(params, options) {
+		return this._call('carMarketTrend', plainParams(params), null, callOptions(options));
+	}
+
+	aptSchool(params, options) {
+		return this._call('aptSchool', plainParams(params), null, callOptions(options));
+	}
+
+	commercialZone(params, options) {
+		return this._call('commercialZone', plainParams(params), null, callOptions(options));
+	}
+
+	auctionInsight(params, options) {
+		return this._call('auctionInsight', plainParams(params), null, callOptions(options));
+	}
+
+	/**
+	 * 모든 공개 상품을 상품 키(예: 'court_auction_rights', 'identi_card/1')로 부른다.
+	 * 전용 메서드가 없는 상품도 쓸 수 있다. 응답이 PDF 등 파일이면 ApickBinaryResult 를 돌려준다.
+	 */
+	callApi(serviceType, params, options) {
+		const key = requiredString('serviceType', serviceType).replace(/^\/?rest\//, '');
+		if (!SERVICE_TYPE_PATTERN.test(key)) throw new TypeError('serviceType must be an APICK product key such as court_auction_rights.');
+		return this._call('callApi', plainParams(params), null, Object.assign({ endpoint: '/rest/' + key, filename: key.replace(/\//g, '_') }, callOptions(options) || {}));
+	}
+
 
 	// 설치형 에이전트의 JSON 요청·응답 공용 전송.
 	// 오류는 { error: { code, message, details } } 형식이며 code 를 serviceCode 로 돌려준다.

@@ -1106,6 +1106,17 @@ export interface RequestEfineBundleInput extends RequestEfineInput {
 }
 /** 교통민원 조회 결과 본문. 목록 상품은 `총건수`·`내역`(과태료·범칙금·단속은 `사업자차량` 포함), 면허 상품은 항목별 값을 담는다. 통합조회는 고른 상품의 섹션만 온다. */
 export type EfineResultPayload = Record<string, unknown>;
+/** 상품별 요청 값. 개발가이드의 요청 필드 이름을 그대로 쓴다. */
+export type ApickParams = Record<string, unknown>;
+/** 호출별 옵션. */
+export interface ApickCallOptions {
+	/** 이번 호출의 시간 제한(ms). */
+	timeoutMs?: number;
+	/** 같은 요청의 중복 과금을 막는 키(128자 이하). */
+	idempotencyKey?: string;
+}
+/** 승인형 상품 입력: 간편인증 또는 공동인증서 입력에 상품별 추가 입력(개발가이드 필드 이름)을 더한다. 인증이 없는 상품은 추가 입력만 보낸다. */
+export type ApprovalRequestInput = Record<string, unknown> & (Partial<DataRequestInput> | CertificateAuthInput);
 export interface DataRequestInput {
 	name: string;
 	birthDate: string;
@@ -2339,6 +2350,232 @@ export class ApickClient {
 	getPassportStatus(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
 	requestPassportHistory(input: RequestPassportHistoryInput): Promise<ApickResult<DataRequestAcceptedData>>;
 	getPassportHistory(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** 모든 공개 상품을 상품 키로 부른다(예: 'court_auction_rights'). 응답이 파일이면 ApickBinaryResult. */
+	callApi(serviceType: string, params?: ApickParams, options?: ApickCallOptions): Promise<ApickResult | ApickBinaryResult>;
+	/** 공시가격 추이 분석 */
+	publicPrice(params?: ApickParams, options?: ApickCallOptions): Promise<ApickResult>;
+	/** 법원 경매 주소 역조회 */
+	courtAuctionAddress(params?: ApickParams, options?: ApickCallOptions): Promise<ApickResult>;
+	/** 법원 경매 예상 낙찰가 */
+	courtAuctionEstimate(params?: ApickParams, options?: ApickCallOptions): Promise<ApickResult>;
+	/** 법원 경매 지역·용도 통계 */
+	courtAuctionStats(params?: ApickParams, options?: ApickCallOptions): Promise<ApickResult>;
+	/** 법원 경매 시세 비교 */
+	courtAuctionMarket(params?: ApickParams, options?: ApickCallOptions): Promise<ApickResult>;
+	/** 법원 경매 권리관계 요약 */
+	courtAuctionRights(params?: ApickParams, options?: ApickCallOptions): Promise<ApickResult>;
+	/** 법원 경매 종합 보고서 */
+	courtAuctionReport(params?: ApickParams, options?: ApickCallOptions): Promise<ApickResult>;
+	/** 법원 경매 AI 분석 */
+	courtAuctionAi(params?: ApickParams, options?: ApickCallOptions): Promise<ApickResult>;
+	/** 법원 경매 입찰가 계산 */
+	courtAuctionBidCalc(params?: ApickParams, options?: ApickCallOptions): Promise<ApickResult>;
+	/** 법원 경매 대량 일괄 분석 */
+	courtAuctionBatch(params?: ApickParams, options?: ApickCallOptions): Promise<ApickResult>;
+	/** 법원 경매 고객 브리핑 */
+	courtAuctionBrief(params?: ApickParams, options?: ApickCallOptions): Promise<ApickResult>;
+	/** 법원 경매 조건 맞춤 추천 */
+	courtAuctionRecommend(params?: ApickParams, options?: ApickCallOptions): Promise<ApickResult>;
+	/** 법원 경매 물건 비교 분석 */
+	courtAuctionCompare(params?: ApickParams, options?: ApickCallOptions): Promise<ApickResult>;
+	/** 법원 경매 수익형 투자·대출 분석 */
+	courtAuctionInvestment(params?: ApickParams, options?: ApickCallOptions): Promise<ApickResult>;
+	/** 법원 경매 시장 리포트 */
+	courtAuctionMarketReport(params?: ApickParams, options?: ApickCallOptions): Promise<ApickResult>;
+	/** 주소·필지 입지 분석 */
+	geocode(params?: ApickParams, options?: ApickCallOptions): Promise<ApickResult>;
+	/** 사업자 통합 검색 Pro */
+	bizSearchPro(params?: ApickParams, options?: ApickCallOptions): Promise<ApickResult>;
+	/** 마케팅 채널 사업자 검색 */
+	bizSearchMarketing(params?: ApickParams, options?: ApickCallOptions): Promise<ApickResult>;
+	/** 휴대폰 번호 보유 사업자 검색 */
+	bizSearchMobile(params?: ApickParams, options?: ApickCallOptions): Promise<ApickResult>;
+	/** 이메일 보유 사업자 검색 */
+	bizSearchEmail(params?: ApickParams, options?: ApickCallOptions): Promise<ApickResult>;
+	/** 온라인 셀러·쇼핑몰 사업자 검색 */
+	bizSearchSeller(params?: ApickParams, options?: ApickCallOptions): Promise<ApickResult>;
+	/** 신설 사업자·법인 검색 */
+	bizSearchFresh(params?: ApickParams, options?: ApickCallOptions): Promise<ApickResult>;
+	/** 휴·폐업 변동 사업자 검색 */
+	bizSearchClosed(params?: ApickParams, options?: ApickCallOptions): Promise<ApickResult>;
+	/** 외식·요식업 사업자 검색 */
+	bizSearchFood(params?: ApickParams, options?: ApickCallOptions): Promise<ApickResult>;
+	/** 카페·디저트 사업자 검색 */
+	bizSearchCafe(params?: ApickParams, options?: ApickCallOptions): Promise<ApickResult>;
+	/** 병원·약국·의료기관 검색 */
+	bizSearchMedical(params?: ApickParams, options?: ApickCallOptions): Promise<ApickResult>;
+	/** 뷰티·미용·헬스 사업자 검색 */
+	bizSearchBeauty(params?: ApickParams, options?: ApickCallOptions): Promise<ApickResult>;
+	/** 교육·학원·교습소 검색 */
+	bizSearchAcademy(params?: ApickParams, options?: ApickCallOptions): Promise<ApickResult>;
+	/** 전국 등록공장·제조업 검색 */
+	bizSearchFactory(params?: ApickParams, options?: ApickCallOptions): Promise<ApickResult>;
+	/** IT·소프트웨어·스타트업 검색 */
+	bizSearchIt(params?: ApickParams, options?: ApickCallOptions): Promise<ApickResult>;
+	/** 건설·건축·인테리어 사업자 검색 */
+	bizSearchConstruction(params?: ApickParams, options?: ApickCallOptions): Promise<ApickResult>;
+	/** 부동산·공인중개사 검색 */
+	bizSearchRealty(params?: ApickParams, options?: ApickCallOptions): Promise<ApickResult>;
+	/** 지역별 사업자 검색 */
+	bizSearchRegion(params?: ApickParams, options?: ApickCallOptions): Promise<ApickResult>;
+	/** 위치 반경 기반 사업자 검색 */
+	bizSearchNearby(params?: ApickParams, options?: ApickCallOptions): Promise<ApickResult>;
+	/** 근로자수·기업 규모별 검색 */
+	bizSearchScale(params?: ApickParams, options?: ApickCallOptions): Promise<ApickResult>;
+	/** 기업 재무·상장사 검색 */
+	bizSearchFinance(params?: ApickParams, options?: ApickCallOptions): Promise<ApickResult>;
+	/** 벤처기업·투자유치 기업 검색 */
+	bizSearchVenture(params?: ApickParams, options?: ApickCallOptions): Promise<ApickResult>;
+	/** 공공 입찰 참여 기업 검색 */
+	bizSearchProcurement(params?: ApickParams, options?: ApickCallOptions): Promise<ApickResult>;
+	/** 사업자 통계·시장 분석 API */
+	bizSearchStats(params?: ApickParams, options?: ApickCallOptions): Promise<ApickResult>;
+	/** B2B 영업 리드 패키지 API */
+	bizPackageLead(params?: ApickParams, options?: ApickCallOptions): Promise<ApickResult>;
+	/** 기업 종합 분석 패키지 API */
+	bizPackageCompany(params?: ApickParams, options?: ApickCallOptions): Promise<ApickResult>;
+	/** 상권·지역 분석 패키지 API */
+	bizPackageRegion(params?: ApickParams, options?: ApickCallOptions): Promise<ApickResult>;
+	/** 차량 차대번호 해석 */
+	vehicleVin(params?: ApickParams, options?: ApickCallOptions): Promise<ApickResult>;
+	/** 차량 정비 소모품 키트 */
+	vehicleMaintenanceKit(params?: ApickParams, options?: ApickCallOptions): Promise<ApickResult>;
+	/** IP 평판 통합 조회 */
+	ipIntel(params?: ApickParams, options?: ApickCallOptions): Promise<ApickResult>;
+	/** 기본증명서 — 인증 요청(transactionId 반환). */
+	requestFamilyCertBasic(input: ApprovalRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	/** 기본증명서 — 인증 뒤 결과 받기. */
+	getFamilyCertBasic(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** 가족관계증명서 — 인증 요청(transactionId 반환). */
+	requestFamilyCertFamily(input: ApprovalRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	/** 가족관계증명서 — 인증 뒤 결과 받기. */
+	getFamilyCertFamily(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** 혼인관계증명서 — 인증 요청(transactionId 반환). */
+	requestFamilyCertMarriage(input: ApprovalRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	/** 혼인관계증명서 — 인증 뒤 결과 받기. */
+	getFamilyCertMarriage(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** 기본증명서 상세 — 인증 요청(transactionId 반환). */
+	requestFamilyCertBasicDetail(input: ApprovalRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	/** 기본증명서 상세 — 인증 뒤 결과 받기. */
+	getFamilyCertBasicDetail(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** 가족관계증명서 상세 — 인증 요청(transactionId 반환). */
+	requestFamilyCertFamilyDetail(input: ApprovalRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	/** 가족관계증명서 상세 — 인증 뒤 결과 받기. */
+	getFamilyCertFamilyDetail(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** 혼인관계증명서 상세 — 인증 요청(transactionId 반환). */
+	requestFamilyCertMarriageDetail(input: ApprovalRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	/** 혼인관계증명서 상세 — 인증 뒤 결과 받기. */
+	getFamilyCertMarriageDetail(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** 입양관계증명서 — 인증 요청(transactionId 반환). */
+	requestFamilyCertAdoption(input: ApprovalRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	/** 입양관계증명서 — 인증 뒤 결과 받기. */
+	getFamilyCertAdoption(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** 입양관계증명서 상세 — 인증 요청(transactionId 반환). */
+	requestFamilyCertAdoptionDetail(input: ApprovalRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	/** 입양관계증명서 상세 — 인증 뒤 결과 받기. */
+	getFamilyCertAdoptionDetail(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** 친양자입양관계증명서 — 인증 요청(transactionId 반환). */
+	requestFamilyCertFullAdoption(input: ApprovalRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	/** 친양자입양관계증명서 — 인증 뒤 결과 받기. */
+	getFamilyCertFullAdoption(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** 친양자입양관계증명서 상세 — 인증 요청(transactionId 반환). */
+	requestFamilyCertFullAdoptionDetail(input: ApprovalRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	/** 친양자입양관계증명서 상세 — 인증 뒤 결과 받기. */
+	getFamilyCertFullAdoptionDetail(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** 건강보험료 납부확인서 — 인증 요청(transactionId 반환). */
+	requestNhisPaymentCertificate(input: ApprovalRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	/** 건강보험료 납부확인서 — 인증 뒤 결과 받기. */
+	getNhisPaymentCertificate(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** 지급명세서 제출내역 — 인증 요청(transactionId 반환). */
+	requestWithholdingSubmitHistory(input: ApprovalRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	/** 지급명세서 제출내역 — 인증 뒤 결과 받기. */
+	getWithholdingSubmitHistory(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** 근로소득지급명세서 — 인증 요청(transactionId 반환). */
+	requestWageIncomeStatement(input: ApprovalRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	/** 근로소득지급명세서 — 인증 뒤 결과 받기. */
+	getWageIncomeStatement(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** 차량 소유자 확인 — 인증 요청(transactionId 반환). */
+	requestVehicleOwnerVerify(input: ApprovalRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	/** 차량 소유자 확인 — 인증 뒤 결과 받기. */
+	getVehicleOwnerVerify(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** 출입국에 관한 사실증명 — 인증 요청(transactionId 반환). */
+	requestImmigrationFactCert(input: ApprovalRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	/** 출입국에 관한 사실증명 — 인증 뒤 결과 받기. */
+	getImmigrationFactCert(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** 건강보험 통합조회· — 인증 요청(transactionId 반환). */
+	requestNhisBundle(input: ApprovalRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	/** 건강보험 통합조회· — 인증 뒤 결과 받기. */
+	getNhisBundle(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** 가족관계 증명서 통합 — 인증 요청(transactionId 반환). */
+	requestFamilyCertBundle(input: ApprovalRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	/** 가족관계 증명서 통합 — 인증 뒤 결과 받기. */
+	getFamilyCertBundle(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** 국민연금 증명서 통합 — 인증 요청(transactionId 반환). */
+	requestNpsCertBundle(input: ApprovalRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	/** 국민연금 증명서 통합 — 인증 뒤 결과 받기. */
+	getNpsCertBundle(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** 개인회생 국민연금 증빙 통합 — 인증 요청(transactionId 반환). */
+	requestNpsInsolvencyBundle(input: ApprovalRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	/** 개인회생 국민연금 증빙 통합 — 인증 뒤 결과 받기. */
+	getNpsInsolvencyBundle(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** 운전직 채용 패키지 — 인증 요청(transactionId 반환). */
+	requestPkgDriverHiringCheck(input: ApprovalRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	/** 운전직 채용 패키지 — 인증 뒤 결과 받기. */
+	getPkgDriverHiringCheck(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** 경력 검증 패키지 — 인증 요청(transactionId 반환). */
+	requestPkgCareerVerification(input: ApprovalRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	/** 경력 검증 패키지 — 인증 뒤 결과 받기. */
+	getPkgCareerVerification(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** 연말정산·종소세 패키지 — 인증 요청(transactionId 반환). */
+	requestPkgYearEndTaxCheck(input: ApprovalRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	/** 연말정산·종소세 패키지 — 인증 뒤 결과 받기. */
+	getPkgYearEndTaxCheck(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** 개인회생·파산 신청 패키지 — 인증 요청(transactionId 반환). */
+	requestPkgPersonalRehabilitationCheck(input: ApprovalRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	/** 개인회생·파산 신청 패키지 — 인증 뒤 결과 받기. */
+	getPkgPersonalRehabilitationCheck(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** 사업자 대출·정책자금 패키지 — 인증 요청(transactionId 반환). */
+	requestPkgBusinessLoanCheck(input: ApprovalRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	/** 사업자 대출·정책자금 패키지 — 인증 뒤 결과 받기. */
+	getPkgBusinessLoanCheck(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** 폐업 정리 패키지 — 인증 요청(transactionId 반환). */
+	requestPkgBusinessClosureCheck(input: ApprovalRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	/** 폐업 정리 패키지 — 인증 뒤 결과 받기. */
+	getPkgBusinessClosureCheck(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** 대여 자격 확인 패키지 — 인증 요청(transactionId 반환). */
+	requestPkgRentalEligibilityCheck(input: ApprovalRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	/** 대여 자격 확인 패키지 — 인증 뒤 결과 받기. */
+	getPkgRentalEligibilityCheck(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** 교통사고 처리 패키지 — 인증 요청(transactionId 반환). */
+	requestPkgTrafficAccidentCheck(input: ApprovalRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	/** 교통사고 처리 패키지 — 인증 뒤 결과 받기. */
+	getPkgTrafficAccidentCheck(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** 등기부등본 AI 권리분석 */
+	registryAiAnalysis(params?: ApickParams, options?: ApickCallOptions): Promise<ApickResult | ApickBinaryResult>;
+	/** 부동산 등기 열람 + AI 권리분석 */
+	registryRealestateAi(params?: ApickParams, options?: ApickCallOptions): Promise<ApickResult | ApickBinaryResult>;
+	/** 등기부등본 위험 분석 */
+	registryRisk(params?: ApickParams, options?: ApickCallOptions): Promise<ApickResult>;
+	/** 전세·임대차 안전 점검 */
+	leaseSafetyCheck(params?: ApickParams, options?: ApickCallOptions): Promise<ApickResult>;
+	/** 거래처 컴플라이언스 리포트 */
+	counterpartyComplianceReport(params?: ApickParams, options?: ApickCallOptions): Promise<ApickResult>;
+	/** 네이버 검색 순위 */
+	naverRank(params?: ApickParams, options?: ApickCallOptions): Promise<ApickResult>;
+	/** 채용공고 검색 */
+	jobPostings(params?: ApickParams, options?: ApickCallOptions): Promise<ApickResult>;
+	/** 채용 증가 신호 */
+	hiringSignal(params?: ApickParams, options?: ApickCallOptions): Promise<ApickResult>;
+	/** 중고차 시세 */
+	usedCarPrice(params?: ApickParams, options?: ApickCallOptions): Promise<ApickResult>;
+	/** 차종별 시세 추이 */
+	carMarketTrend(params?: ApickParams, options?: ApickCallOptions): Promise<ApickResult>;
+	/** 학교 기본정보·위치 조회 */
+	aptSchool(params?: ApickParams, options?: ApickCallOptions): Promise<ApickResult>;
+	/** 상권 업종 분석 */
+	commercialZone(params?: ApickParams, options?: ApickCallOptions): Promise<ApickResult>;
+	/** 경매 수익성 분석 */
+	auctionInsight(params?: ApickParams, options?: ApickCallOptions): Promise<ApickResult>;
 	/** @deprecated REQEO로 이전. 네트워크 요청 없이 SKILLS_MOVED(410)를 반환합니다. */
 
 	searchSkills(options?: SkillSearchOptions): Promise<ApickResult<SkillPage<SkillSummary>>>;

@@ -1,3 +1,11 @@
+## 6.36.0 (2026-12-15)
+
+- 모든 공개 상품을 상품 키로 부르는 `callApi(serviceType, params, options)` 를 추가했습니다. 전용 메서드가 없는 상품도 바로 쓸 수 있고, 응답이 파일이면 `ApickBinaryResult` 를 돌려줍니다.
+- 12월에 더한 상품 85종의 전용 메서드를 추가했습니다: 법원 경매 분석 14종(`courtAuctionRights`·`courtAuctionReport`·`courtAuctionBidCalc` 등), 사업자 검색·패키지 26종(`bizSearchPro`·`bizSearchCafe`·`bizPackageLead` 등), 간편인증 승인형 27종(`requestFamilyCertBasic`/`getFamilyCertBasic` 등 요청·결과 쌍), 등기부 AI 권리분석(`registryAiAnalysis`·`registryRealestateAi`, JSON 또는 PDF), `registryRisk`·`leaseSafetyCheck`·`counterpartyComplianceReport`·`publicPrice`·`geocode`·`vehicleVin`·`vehicleMaintenanceKit`·`ipIntel`·`naverRank`·`jobPostings`·`hiringSignal`·`usedCarPrice`·`carMarketTrend`·`aptSchool`·`commercialZone`·`auctionInsight`.
+- 호출별 옵션 `timeoutMs`·`idempotencyKey` 와 타입 `ApickParams`·`ApickCallOptions`·`ApprovalRequestInput` 을 추가했습니다.
+- README 전체 상품 표를 421개 기준으로 갱신했습니다.
+- Added `callApi()` for every public product and dedicated methods for 85 products added in December 2026.
+
 ## 6.35.0 (2026-12-15)
 
 - 예/아니오 판정 메서드를 추가했습니다: `buildingUseCheck`(건물 용도 주거용 여부), `registryOwnerMatch`·`registrySecuredRights`·`registryRestrictions`(이미 발급받은 등기부 `jobId` 로 소유자 일치·담보권·처분제한), `debarredCheck`(공공조달 부정당제재), `vehicleFloodCheck`·`vehicleRecallCheck`(침수 이력·리콜 대상).

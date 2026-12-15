@@ -113,6 +113,16 @@ const SERVICE_DEFINITIONS = Object.freeze({
 	exchangeRate: { endpoint: '/rest/exchange_rate', timeoutMs: 25_000, output: 'json' },
 	vehicleRecall: { endpoint: '/rest/vehicle_recall', timeoutMs: 45_000, output: 'json' },
 	hipassUnpaid: { endpoint: '/rest/hipass_unpaid', timeoutMs: 30_000, output: 'json' },
+	// 예/아니오 판정과 묶음. 판정하지 못하면 과금되지 않는다.
+	buildingUseCheck: { endpoint: '/rest/building_use_check', timeoutMs: 40_000, output: 'json' },
+	registryOwnerMatch: { endpoint: '/rest/registry_owner_match', timeoutMs: 30_000, output: 'json' },
+	registrySecuredRights: { endpoint: '/rest/registry_secured_rights', timeoutMs: 30_000, output: 'json' },
+	registryRestrictions: { endpoint: '/rest/registry_restrictions', timeoutMs: 30_000, output: 'json' },
+	jeonseRegistryCheck: { endpoint: '/rest/pkg_jeonse_registry_check', timeoutMs: 45_000, output: 'json' },
+	debarredCheck: { endpoint: '/rest/debarred_check', timeoutMs: 30_000, output: 'json' },
+	vehicleFloodCheck: { endpoint: '/rest/vehicle_flood_check', timeoutMs: 45_000, output: 'json' },
+	vehicleRecallCheck: { endpoint: '/rest/vehicle_recall_check', timeoutMs: 60_000, output: 'json' },
+	usedCarCheck: { endpoint: '/rest/pkg_used_car_check', timeoutMs: 60_000, output: 'json' },
 	vehicleTaxCalc: { endpoint: '/rest/vehicle_tax_calc', timeoutMs: 15_000, output: 'json' },
 	// 공간정보는 배열·GeoJSON 객체를 그대로 보내도록 JSON 본문을 쓴다.
 	geoStandardize: { endpoint: '/rest/geo_standardize', timeoutMs: 30_000, output: 'json', json: true },
@@ -586,6 +596,22 @@ function nonEmptyList(name, value, max) {
 }
 
 // 차량번호는 공백을 빼고 보낸다. 형식(예: 12가3456)은 서버가 확인한다.
+// 차량번호(carNo)와 차대번호(vin) 중 하나만 받아 REST 필드로 바꾼다.
+function vehicleTarget(input) {
+	const config = input || {};
+	const hasCar = config.carNo !== undefined && config.carNo !== null && config.carNo !== '';
+	const hasVin = config.vin !== undefined && config.vin !== null && config.vin !== '';
+	if (hasCar === hasVin) throw new TypeError('Provide exactly one of carNo or vin.');
+	return hasCar
+		? { car_no: carNumber('carNo', config.carNo) }
+		: { vin: requiredString('vin', config.vin, 17).replace(/\s+/g, '').toUpperCase() };
+}
+
+// 등기 작업 번호. 접수 결과의 jobId 를 그대로 넘긴다.
+function registryJobId(value) {
+	return requiredString('jobId', String(value == null ? '' : value), 80);
+}
+
 function carNumber(name, value) {
 	return requiredString(name, value, 16).replace(/\s+/g, '');
 }
@@ -1932,6 +1958,53 @@ class ApickClient {
 		return this._call('vehicleRecall', hasCar
 			? { car_no: carNumber('carNo', config.carNo) }
 			: { vin: requiredString('vin', config.vin, 17).replace(/\s+/g, '').toUpperCase() });
+	}
+
+	// 건물(호실) 용도가 주거용인지 예/아니오로 판정한다. 지번 지정은 buildingRegister 와 같다.
+	buildingUseCheck(options) {
+		const input = pickOptions('options', options, ['pnu', 'sigunguCd', 'bjdongCd', 'bun', 'ji', 'dongNm', 'hoNm']);
+		if (!input.pnu && !(input.sigunguCd && input.bjdongCd && input.bun)) throw new TypeError('pnu or sigunguCd, bjdongCd and bun are required.');
+		return this._call('buildingUseCheck', input);
+	}
+
+	// 이미 발급받은 부동산 등기부(jobId)로 소유자가 ownerName 과 같은지 판정한다. 응답에 이름은 싣지 않는다.
+	registryOwnerMatch(jobId, ownerName) {
+		return this._call('registryOwnerMatch', { job_id: registryJobId(jobId), owner_name: requiredString('ownerName', ownerName, 100) });
+	}
+
+	// 이미 발급받은 부동산 등기부(jobId)에 근저당·전세권·임차권이 남아 있는지와 금액 합계.
+	registrySecuredRights(jobId) {
+		return this._call('registrySecuredRights', { job_id: registryJobId(jobId) });
+	}
+
+	// 이미 발급받은 부동산 등기부(jobId)에 압류·가압류·가처분·경매·가등기가 있는지(신탁은 따로 알린다).
+	registryRestrictions(jobId) {
+		return this._call('registryRestrictions', { job_id: registryJobId(jobId) });
+	}
+
+	// 전세 계약 전 등기부 점검 묶음: 소유자 일치·담보권·처분제한 세 판정을 한 번에.
+	jeonseRegistryCheck(jobId, ownerName) {
+		return this._call('jeonseRegistryCheck', { job_id: registryJobId(jobId), owner_name: requiredString('ownerName', ownerName, 100) });
+	}
+
+	// 사업자가 공공조달 부정당제재 대상인지 예/아니오로 판정한다.
+	debarredCheck(businessNumber) {
+		return this._call('debarredCheck', { bizno: normalizeBusinessNumber(businessNumber) });
+	}
+
+	// 차량의 침수 이력 여부. carNo 와 vin 중 하나만 보낸다.
+	vehicleFloodCheck(input) {
+		return this._call('vehicleFloodCheck', vehicleTarget(input));
+	}
+
+	// 차량이 리콜·무상점검 대상인지 예/아니오로 판정한다. 없는 차량은 판정하지 않는다(미과금).
+	vehicleRecallCheck(input) {
+		return this._call('vehicleRecallCheck', vehicleTarget(input));
+	}
+
+	// 중고차 점검 묶음: 침수·리콜 판정을 한 번에. 일부만 판정되면 판정된 항목만큼만 차감된다.
+	usedCarCheck(input) {
+		return this._call('usedCarCheck', vehicleTarget(input));
 	}
 
 	// 하이패스 미납 여부. 미납이 없으면 과금되지 않는다.

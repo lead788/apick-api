@@ -1,3 +1,10 @@
+## 6.35.0 (2026-12-15)
+
+- 예/아니오 판정 메서드를 추가했습니다: `buildingUseCheck`(건물 용도 주거용 여부), `registryOwnerMatch`·`registrySecuredRights`·`registryRestrictions`(이미 발급받은 등기부 `jobId` 로 소유자 일치·담보권·처분제한), `debarredCheck`(공공조달 부정당제재), `vehicleFloodCheck`·`vehicleRecallCheck`(침수 이력·리콜 대상).
+- 묶음 메서드 `jeonseRegistryCheck`(전세 계약 전 등기부 3종)·`usedCarCheck`(중고차 침수·리콜)를 추가했습니다. 일부 항목만 판정되면 판정된 항목만큼만 차감되고, 판정하지 못하면 과금되지 않습니다.
+- 결과 타입 `Judgment`·`JudgmentPackage`·`VehicleTarget` 을 추가했습니다.
+- Added yes/no judgment methods and two bundles (`jeonseRegistryCheck`, `usedCarCheck`) with `Judgment`/`JudgmentPackage` result types.
+
 ## 6.34.0 (2026-12-14)
 
 - `webLlmstxt`(사이트를 llms.txt 로 요약, 읽은 페이지당 과금)와 `webResearch`(질문 하나로 검색·읽기·종합, 근거 번호가 달린 `finalAnalysis`·`sources`)를 추가했습니다.

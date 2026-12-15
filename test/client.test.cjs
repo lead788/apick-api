@@ -58,8 +58,8 @@ test('vehicleCatalog sends brand-only and paging filters and validates limits be
 	assert.equal(requests.length, 3);
 });
 
-test('exports a focused catalog of 220 named services', () => {
-	assert.equal(Object.keys(SERVICES).length, 220);
+test('exports a focused catalog of 229 named services', () => {
+	assert.equal(Object.keys(SERVICES).length, 229);
 	for (const name of Object.keys(SERVICES)) {
 		assert.equal(typeof ApickClient.prototype[name], 'function');
 		assert.match(SERVICES[name].endpoint, /^\/rest\//);
@@ -1587,4 +1587,37 @@ test('court auction changes, photos and docs validate input and use the job endp
 	assert.equal(file.contentType, 'application/pdf');
 	assert.throws(() => client.courtAuctionJob('../x'), /jobId/);
 	assert.throws(() => client.courtAuctionJobFile('abc123', { kind: 'exe' }), /kind/);
+});
+
+test('judgment and bundle methods send the documented REST fields', async () => {
+	const requests = [];
+	const client = new ApickClient({ apiKey: 'test-key', baseUrl: 'https://api.example.test', fetch: async (url, options) => {
+		requests.push({ url, body: Object.fromEntries(options.body) });
+		return jsonResponse({ data: { result: { answer: '아니오', result: false } }, api: { success: true, cost: 20 } });
+	} });
+	await client.buildingUseCheck({ sigunguCd: '11680', bjdongCd: '10300', bun: '12', hoNm: '301호' });
+	await client.registryOwnerMatch('job_1', '홍길동');
+	await client.registrySecuredRights('job_1');
+	await client.registryRestrictions('job_1');
+	await client.jeonseRegistryCheck('job_1', '홍길동');
+	await client.debarredCheck('123-45-67890');
+	await client.vehicleFloodCheck({ carNo: '12가 3456' });
+	await client.vehicleRecallCheck({ vin: 'kmhxx00xxxx000000' });
+	await client.usedCarCheck({ carNo: '12가3456' });
+	assert.deepEqual(requests.map(r => r.url.replace('https://api.example.test', '')), [
+		'/rest/building_use_check', '/rest/registry_owner_match', '/rest/registry_secured_rights', '/rest/registry_restrictions',
+		'/rest/pkg_jeonse_registry_check', '/rest/debarred_check', '/rest/vehicle_flood_check', '/rest/vehicle_recall_check', '/rest/pkg_used_car_check'
+	]);
+	assert.deepEqual(requests[0].body, { sigunguCd: '11680', bjdongCd: '10300', bun: '12', hoNm: '301호' });
+	assert.deepEqual(requests[1].body, { job_id: 'job_1', owner_name: '홍길동' });
+	assert.deepEqual(requests[2].body, { job_id: 'job_1' });
+	assert.deepEqual(requests[4].body, { job_id: 'job_1', owner_name: '홍길동' });
+	assert.deepEqual(requests[5].body, { bizno: '1234567890' });
+	assert.deepEqual(requests[6].body, { car_no: '12가3456' });
+	assert.deepEqual(requests[7].body, { vin: 'KMHXX00XXXX000000' });
+	assert.throws(() => client.buildingUseCheck({ bun: '12' }), /pnu or sigunguCd/);
+	assert.throws(() => client.registryOwnerMatch('job_1'), /ownerName/);
+	assert.throws(() => client.registrySecuredRights(''), /jobId/);
+	assert.throws(() => client.usedCarCheck({}), /exactly one/);
+	assert.equal(requests.length, 9);
 });

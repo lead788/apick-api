@@ -2114,6 +2114,15 @@ export class ApickClient {
 	exchangeRate(options?: ExchangeRateOptions): Promise<ApickResult<ExchangeRate>>;
 	vehicleRecall(input: { readonly carNo: string; readonly vin?: undefined } | { readonly vin: string; readonly carNo?: undefined }): Promise<ApickResult<VehicleRecall>>;
 	hipassUnpaid(carNo: string): Promise<ApickResult<HipassUnpaid>>;
+	buildingUseCheck(options: { readonly pnu?: string; readonly sigunguCd?: string; readonly bjdongCd?: string; readonly bun?: string; readonly ji?: string; readonly dongNm?: string; readonly hoNm?: string }): Promise<ApickResult<Judgment>>;
+	registryOwnerMatch(jobId: string, ownerName: string): Promise<ApickResult<Judgment>>;
+	registrySecuredRights(jobId: string): Promise<ApickResult<Judgment>>;
+	registryRestrictions(jobId: string): Promise<ApickResult<Judgment>>;
+	jeonseRegistryCheck(jobId: string, ownerName: string): Promise<ApickResult<JudgmentPackage>>;
+	debarredCheck(businessNumber: string): Promise<ApickResult<Judgment>>;
+	vehicleFloodCheck(input: VehicleTarget): Promise<ApickResult<Judgment>>;
+	vehicleRecallCheck(input: VehicleTarget): Promise<ApickResult<Judgment>>;
+	usedCarCheck(input: VehicleTarget): Promise<ApickResult<JudgmentPackage>>;
 	vehicleTaxCalc(cc: number, options?: { readonly carAgeYears?: number; readonly year?: number }): Promise<ApickResult<VehicleTaxCalc>>;
 	geoStandardize(input: string | GeoTarget): Promise<ApickResult>;
 	geoBatchGeocode(addresses: readonly string[], options?: { readonly addrType?: GeoAddrType; readonly dedupe?: boolean }): Promise<ApickResult>;
@@ -2521,6 +2530,30 @@ export interface VideoJobData {
 export type SubagentKind = 'inventory'|'outline'|'extract'|'answer'|'locate'|'triage'|'scan'|'changes'|'summarize'|'compare';
 export interface SubagentTask { kind:SubagentKind;goal:string;file_ids:string[];focus?:string[];acceptance?:string[];retention?:'seven_days'|'none'; }
 export interface SubagentFile { file_id:string;path:string;sha256:string;bytes:number;state:string;expires_at:string;part_bytes?:number; }
+
+/** 차량번호와 차대번호 중 하나만 보낸다. */
+export type VehicleTarget = { readonly carNo: string; readonly vin?: undefined } | { readonly vin: string; readonly carNo?: undefined };
+
+/** 예/아니오 판정 결과. */
+export interface Judgment {
+	readonly question: string;
+	readonly answer: '예' | '아니오';
+	readonly result: boolean;
+	readonly evidence: readonly string[];
+	readonly as_of: string;
+	readonly source: string;
+	readonly disclaimer: string;
+	readonly detail: Readonly<Record<string, unknown>>;
+}
+
+/** 묶음 판정 결과. 실패한 항목은 error·error_code 만 있다. */
+export interface JudgmentPackage {
+	readonly package: string;
+	readonly summary: { readonly total: number; readonly judged: number; readonly failed: number; readonly flagged: readonly string[] };
+	readonly items: Readonly<Record<string, Judgment | { readonly error: string; readonly error_code: string }>>;
+	readonly disclaimer: string;
+}
+
 export interface SubagentJob { job_id:string;kind:SubagentTask['kind'];state:string;billing_state:string;cache_hit:boolean;reserved_points:number;charged_points:number;accrued_points:string;result_hash?:string;result?:Record<string,unknown>; }
 
 

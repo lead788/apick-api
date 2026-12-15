@@ -450,6 +450,12 @@ All web data calls are synchronous. Crawl and batch scrape bill only successful 
 | `exchangeRate({ month, currency })` | 월평균·연평균 환율(원화 기준, 건당 5P) / Monthly and yearly average KRW exchange rates (5P per call) | JSON |
 | `vehicleRecall({ carNo | vin })` | 자동차 리콜 대상 여부(대상 아니면 0P) / Vehicle recall check (0P when none) | JSON |
 | `hipassUnpaid(carNo)` | 하이패스 미납 여부(미납 없으면 0P) / Unpaid expressway toll check (0P when none) | JSON |
+| `buildingUseCheck(options)` | 건물(호실)이 주거용인지 예/아니오 / Is the building or unit residential (yes/no) | JSON |
+| `registryOwnerMatch(jobId, ownerName)` · `registrySecuredRights(jobId)` · `registryRestrictions(jobId)` | 발급받은 등기부로 소유자 일치·근저당 등 담보권·압류 등 처분제한 판정 / Owner match, secured rights and restrictions from an issued registry | JSON |
+| `jeonseRegistryCheck(jobId, ownerName)` | 전세 계약 전 등기부 3종 판정 묶음 / Pre-lease registry check bundle | JSON |
+| `debarredCheck(businessNumber)` | 공공조달 부정당제재 대상 여부 / Public-procurement debarment (yes/no) | JSON |
+| `vehicleFloodCheck({ carNo \| vin })` · `vehicleRecallCheck({ carNo \| vin })` | 침수 이력·리콜 대상 예/아니오 / Flood history and recall (yes/no) | JSON |
+| `usedCarCheck({ carNo \| vin })` | 중고차 침수·리콜 판정 묶음 / Used-car flood and recall bundle | JSON |
 | `vehicleTaxCalc(cc, options)` | 자동차세 계산 / Annual automobile tax | JSON |
 | `appReviews(appId, options)` | 앱스토어 리뷰 / App Store reviews | JSON |
 | `geoStandardize(input)` · `geoBatchGeocode(addresses)` · `geoReverse(input)` · `geoAdminCode(input)` | 주소 표준화·대량 좌표 변환·좌표→주소·행정코드 / Address standardisation, batch geocoding, reverse geocoding, admin codes | JSON |

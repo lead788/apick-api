@@ -2134,6 +2134,12 @@ export class ApickClient {
 	vehicleFloodCheck(input: VehicleTarget): Promise<ApickResult<Judgment>>;
 	vehicleRecallCheck(input: VehicleTarget): Promise<ApickResult<Judgment>>;
 	usedCarCheck(input: VehicleTarget): Promise<ApickResult<JudgmentPackage>>;
+	registryTrustCheck(jobId: string): Promise<ApickResult<Judgment>>;
+	registrySharedOwnership(jobId: string): Promise<ApickResult<Judgment>>;
+	buildingAgeCheck(options: { readonly pnu?: string; readonly sigunguCd?: string; readonly bjdongCd?: string; readonly bun?: string; readonly ji?: string; readonly dongNm?: string; readonly years?: number }): Promise<ApickResult<Judgment>>;
+	bizActiveCheck(businessNumber: string): Promise<ApickResult<Judgment>>;
+	bizCeoMatch(businessNumber: string, ceoName: string): Promise<ApickResult<Judgment>>;
+	partnerOnboardingCheck(businessNumber: string, ceoName: string): Promise<ApickResult<JudgmentPackage>>;
 	vehicleTaxCalc(cc: number, options?: { readonly carAgeYears?: number; readonly year?: number }): Promise<ApickResult<VehicleTaxCalc>>;
 	geoStandardize(input: string | GeoTarget): Promise<ApickResult>;
 	geoBatchGeocode(addresses: readonly string[], options?: { readonly addrType?: GeoAddrType; readonly dedupe?: boolean }): Promise<ApickResult>;

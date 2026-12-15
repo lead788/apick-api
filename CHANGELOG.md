@@ -1,3 +1,9 @@
+## 6.37.0 (2026-12-15)
+
+- 예/아니오 판정 메서드를 추가했습니다: `registryTrustCheck`·`registrySharedOwnership`(이미 발급받은 등기부 `jobId` 로 신탁 등기·공유 소유), `buildingAgeCheck`(사용승인 후 기준 연수 경과, 기본 30년), `bizActiveCheck`(계속사업자 여부), `bizCeoMatch`(대표자 이름 일치).
+- 묶음 메서드 `partnerOnboardingCheck`(정상 영업·대표자 일치·부정당 제재)를 추가했습니다. 일부 항목만 판정되면 판정된 항목만큼만 차감됩니다.
+- Added judgment methods for trust registration, co-ownership, building age, business active status and representative match, plus the `partnerOnboardingCheck` bundle.
+
 ## 6.36.0 (2026-12-15)
 
 - 모든 공개 상품을 상품 키로 부르는 `callApi(serviceType, params, options)` 를 추가했습니다. 전용 메서드가 없는 상품도 바로 쓸 수 있고, 응답이 파일이면 `ApickBinaryResult` 를 돌려줍니다.

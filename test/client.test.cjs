@@ -59,7 +59,7 @@ test('vehicleCatalog sends brand-only and paging filters and validates limits be
 });
 
 test('exports a focused catalog of 315 named services', () => {
-	assert.equal(Object.keys(SERVICES).length, 315);
+	assert.equal(Object.keys(SERVICES).length, 321);
 	for (const name of Object.keys(SERVICES)) {
 		assert.equal(typeof ApickClient.prototype[name], 'function');
 		assert.match(SERVICES[name].endpoint, /^\/rest\//);
@@ -1620,4 +1620,29 @@ test('judgment and bundle methods send the documented REST fields', async () => 
 	assert.throws(() => client.registrySecuredRights(''), /jobId/);
 	assert.throws(() => client.usedCarCheck({}), /exactly one/);
 	assert.equal(requests.length, 9);
+});
+
+test('week3 judgment and partner bundle methods send the documented REST fields', async () => {
+	const requests = [];
+	const client = new ApickClient({ apiKey: 'test-key', baseUrl: 'https://api.example.test', fetch: async (url, options) => {
+		requests.push({ url, body: Object.fromEntries(options.body) });
+		return jsonResponse({ data: { result: { answer: '예', result: true } }, api: { success: true, cost: 60 } });
+	} });
+	await client.registryTrustCheck('job_1');
+	await client.registrySharedOwnership('job_1');
+	await client.buildingAgeCheck({ pnu: '1111010100100010000', years: 20 });
+	await client.bizActiveCheck('123-45-67890');
+	await client.bizCeoMatch('1234567890', '홍길동');
+	await client.partnerOnboardingCheck('123-45-67890', '홍길동');
+	assert.deepEqual(requests.map(r => r.url.replace('https://api.example.test', '')), [
+		'/rest/registry_trust_check', '/rest/registry_shared_ownership', '/rest/building_age_check', '/rest/biz_active_check', '/rest/biz_ceo_match', '/rest/pkg_partner_onboarding'
+	]);
+	assert.deepEqual(requests[0].body, { job_id: 'job_1' });
+	assert.deepEqual(requests[2].body, { pnu: '1111010100100010000', years: '20' });
+	assert.deepEqual(requests[3].body, { bizno: '1234567890' });
+	assert.deepEqual(requests[5].body, { bizno: '1234567890', ceo_name: '홍길동' });
+	assert.throws(() => client.buildingAgeCheck({ pnu: '1111010100100010000', years: 0 }), /years/);
+	assert.throws(() => client.buildingAgeCheck({ bun: '12' }), /pnu or sigunguCd/);
+	assert.throws(() => client.bizCeoMatch('1234567890'), /ceoName/);
+	assert.equal(requests.length, 6);
 });

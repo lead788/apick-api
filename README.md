@@ -572,6 +572,12 @@ const result = await client.getFamilyCertBasic(data.transactionId);
 | `debarredCheck(businessNumber)` | 공공조달 부정당제재 대상 여부 / Public-procurement debarment (yes/no) | JSON |
 | `vehicleFloodCheck({ carNo \| vin })` · `vehicleRecallCheck({ carNo \| vin })` | 침수 이력·리콜 대상 예/아니오 / Flood history and recall (yes/no) | JSON |
 | `usedCarCheck({ carNo \| vin })` | 중고차 침수·리콜 판정 묶음 / Used-car flood and recall bundle | JSON |
+| `registryTrustCheck(jobId)` | 발급한 등기부의 신탁 등기 여부 / Trust registration on an issued registry (yes/no) | JSON |
+| `registrySharedOwnership(jobId)` | 발급한 등기부의 공유(지분) 소유 여부 / Co-ownership on an issued registry (yes/no) | JSON |
+| `buildingAgeCheck({ pnu \| sigunguCd, bjdongCd, bun, years? })` | 사용승인 후 기준 연수 경과 여부 / Building older than N years (yes/no) | JSON |
+| `bizActiveCheck(businessNumber)` | 휴업·폐업이 아닌 계속사업자 여부 / Business currently active (yes/no) | JSON |
+| `bizCeoMatch(businessNumber, ceoName)` | 등록 대표자 일치 여부 / Representative name match (yes/no) | JSON |
+| `partnerOnboardingCheck(businessNumber, ceoName)` | 거래처 온보딩 묶음(영업·대표자·제재) / Partner onboarding bundle | JSON |
 | `vehicleTaxCalc(cc, options)` | 자동차세 계산 / Annual automobile tax | JSON |
 | `appReviews(appId, options)` | 앱스토어 리뷰 / App Store reviews | JSON |
 | `geoStandardize(input)` · `geoBatchGeocode(addresses)` · `geoReverse(input)` · `geoAdminCode(input)` | 주소 표준화·대량 좌표 변환·좌표→주소·행정코드 / Address standardisation, batch geocoding, reverse geocoding, admin codes | JSON |

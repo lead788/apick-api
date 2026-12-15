@@ -123,6 +123,12 @@ const SERVICE_DEFINITIONS = Object.freeze({
 	vehicleFloodCheck: { endpoint: '/rest/vehicle_flood_check', timeoutMs: 45_000, output: 'json' },
 	vehicleRecallCheck: { endpoint: '/rest/vehicle_recall_check', timeoutMs: 60_000, output: 'json' },
 	usedCarCheck: { endpoint: '/rest/pkg_used_car_check', timeoutMs: 60_000, output: 'json' },
+	registryTrustCheck: { endpoint: '/rest/registry_trust_check', timeoutMs: 30_000, output: 'json' },
+	registrySharedOwnership: { endpoint: '/rest/registry_shared_ownership', timeoutMs: 30_000, output: 'json' },
+	buildingAgeCheck: { endpoint: '/rest/building_age_check', timeoutMs: 40_000, output: 'json' },
+	bizActiveCheck: { endpoint: '/rest/biz_active_check', timeoutMs: 40_000, output: 'json' },
+	bizCeoMatch: { endpoint: '/rest/biz_ceo_match', timeoutMs: 40_000, output: 'json' },
+	partnerOnboardingCheck: { endpoint: '/rest/pkg_partner_onboarding', timeoutMs: 45_000, output: 'json' },
 	vehicleTaxCalc: { endpoint: '/rest/vehicle_tax_calc', timeoutMs: 15_000, output: 'json' },
 	// 공간정보는 배열·GeoJSON 객체를 그대로 보내도록 JSON 본문을 쓴다.
 	geoStandardize: { endpoint: '/rest/geo_standardize', timeoutMs: 30_000, output: 'json', json: true },
@@ -2126,6 +2132,39 @@ class ApickClient {
 	// 중고차 점검 묶음: 침수·리콜 판정을 한 번에. 일부만 판정되면 판정된 항목만큼만 차감된다.
 	usedCarCheck(input) {
 		return this._call('usedCarCheck', vehicleTarget(input));
+	}
+
+	// 이미 발급받은 부동산 등기부(jobId)에 말소되지 않은 신탁 등기가 있는지.
+	registryTrustCheck(jobId) {
+		return this._call('registryTrustCheck', { job_id: registryJobId(jobId) });
+	}
+
+	// 이미 발급받은 부동산 등기부(jobId)로 공유(지분) 소유인지와 공유자 수. 이름은 응답에 싣지 않는다.
+	registrySharedOwnership(jobId) {
+		return this._call('registrySharedOwnership', { job_id: registryJobId(jobId) });
+	}
+
+	// 건축물대장 사용승인일 기준으로 건물이 years 년(기본 30) 이상 지났는지. 지번 지정은 buildingUseCheck 와 같다.
+	buildingAgeCheck(options) {
+		const input = pickOptions('options', options, ['pnu', 'sigunguCd', 'bjdongCd', 'bun', 'ji', 'dongNm', 'years']);
+		if (!input.pnu && !(input.sigunguCd && input.bjdongCd && input.bun)) throw new TypeError('pnu or sigunguCd, bjdongCd and bun are required.');
+		if (input.years !== undefined && !(Number.isInteger(Number(input.years)) && Number(input.years) >= 1 && Number(input.years) <= 100)) throw new TypeError('years must be an integer from 1 to 100.');
+		return this._call('buildingAgeCheck', input);
+	}
+
+	// 사업자가 휴업·폐업이 아닌 계속사업자인지 예/아니오로 판정한다.
+	bizActiveCheck(businessNumber) {
+		return this._call('bizActiveCheck', { bizno: normalizeBusinessNumber(businessNumber) });
+	}
+
+	// 대표자 이름이 등록된 대표자와 같은지. 공동대표는 한 명만 맞아도 예이며 이름은 응답에 싣지 않는다.
+	bizCeoMatch(businessNumber, ceoName) {
+		return this._call('bizCeoMatch', { bizno: normalizeBusinessNumber(businessNumber), ceo_name: requiredString('ceoName', ceoName, 100) });
+	}
+
+	// 거래처 온보딩 묶음: 정상 영업·대표자 일치·부정당 제재를 한 번에. 판정된 항목만큼만 차감된다.
+	partnerOnboardingCheck(businessNumber, ceoName) {
+		return this._call('partnerOnboardingCheck', { bizno: normalizeBusinessNumber(businessNumber), ceo_name: requiredString('ceoName', ceoName, 100) });
 	}
 
 	// 하이패스 미납 여부. 미납이 없으면 과금되지 않는다.

@@ -1,3 +1,8 @@
+## 6.40.0 (2026-12-16)
+
+- 유료 호출은 apick.app에서 충전한 포인트로만 실행됩니다. 잔여가 부족하면 https://apick.app/charge 에서 충전하세요. 카드 자동결제를 등록하면 잔여가 기준 포인트 아래로 내려갈 때 자동 충전되며, 같은 페이지에서 언제든 해제할 수 있습니다. README 시작 안내에 반영했습니다. 메서드·요금·응답 형식 변경은 없습니다.
+- Paid calls run only on points topped up on apick.app; top up at https://apick.app/charge when the balance is low. With a registered card APICK tops up automatically when the balance drops below your threshold; cancel any time on the same page. Documented in the README. Methods, prices and response shapes are unchanged.
+
 ## 6.39.0 (2026-12-16)
 
 - `courtAuctionAppraisal(options)`·`courtAuctionAppraisalStatus(jobId)`(법원 경매 감정평가서, 호출 1회 120P)를 추가했습니다. 원본 PDF 와 감정가 내역(`data.appraisal`: 토지·건물·제시외 금액, 명세서 감정평가액 대조 `matches`, 토지·건물 비율, 가격시점, 목적물·제시외 목록, 감정평가 요점)을 받고, `registry_ai_input` 은 `registryAiAnalysis` 의 `appraisal` 입력에 그대로 넣을 수 있습니다. `courtAuctionDocs` 의 `docType` 에도 `'appraisal'` 을 받습니다.

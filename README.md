@@ -206,7 +206,7 @@ curl -X POST https://apick.app/rest/biz_detail \
 
 1. [무료 회원가입](https://apick.app/?utm_source=github&utm_medium=readme&utm_campaign=apick-api) — 승인·계약 없이 가입하면 무료 포인트가 지급됩니다. / Sign up with no approval or contract; free points are granted.
 2. 인증키를 발급받아 `/test` 로 무료 체험한 뒤 실제 호출로 전환합니다. / Get your key, try `/test` for free, then switch to real calls.
-3. 더 쓰고 싶을 때만 사이트에서 포인트를 충전합니다. 월 고정비 없이 쓴 만큼만 차감되고 같은 키로 모든 API를 씁니다. / Top up only when you need more — no monthly fee, one key for every API.
+3. 유료 호출은 사이트에서 충전한 포인트로만 실행됩니다. 더 쓰고 싶을 때 [충전 페이지](https://apick.app/charge)에서 포인트를 충전하세요. 월 고정비 없이 쓴 만큼만 차감되고 같은 키로 모든 API를 씁니다. 카드 자동결제를 등록하면 잔여가 기준 포인트 아래로 내려갈 때 자동 충전되며, 같은 페이지에서 언제든 해제할 수 있습니다. / Paid calls run only on points topped up on apick.app — top up at https://apick.app/charge when you need more. No monthly fee, one key for every API. Register a card and APICK tops up automatically when the balance drops below your threshold; cancel any time on the same page.
 
 **[→ 에이픽에서 무료로 시작하기 / Start free at APICK](https://apick.app/?utm_source=github&utm_medium=readme&utm_campaign=apick-api)**
 

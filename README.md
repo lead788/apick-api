@@ -296,12 +296,13 @@ split.data.distribution.rows.forEach((r) => console.log(r.label, r.by_pool)); //
 console.log(split.data.price_thresholds); // 낙찰가 구간별로 어느 채권까지 전액 배당되는지
 console.log(split.data.quality.passed);   // 출고 전 자동 점검(배당 합계·표지와 본문 일치 등) 결과
 
-// 경매 물건 권리분석 묶음: 사건번호만으로 등기 열람(1장 1300P)부터 권리분석(190~360P)까지.
+// 경매 물건 권리분석 묶음: 사건번호만으로 등기 열람(1장 1300P)부터 권리분석(190~460P)까지.
 // 비동기: 요청 → job_id → 결과(준비 중이면 HTTP 202·0P, 끝나면 분석료 과금, 같은 작업 재조회 0P)
 const job = await client.courtAuctionTotalAiRequest({ court: '수원지방법원', case_no: '2024타경50731', item_no: 1, idempotency_key: 'my-order-0001' });
 let res = await client.courtAuctionTotalAiResult(job.data.job_id);
 while (['waiting', 'analyzing'].includes(res.data.status)) { await new Promise((r) => setTimeout(r, res.data.estimate_seconds > 30 ? 30_000 : 10_000)); res = await client.courtAuctionTotalAiResult(job.data.job_id); }
-console.log(res.data.bundle.included, res.data.bundle.cost); // 들어간 구성(명세서·감정가 안분)과 분석료
+console.log(res.data.bundle.included, res.data.bundle.cost); // 들어간 구성(명세서·감정가 안분·대장 첨부)과 분석료
+console.log(res.data.ledgers);               // 토지(임야)대장·건축물대장 기재 사항(보고서 '대장 첨부' 장, 빼려면 include_ledger: false)
 // 동기: 서버가 요청·결과를 이어 부르며 최대 9분 기다립니다(넘으면 202 와 job_id → 위 결과 메서드로 이어 받기)
 const done = await client.courtAuctionTotalAi({ court: '수원지방법원', case_no: '2024타경50731', item_no: 1 });
 // 이미 받은 등기부를 넣는 판(등기 수수료 없음): registry_job_ids 또는 documents

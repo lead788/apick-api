@@ -3839,7 +3839,7 @@ class ApickClient {
 		return this._call('courtAuctionRightsAiRequest', plainParams(params), null, callOptions(options));
 	}
 
-	// 접수한 권리분석 결과. 준비 중이면 HTTP 202·0P, 끝나면 분석료(190~360P, 실제로 들어간 구성만)를 받는다. 같은 작업 재조회는 0P.
+	// 접수한 권리분석 결과. 준비 중이면 HTTP 202·0P, 끝나면 분석료(190~460P, 실제로 들어간 구성만)를 받는다. 같은 작업 재조회는 0P.
 	courtAuctionRightsAiResult(jobId, options) {
 		return this._call('courtAuctionRightsAiResult', { job_id: requiredString('jobId', jobId, 64) }, null, callOptions(options));
 	}

@@ -371,6 +371,17 @@ const SERVICE_DEFINITIONS = Object.freeze({
 	requestPkgTrafficAccidentCheck: { endpoint: '/rest/req_pkg_traffic_accident_check', timeoutMs: 35_000, output: 'json', json: true },
 	registryAiAnalysis: { endpoint: '/rest/registry_ai_analysis', timeoutMs: 145_000, output: 'auto', json: true, filename: 'registry_ai_report.pdf' },
 	registryRealestateAi: { endpoint: '/rest/registry_realestate_ai', timeoutMs: 240_000, output: 'auto', json: true, filename: 'registry_ai_report.pdf' },
+	// 2026-12-16 경매 물건 권리분석 묶음. 요청(접수 202·job_id) → 결과(준비 중 202, 완료 시 과금). 동기 메서드는 서버가 요청·결과를 이어 부르고 최대 9분 기다린다.
+	courtAuctionRightsAiRequest: { endpoint: '/rest/court_auction_rights_ai/request', timeoutMs: 60_000, output: 'json', json: true },
+	courtAuctionRightsAiResult: { endpoint: '/rest/court_auction_rights_ai/result', timeoutMs: 120_000, output: 'auto', json: true, filename: 'court_auction_rights_ai.pdf' },
+	courtAuctionRightsAi: { endpoint: '/rest/court_auction_rights_ai', timeoutMs: 600_000, output: 'auto', json: true, filename: 'court_auction_rights_ai.pdf' },
+	courtAuctionTotalAiRequest: { endpoint: '/rest/court_auction_total_ai/request', timeoutMs: 60_000, output: 'json', json: true },
+	courtAuctionTotalAiResult: { endpoint: '/rest/court_auction_total_ai/result', timeoutMs: 120_000, output: 'auto', json: true, filename: 'court_auction_total_ai.pdf' },
+	courtAuctionTotalAi: { endpoint: '/rest/court_auction_total_ai', timeoutMs: 600_000, output: 'auto', json: true, filename: 'court_auction_total_ai.pdf' },
+	// 2026-12-16 기업 공시 분석 3종(재무 추이·주주·임원·자사주·기업 종합 보고서). corpCode 또는 corpName 으로 부른다.
+	dartFinancialTrend: { endpoint: '/rest/dart_financial_trend', timeoutMs: 45_000, output: 'json', json: true },
+	dartOwnership: { endpoint: '/rest/dart_ownership', timeoutMs: 45_000, output: 'json', json: true },
+	dartCompanyReport: { endpoint: '/rest/dart_company_report', timeoutMs: 45_000, output: 'json', json: true },
 	registryRisk: { endpoint: '/rest/registry_risk', timeoutMs: 30_000, output: 'json', json: true },
 	leaseSafetyCheck: { endpoint: '/rest/lease_safety_check', timeoutMs: 190_000, output: 'json', json: true },
 	counterpartyComplianceReport: { endpoint: '/rest/counterparty_compliance_report', timeoutMs: 190_000, output: 'json', json: true },
@@ -3821,6 +3832,49 @@ class ApickClient {
 
 	registryRealestateAi(params, options) {
 		return this._call('registryRealestateAi', plainParams(params), null, callOptions(options));
+	}
+
+	// 경매 물건 권리분석(등기 직접 입력) 접수. court·case_no·item_no 와 registry_job_ids 또는 documents 를 넣는다. 0P, data.job_id 를 돌려준다.
+	courtAuctionRightsAiRequest(params, options) {
+		return this._call('courtAuctionRightsAiRequest', plainParams(params), null, callOptions(options));
+	}
+
+	// 접수한 권리분석 결과. 준비 중이면 HTTP 202·0P, 끝나면 분석료(190~360P, 실제로 들어간 구성만)를 받는다. 같은 작업 재조회는 0P.
+	courtAuctionRightsAiResult(jobId, options) {
+		return this._call('courtAuctionRightsAiResult', { job_id: requiredString('jobId', jobId, 64) }, null, callOptions(options));
+	}
+
+	// 동기 버전: 서버가 접수와 결과 조회를 이어 부르며 최대 9분 기다린다. 그래도 끝나지 않으면 202 와 data.job_id 가 오므로 결과 메서드로 이어 받는다.
+	courtAuctionRightsAi(params, options) {
+		return this._call('courtAuctionRightsAi', plainParams(params), null, callOptions(options));
+	}
+
+	// 경매 물건 토탈 권리분석(등기 열람·발급 포함) 접수. 등기 1장당 열람 1300P(발급 1700P)가 접수 때 차감된다.
+	courtAuctionTotalAiRequest(params, options) {
+		return this._call('courtAuctionTotalAiRequest', plainParams(params), null, callOptions(options));
+	}
+
+	courtAuctionTotalAiResult(jobId, options) {
+		return this._call('courtAuctionTotalAiResult', { job_id: requiredString('jobId', jobId, 64) }, null, callOptions(options));
+	}
+
+	courtAuctionTotalAi(params, options) {
+		return this._call('courtAuctionTotalAi', plainParams(params), null, callOptions(options));
+	}
+
+	// 여러 해 재무 추이(매출·이익·자산·부채·자본, 비율, 매출 연평균 성장률, 연속 적자 신호).
+	dartFinancialTrend(params, options) {
+		return this._call('dartFinancialTrend', plainParams(params), null, callOptions(options));
+	}
+
+	// 최대주주·특수관계인 지분, 임원 구성, 주식 총수와 자기주식 변동.
+	dartOwnership(params, options) {
+		return this._call('dartOwnership', plainParams(params), null, callOptions(options));
+	}
+
+	// 기업 종합 보고서: 개황, 최근 90일 공시, 재무 추이, 지배구조, 위험 신호, 확인 목록.
+	dartCompanyReport(params, options) {
+		return this._call('dartCompanyReport', plainParams(params), null, callOptions(options));
 	}
 
 	registryRisk(params, options) {

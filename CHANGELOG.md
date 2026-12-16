@@ -1,3 +1,10 @@
+## 6.41.0 (2026-12-16)
+
+- 경매 물건 권리분석 묶음 메서드 6개를 추가했습니다. `courtAuctionRightsAiRequest(params)`·`courtAuctionRightsAiResult(jobId)`·`courtAuctionRightsAi(params)` 는 이미 받은 등기부(`registry_job_ids` 또는 `documents`)로, `courtAuctionTotalAiRequest`·`courtAuctionTotalAiResult`·`courtAuctionTotalAi` 는 사건번호만으로 목적물 등기를 열람(1장 1300P, 발급 1700P)해 권리분석합니다. 매각물건명세서·사건 진행 정보·감정가 안분을 자동으로 붙이고 분석료는 실제로 들어간 구성만 받습니다(190·270·360P). 요청은 `job_id` 를 주고, 결과는 준비 중이면 HTTP 202·0P, 같은 작업 재조회는 0P 입니다. 동기 메서드는 서버가 요청·결과를 이어 부르며 최대 9분 기다리고(제한 시간 10분), 넘으면 202 와 `job_id` 를 돌려줍니다.
+- 기업 공시 분석 `dartFinancialTrend`·`dartOwnership`·`dartCompanyReport` 를 추가했습니다(`corpCode` 또는 `corpName`).
+- `bizSearchPro` 는 서버에서 폐지되어 타입에 `@deprecated` 를 붙였습니다. `bizSearch` 를 쓰세요. 등기부 AI 권리분석 예시의 경매 정보 결합 요금 표기를 190P 로 고쳤습니다.
+- Added the court auction rights analysis methods (request, result and synchronous call for both the bring-your-own-registry and the full retrieval variants) and three company disclosure methods; deprecated `bizSearchPro`.
+
 ## 6.40.0 (2026-12-16)
 
 - 유료 호출은 apick.app에서 충전한 포인트로만 실행됩니다. 잔여가 부족하면 https://apick.app/charge 에서 충전하세요. 카드 자동결제를 등록하면 잔여가 기준 포인트 아래로 내려갈 때 자동 충전되며, 같은 페이지에서 언제든 해제할 수 있습니다. README 시작 안내에 반영했습니다. 메서드·요금·응답 형식 변경은 없습니다.

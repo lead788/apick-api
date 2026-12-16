@@ -273,7 +273,7 @@ const rights = await client.callApi('court_auction_rights', { case_no: '2024타�
 const report = await client.registryAiAnalysis({ pdf: pdfBase64, format: 'pdf' });
 await report.save('report.pdf');
 
-// 등기부 여러 개 + 매각물건명세서, 법원 경매 진행 정보 결합(80P)과 대안 가정
+// 등기부 여러 개 + 매각물건명세서, 법원 경매 진행 정보 결합(190P)과 대안 가정
 const full = await client.registryAiAnalysis({
   documents: [{ pdf: landPdf }, { pdf: buildingPdf }, { pdf: statementPdf }],
   auction_lookup: true,
@@ -295,6 +295,17 @@ console.log(split.data.distribution.apportioned, split.data.distribution.pools);
 split.data.distribution.rows.forEach((r) => console.log(r.label, r.by_pool)); // 행마다 토지분·건물분
 console.log(split.data.price_thresholds); // 낙찰가 구간별로 어느 채권까지 전액 배당되는지
 console.log(split.data.quality.passed);   // 출고 전 자동 점검(배당 합계·표지와 본문 일치 등) 결과
+
+// 경매 물건 권리분석 묶음: 사건번호만으로 등기 열람(1장 1300P)부터 권리분석(190~360P)까지.
+// 비동기: 요청 → job_id → 결과(준비 중이면 HTTP 202·0P, 끝나면 분석료 과금, 같은 작업 재조회 0P)
+const job = await client.courtAuctionTotalAiRequest({ court: '수원지방법원', case_no: '2024타경50731', item_no: 1, idempotency_key: 'my-order-0001' });
+let res = await client.courtAuctionTotalAiResult(job.data.job_id);
+while (['waiting', 'analyzing'].includes(res.data.status)) { await new Promise((r) => setTimeout(r, res.data.estimate_seconds > 30 ? 30_000 : 10_000)); res = await client.courtAuctionTotalAiResult(job.data.job_id); }
+console.log(res.data.bundle.included, res.data.bundle.cost); // 들어간 구성(명세서·감정가 안분)과 분석료
+// 동기: 서버가 요청·결과를 이어 부르며 최대 9분 기다립니다(넘으면 202 와 job_id → 위 결과 메서드로 이어 받기)
+const done = await client.courtAuctionTotalAi({ court: '수원지방법원', case_no: '2024타경50731', item_no: 1 });
+// 이미 받은 등기부를 넣는 판(등기 수수료 없음): registry_job_ids 또는 documents
+const mine = await client.courtAuctionRightsAi({ court: '수원지방법원', case_no: '2024타경50731', item_no: 1, documents: [{ pdf: landPdf }, { pdf: buildingPdf }] });
 
 // 승인형(간편인증) 상품: 인증 요청 → 휴대폰 승인 → 결과 받기
 const { data } = await client.requestFamilyCertBasic({ name: '홍길동', birthDate: '19900101', phone: '01012345678', authProvider: 'kakao', rrn: '9001011234567' });
@@ -321,7 +332,7 @@ const result = await client.getFamilyCertBasic(data.transactionId);
 | `courtAuctionInvestment(params)` | 법원 경매 수익형 투자·대출 분석 | JSON |
 | `courtAuctionMarketReport(params)` | 법원 경매 시장 리포트 | JSON |
 | `geocode(params)` | 주소·필지 입지 분석 | JSON |
-| `bizSearchPro(params)` | 사업자 통합 검색 Pro | JSON |
+| `bizSearchPro(params)` | 사업자 통합 검색 Pro — 2026-12-16 폐지, `bizSearch` 를 쓰세요 | JSON |
 | `bizSearchMarketing(params)` | 마케팅 채널 사업자 검색 | JSON |
 | `bizSearchMobile(params)` | 휴대폰 번호 보유 사업자 검색 | JSON |
 | `bizSearchEmail(params)` | 이메일 보유 사업자 검색 | JSON |
@@ -379,6 +390,8 @@ const result = await client.getFamilyCertBasic(data.transactionId);
 | `requestPkgTrafficAccidentCheck(input)` / `getPkgTrafficAccidentCheck(transactionId)` | 교통사고 처리 패키지 | JSON |
 | `registryAiAnalysis(params)` | 등기부등본 AI 권리분석 | JSON 또는 PDF |
 | `registryRealestateAi(params)` | 부동산 등기 열람 + AI 권리분석 | JSON 또는 PDF |
+| `courtAuctionRightsAiRequest(params)` / `courtAuctionRightsAiResult(jobId)` / `courtAuctionRightsAi(params)` | 경매 물건 권리분석(등기 직접 입력) — 요청·결과·동기 | JSON 또는 PDF |
+| `courtAuctionTotalAiRequest(params)` / `courtAuctionTotalAiResult(jobId)` / `courtAuctionTotalAi(params)` | 경매 물건 토탈 권리분석(등기 열람·발급 포함) — 요청·결과·동기 | JSON 또는 PDF |
 | `registryRisk(params)` | 등기부등본 위험 분석 | JSON |
 | `leaseSafetyCheck(params)` | 전세·임대차 안전 점검 | JSON |
 | `counterpartyComplianceReport(params)` | 거래처 컴플라이언스 리포트 | JSON |
@@ -577,6 +590,9 @@ const result = await client.getFamilyCertBasic(data.transactionId);
 | `dartDisclosure(options)` | 공시 이벤트 분석 / Disclosure event analytics | JSON |
 | `dartCompany(corpCode)` | 기업 스냅샷 / Company snapshot | JSON |
 | `dartFinancials(corpCode, bsnsYear, options)` | 재무 건전성 분석 / Financial health analytics | JSON |
+| `dartFinancialTrend(params)` | 재무 추이 분석 / Multi-year financial trend | JSON |
+| `dartOwnership(params)` | 주주·임원·자사주 현황 / Ownership and governance | JSON |
+| `dartCompanyReport(params)` | 기업 종합 보고서 / Company due-diligence report | JSON |
 | `rtmsTrade(lawdCd, dealYmd, options)` | 매매 시장 분석 / Sale market analytics | JSON |
 | `rtmsRent(lawdCd, dealYmd, options)` | 전월세 시장 분석 / Rent market analytics | JSON |
 | `registryDocVerify(issueNo, options)` | 등기·증명서 발급확인 / Registry certificate verification | JSON |

@@ -2405,6 +2405,7 @@ export class ApickClient {
 	/** 주소·필지 입지 분석 */
 	geocode(params?: ApickParams, options?: ApickCallOptions): Promise<ApickResult>;
 	/** 사업자 통합 검색 Pro */
+	/** @deprecated 2026-12-16 폐지. bizSearch 또는 조건별 사업자 검색 메서드를 쓰세요. */
 	bizSearchPro(params?: ApickParams, options?: ApickCallOptions): Promise<ApickResult>;
 	/** 마케팅 채널 사업자 검색 */
 	bizSearchMarketing(params?: ApickParams, options?: ApickCallOptions): Promise<ApickResult>;
@@ -2574,6 +2575,24 @@ export class ApickClient {
 	registryAiAnalysis(params?: ApickParams, options?: ApickCallOptions): Promise<ApickResult | ApickBinaryResult>;
 	/** 부동산 등기 열람 + AI 권리분석 */
 	registryRealestateAi(params?: ApickParams, options?: ApickCallOptions): Promise<ApickResult | ApickBinaryResult>;
+	/** 경매 물건 권리분석(등기 직접 입력) 접수 — 0P, data.job_id */
+	courtAuctionRightsAiRequest(params: ApickParams, options?: ApickCallOptions): Promise<ApickResult>;
+	/** 경매 물건 권리분석 결과 — 준비 중 202·0P, 완료 시 190~360P */
+	courtAuctionRightsAiResult(jobId: string, options?: ApickCallOptions): Promise<ApickResult | ApickBinaryResult>;
+	/** 경매 물건 권리분석 동기 호출(서버가 최대 9분 대기, 넘으면 202·job_id) */
+	courtAuctionRightsAi(params: ApickParams, options?: ApickCallOptions): Promise<ApickResult | ApickBinaryResult>;
+	/** 경매 물건 토탈 권리분석(등기 열람·발급 포함) 접수 — 등기 1장 열람 1300P·발급 1700P */
+	courtAuctionTotalAiRequest(params: ApickParams, options?: ApickCallOptions): Promise<ApickResult>;
+	/** 경매 물건 토탈 권리분석 결과 — 준비 중 202·0P, 완료 시 190~360P */
+	courtAuctionTotalAiResult(jobId: string, options?: ApickCallOptions): Promise<ApickResult | ApickBinaryResult>;
+	/** 경매 물건 토탈 권리분석 동기 호출(서버가 최대 9분 대기, 넘으면 202·job_id) */
+	courtAuctionTotalAi(params: ApickParams, options?: ApickCallOptions): Promise<ApickResult | ApickBinaryResult>;
+	/** 재무 추이 분석(corpCode 또는 corpName) */
+	dartFinancialTrend(params?: ApickParams, options?: ApickCallOptions): Promise<ApickResult>;
+	/** 주주·임원·자사주 현황(corpCode 또는 corpName) */
+	dartOwnership(params?: ApickParams, options?: ApickCallOptions): Promise<ApickResult>;
+	/** 기업 종합 보고서(corpCode 또는 corpName) */
+	dartCompanyReport(params?: ApickParams, options?: ApickCallOptions): Promise<ApickResult>;
 	/** 등기부등본 위험 분석 */
 	registryRisk(params?: ApickParams, options?: ApickCallOptions): Promise<ApickResult>;
 	/** 전세·임대차 안전 점검 */

@@ -67,3 +67,19 @@ test('callApi reaches any product key and validates it', async () => {
 	assert.throws(() => client.callApi('court_auction?x=1'), TypeError);
 	assert.throws(() => client.callApi('court_auction', {}, { timeoutMs: -1 }));
 });
+
+test('court auction rights analysis bundle: request, result by job_id and sync call', async () => {
+	const { client, requests } = clientWith(() => jsonResponse({ data: { job_id: 'a'.repeat(32), status: 'waiting' }, api: { success: true, cost: 0 } }));
+	await client.courtAuctionTotalAiRequest({ court: '가상지방법원', case_no: '2099타경1234', item_no: 1 });
+	assert.equal(requests[0].url, 'https://api.example.test/rest/court_auction_total_ai/request');
+	assert.deepEqual(requests[0].body, { court: '가상지방법원', case_no: '2099타경1234', item_no: 1 });
+	await client.courtAuctionTotalAiResult('a'.repeat(32));
+	assert.equal(requests[1].url, 'https://api.example.test/rest/court_auction_total_ai/result');
+	assert.deepEqual(requests[1].body, { job_id: 'a'.repeat(32) });
+	await client.courtAuctionRightsAi({ court: '가상지방법원', case_no: '2099타경1234', item_no: 1, registry_job_ids: ['b'.repeat(32)] });
+	assert.equal(requests[2].url, 'https://api.example.test/rest/court_auction_rights_ai');
+	assert.throws(() => client.courtAuctionRightsAiResult(''), TypeError);
+	assert.equal(SERVICES.courtAuctionTotalAi.endpoint, '/rest/court_auction_total_ai');
+	for (const name of ['dartFinancialTrend', 'dartOwnership', 'dartCompanyReport']) await client[name]({ corpName: '가상회사' });
+	assert.deepEqual(requests.slice(3).map((r) => r.url.replace('https://api.example.test', '')), ['/rest/dart_financial_trend', '/rest/dart_ownership', '/rest/dart_company_report']);
+});

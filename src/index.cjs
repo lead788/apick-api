@@ -50,6 +50,8 @@ const EFINE_BUNDLE_PRODUCTS = Object.freeze([
 ]);
 const EFINE_BUNDLE_PRODUCT_SET = new Set(EFINE_BUNDLE_PRODUCTS);
 
+const VIDEO_MODELS = Object.freeze(['seedance', 'veo', 'kling', 'wan', 'minimax', 'grok', 'vidu', 'magi', 'happywan', 'happyhorse']);
+
 const SERVICE_DEFINITIONS = Object.freeze({
 	businessDetails: { endpoint: '/rest/biz_detail', timeoutMs: 50_000, output: 'json' },
 	ventureBusiness: { endpoint: '/rest/venture_biz_info', timeoutMs: 50_000, output: 'json' },
@@ -394,7 +396,105 @@ const SERVICE_DEFINITIONS = Object.freeze({
 	commercialZone: { endpoint: '/rest/commercial_zone', timeoutMs: 130_000, output: 'json', json: true },
 	auctionInsight: { endpoint: '/rest/auction_insight', timeoutMs: 130_000, output: 'json', json: true },
 	// 모든 공개 상품을 상품 키로 부르는 범용 호출. 응답이 파일이면 ApickBinaryResult, JSON 이면 ApickResult.
-	callApi: { endpoint: '/rest/', timeoutMs: 120_000, output: 'auto', json: true, filename: 'apick_result' }
+	callApi: { endpoint: '/rest/', timeoutMs: 120_000, output: 'auto', json: true, filename: 'apick_result' },
+	requestNhisPremiumArrearsCheck: { endpoint: '/rest/req_nhis_premium_arrears_check', timeoutMs: 35000, output: 'json', json: true },
+	requestVehicleStatusCheck: { endpoint: '/rest/req_vehicle_status_check', timeoutMs: 35000, output: 'json', json: true },
+	requestVehicleCommercialCheck: { endpoint: '/rest/req_vehicle_commercial_check', timeoutMs: 35000, output: 'json', json: true },
+	requestVehicleVinMatch: { endpoint: '/rest/req_vehicle_vin_match', timeoutMs: 35000, output: 'json', json: true },
+	requestVehicleInspectionDue: { endpoint: '/rest/req_vehicle_inspection_due', timeoutMs: 35000, output: 'json', json: true },
+	requestVehicleLienCheck: { endpoint: '/rest/req_vehicle_lien_check', timeoutMs: 35000, output: 'json', json: true },
+	requestVehicleTaxCheck: { endpoint: '/rest/req_vehicle_tax_check', timeoutMs: 35000, output: 'json', json: true },
+	requestVehicleInsuranceCheck: { endpoint: '/rest/req_vehicle_insurance_check', timeoutMs: 35000, output: 'json', json: true },
+	requestVehicleTuningCheck: { endpoint: '/rest/req_vehicle_tuning_check', timeoutMs: 35000, output: 'json', json: true },
+	requestVehicleTotalLossCheck: { endpoint: '/rest/req_vehicle_total_loss_check', timeoutMs: 35000, output: 'json', json: true },
+	requestLocalTaxArrearsCheck: { endpoint: '/rest/req_local_tax_arrears_check', timeoutMs: 35000, output: 'json', json: true },
+	requestLandlordTaxArrearsCheck: { endpoint: '/rest/req_landlord_tax_arrears_check', timeoutMs: 35000, output: 'json', json: true },
+	requestBuildingOwnerMatch: { endpoint: '/rest/req_building_owner_match', timeoutMs: 35000, output: 'json', json: true },
+	registryCaseStatus: { endpoint: '/rest/registry_case_status', timeoutMs: 125000, output: 'json', json: true },
+	sanctionsScreening: { endpoint: '/rest/sanctions_screening', timeoutMs: 35000, output: 'json', json: true },
+	geoIntelPopulation: { endpoint: '/rest/geo_intel_population', timeoutMs: 35000, output: 'json', json: true },
+	geoIntelHousehold: { endpoint: '/rest/geo_intel_household', timeoutMs: 35000, output: 'json', json: true },
+	geoIntelCompany: { endpoint: '/rest/geo_intel_company', timeoutMs: 35000, output: 'json', json: true },
+	geoIntelBoundary: { endpoint: '/rest/geo_intel_boundary', timeoutMs: 35000, output: 'json', json: true },
+	geoIntelTranscoord: { endpoint: '/rest/geo_intel_transcoord', timeoutMs: 35000, output: 'json', json: true },
+	geoIntelReverse: { endpoint: '/rest/geo_intel_reverse', timeoutMs: 35000, output: 'json', json: true },
+	geoIntelLivingPop: { endpoint: '/rest/geo_intel_living_pop', timeoutMs: 35000, output: 'json', json: true },
+	geoIntelLivingPopDistrict: { endpoint: '/rest/geo_intel_living_pop_district', timeoutMs: 35000, output: 'json', json: true },
+	geoIntelEstSales: { endpoint: '/rest/geo_intel_est_sales', timeoutMs: 35000, output: 'json', json: true },
+	geoIntelSubwayFlow: { endpoint: '/rest/geo_intel_subway_flow', timeoutMs: 35000, output: 'json', json: true },
+	bizDensity: { endpoint: '/rest/biz_density', timeoutMs: 35000, output: 'json', json: true },
+	bizIndustryMix: { endpoint: '/rest/biz_industry_mix', timeoutMs: 35000, output: 'json', json: true },
+	bizOpenClose: { endpoint: '/rest/biz_open_close', timeoutMs: 35000, output: 'json', json: true },
+	bizCompetitors: { endpoint: '/rest/biz_competitors', timeoutMs: 35000, output: 'json', json: true },
+	bizVacancyScan: { endpoint: '/rest/biz_vacancy_scan', timeoutMs: 35000, output: 'json', json: true },
+	bizStatusLookup: { endpoint: '/rest/biz_status_lookup', timeoutMs: 35000, output: 'json', json: true },
+	bizSurvivalStats: { endpoint: '/rest/biz_survival_stats', timeoutMs: 35000, output: 'json', json: true },
+	bizCompare: { endpoint: '/rest/biz_compare', timeoutMs: 40000, output: 'json', json: true },
+	bizHeatGrid: { endpoint: '/rest/biz_heat_grid', timeoutMs: 35000, output: 'json', json: true },
+	bizNewStores: { endpoint: '/rest/biz_new_stores', timeoutMs: 35000, output: 'json', json: true },
+	auctionLocationBrief: { endpoint: '/rest/auction_location_brief', timeoutMs: 45000, output: 'json', json: true },
+	buildingAreaCheck: { endpoint: '/rest/building_area_check', timeoutMs: 35000, output: 'json', json: true },
+	landZoningCheck: { endpoint: '/rest/land_zoning_check', timeoutMs: 35000, output: 'json', json: true },
+	buildingSeismicCheck: { endpoint: '/rest/building_seismic_check', timeoutMs: 35000, output: 'json', json: true },
+	buildingParkingElevatorCheck: { endpoint: '/rest/building_parking_elevator_check', timeoutMs: 35000, output: 'json', json: true },
+	accountHolderMatch: { endpoint: '/rest/account_holder_match', timeoutMs: 35000, output: 'json', json: true },
+	buildingProfileAutofill: { endpoint: '/rest/building_profile_autofill', timeoutMs: 35000, output: 'json', json: true },
+	bizInvoiceReady: { endpoint: '/rest/biz_invoice_ready', timeoutMs: 35000, output: 'json', json: true },
+	bizRegistrySummary: { endpoint: '/rest/biz_registry_summary', timeoutMs: 35000, output: 'json', json: true },
+	bizMonthlySalesEstimate: { endpoint: '/rest/biz_monthly_sales_estimate', timeoutMs: 35000, output: 'json', json: true },
+	webPageDiffCheck: { endpoint: '/rest/web_page_diff_check', timeoutMs: 35000, output: 'json', json: true },
+	jeonseRatioCheck: { endpoint: '/rest/jeonse_ratio_check', timeoutMs: 35000, output: 'json', json: true },
+	bizDensityCheck: { endpoint: '/rest/biz_density_check', timeoutMs: 35000, output: 'json', json: true },
+	vinDecodeCheck: { endpoint: '/rest/vin_decode_check', timeoutMs: 35000, output: 'json', json: true },
+	tireSizeMatch: { endpoint: '/rest/tire_size_match', timeoutMs: 35000, output: 'json', json: true },
+	webhookSignatureVerify: { endpoint: '/rest/webhook_signature_verify', timeoutMs: 35000, output: 'json', json: true },
+	businessDocValid: { endpoint: '/rest/business_doc_valid', timeoutMs: 35000, output: 'json', json: true },
+	docStructReady: { endpoint: '/rest/doc_struct_ready', timeoutMs: 35000, output: 'json', json: true },
+	docSchemaExtract: { endpoint: '/rest/doc_schema_extract', timeoutMs: 35000, output: 'json', json: true },
+	contractClauseExtract: { endpoint: '/rest/contract_clause_extract', timeoutMs: 35000, output: 'json', json: true },
+	textTranslate: { endpoint: '/rest/text_translate', timeoutMs: 35000, output: 'json', json: true },
+	textEmbedding: { endpoint: '/rest/text_embedding', timeoutMs: 35000, output: 'json', json: true },
+	aptPriceTrend: { endpoint: '/rest/apt_price_trend', timeoutMs: 35000, output: 'json', json: true },
+	seoulPoptimeReport: { endpoint: '/rest/seoul_poptime_report', timeoutMs: 35000, output: 'json', json: true },
+	seoulPopCompare: { endpoint: '/rest/seoul_pop_compare', timeoutMs: 35000, output: 'json', json: true },
+	seoulPopTrend: { endpoint: '/rest/seoul_pop_trend', timeoutMs: 35000, output: 'json', json: true },
+	geoAgeStructure: { endpoint: '/rest/geo_age_structure', timeoutMs: 35000, output: 'json', json: true },
+	geoExtinctionIndex: { endpoint: '/rest/geo_extinction_index', timeoutMs: 35000, output: 'json', json: true },
+	seoulSubwayCrowdCheck: { endpoint: '/rest/seoul_subway_crowd_check', timeoutMs: 35000, output: 'json', json: true },
+	seoulPopEveningCheck: { endpoint: '/rest/seoul_pop_evening_check', timeoutMs: 35000, output: 'json', json: true },
+	bizOpenCloseCheck: { endpoint: '/rest/biz_open_close_check', timeoutMs: 35000, output: 'json', json: true },
+	bizSurvivalCheck: { endpoint: '/rest/biz_survival_check', timeoutMs: 35000, output: 'json', json: true },
+	bizVacancyCheck: { endpoint: '/rest/biz_vacancy_check', timeoutMs: 35000, output: 'json', json: true },
+	bizStatusCheck: { endpoint: '/rest/biz_status_check', timeoutMs: 35000, output: 'json', json: true },
+	bizAreaCompare: { endpoint: '/rest/biz_area_compare', timeoutMs: 35000, output: 'json', json: true },
+	bizNewStoresCheck: { endpoint: '/rest/biz_new_stores_check', timeoutMs: 35000, output: 'json', json: true },
+	tollFare: { endpoint: '/rest/toll_fare', timeoutMs: 35000, output: 'json', json: true },
+	chargingStation: { endpoint: '/rest/charging_station', timeoutMs: 35000, output: 'json', json: true },
+	fuelPrice: { endpoint: '/rest/fuel_price', timeoutMs: 35000, output: 'json', json: true },
+	corpOutlineLookup: { endpoint: '/rest/corp_outline_lookup', timeoutMs: 35000, output: 'json', json: true },
+	bizLicenseLookup: { endpoint: '/rest/biz_license_lookup', timeoutMs: 35000, output: 'json', json: true },
+	bidContractLookup: { endpoint: '/rest/bid_contract_lookup', timeoutMs: 35000, output: 'json', json: true },
+	ipGeoBasic: { endpoint: '/rest/ip_geo_basic', timeoutMs: 35000, output: 'json', json: true },
+	ipGeoDetail: { endpoint: '/rest/ip_geo_detail', timeoutMs: 35000, output: 'json', json: true },
+	ipAsn: { endpoint: '/rest/ip_asn', timeoutMs: 35000, output: 'json', json: true },
+	ipIsp: { endpoint: '/rest/ip_isp', timeoutMs: 35000, output: 'json', json: true },
+	ipDomain: { endpoint: '/rest/ip_domain', timeoutMs: 35000, output: 'json', json: true },
+	ipConnectionType: { endpoint: '/rest/ip_connection_type', timeoutMs: 35000, output: 'json', json: true },
+	ipNetwork: { endpoint: '/rest/ip_network', timeoutMs: 35000, output: 'json', json: true },
+	ipGeoConfidence: { endpoint: '/rest/ip_geo_confidence', timeoutMs: 35000, output: 'json', json: true },
+	ipEuCheck: { endpoint: '/rest/ip_eu_check', timeoutMs: 35000, output: 'json', json: true },
+	ipCompany: { endpoint: '/rest/ip_company', timeoutMs: 35000, output: 'json', json: true },
+	ipVpnCheck: { endpoint: '/rest/ip_vpn_check', timeoutMs: 35000, output: 'json', json: true },
+	ipProxyCheck: { endpoint: '/rest/ip_proxy_check', timeoutMs: 35000, output: 'json', json: true },
+	ipHostingCheck: { endpoint: '/rest/ip_hosting_check', timeoutMs: 35000, output: 'json', json: true },
+	ipTorCheck: { endpoint: '/rest/ip_tor_check', timeoutMs: 35000, output: 'json', json: true },
+	ipAnonymous: { endpoint: '/rest/ip_anonymous', timeoutMs: 35000, output: 'json', json: true },
+	ipRiskScore: { endpoint: '/rest/ip_risk_score', timeoutMs: 35000, output: 'json', json: true },
+	ipRegionPolicy: { endpoint: '/rest/ip_region_policy', timeoutMs: 35000, output: 'json', json: true },
+	ipBotLikelihood: { endpoint: '/rest/ip_bot_likelihood', timeoutMs: 35000, output: 'json', json: true },
+	ipGeoBatch: { endpoint: '/rest/ip_geo_batch', timeoutMs: 65000, output: 'json', json: true },
+	imageQuote: { endpoint: '/rest/image-generation/quote', timeoutMs: 35000, output: 'json', json: true },
+	docStruct: { endpoint: '/rest/doc_struct', timeoutMs: 185000, output: 'json', json: true },
 });
 
 const SERVICES = Object.freeze(Object.fromEntries(
@@ -2477,7 +2577,7 @@ class ApickClient {
 	}
 
 	async createVideoJob(model, prompt, options) {
-		if (!['seedance', 'veo', 'kling'].includes(model)) throw new RangeError('model must be seedance, veo or kling.');
+		if (!VIDEO_MODELS.includes(model)) throw new RangeError('model must be one of the supported video models.');
 		const config = options || {};
 		const payload = { prompt: config.mode === 'reference' && prompt === '' ? '' : requiredString('prompt', prompt, 2000) };
 		for (const [key, field] of Object.entries({ version:'version', tier:'tier', mode:'mode', duration:'duration', aspectRatio:'aspect_ratio', resolution:'resolution', audio:'audio', negativePrompt:'negative_prompt', seed:'seed', cfgScale:'cfg_scale', idempotencyKey:'idempotency_key' })) {
@@ -2513,12 +2613,12 @@ class ApickClient {
 	}
 
 	getVideoJob(model, jobId) {
-		if (!['seedance', 'veo', 'kling'].includes(model) || !/^[a-f0-9]{32}$/.test(jobId)) throw new RangeError('Invalid video model or job ID.');
+		if (!VIDEO_MODELS.includes(model) || !/^[a-f0-9]{32}$/.test(jobId)) throw new RangeError('Invalid video model or job ID.');
 		return this._call('createVideoJob', null, null, { endpoint:'/rest/'+model+'/jobs/'+jobId, method:'GET', timeoutMs:30_000 });
 	}
 
 	downloadVideoResult(model, jobId) {
-		if (!['seedance', 'veo', 'kling'].includes(model) || !/^[a-f0-9]{32}$/.test(jobId)) throw new RangeError('Invalid video model or job ID.');
+		if (!VIDEO_MODELS.includes(model) || !/^[a-f0-9]{32}$/.test(jobId)) throw new RangeError('Invalid video model or job ID.');
 		return this._call('createVideoJob', null, null, { endpoint:'/rest/'+model+'/jobs/'+jobId+'/result', method:'GET', output:'binary', filename:jobId+'.mp4', timeoutMs:60_000 });
 	}
 
@@ -4024,6 +4124,55 @@ class ApickClient {
 	cancelSkillRun(runId) { return Promise.reject(new ApickApiError('스킬은 https://reqeo.com 으로 이전했습니다. 계정과 포인트는 별개입니다. / Skills moved to REQEO; accounts and points are separate.', {status:410,code:'APICK_API_ERROR',serviceCode:'SKILLS_MOVED',details:{url:'https://reqeo.com/dev_guide/skills'}})); }
 
 	skillUsage(options) { return Promise.reject(new ApickApiError('스킬은 https://reqeo.com 으로 이전했습니다. 계정과 포인트는 별개입니다. / Skills moved to REQEO; accounts and points are separate.', {status:410,code:'APICK_API_ERROR',serviceCode:'SKILLS_MOVED',details:{url:'https://reqeo.com/dev_guide/skills'}})); }
+}
+
+// 접수(req_)·결과(get_) 두 단계 상품: [접수 메서드, 결과 메서드, 상품 키]
+for (const [requestName, getName, product] of [
+	['requestNhisPremiumArrearsCheck', 'getNhisPremiumArrearsCheck', 'nhis_premium_arrears_check'],
+	['requestVehicleStatusCheck', 'getVehicleStatusCheck', 'vehicle_status_check'],
+	['requestVehicleCommercialCheck', 'getVehicleCommercialCheck', 'vehicle_commercial_check'],
+	['requestVehicleVinMatch', 'getVehicleVinMatch', 'vehicle_vin_match'],
+	['requestVehicleInspectionDue', 'getVehicleInspectionDue', 'vehicle_inspection_due'],
+	['requestVehicleLienCheck', 'getVehicleLienCheck', 'vehicle_lien_check'],
+	['requestVehicleTaxCheck', 'getVehicleTaxCheck', 'vehicle_tax_check'],
+	['requestVehicleInsuranceCheck', 'getVehicleInsuranceCheck', 'vehicle_insurance_check'],
+	['requestVehicleTuningCheck', 'getVehicleTuningCheck', 'vehicle_tuning_check'],
+	['requestVehicleTotalLossCheck', 'getVehicleTotalLossCheck', 'vehicle_total_loss_check'],
+	['requestLocalTaxArrearsCheck', 'getLocalTaxArrearsCheck', 'local_tax_arrears_check'],
+	['requestLandlordTaxArrearsCheck', 'getLandlordTaxArrearsCheck', 'landlord_tax_arrears_check'],
+	['requestBuildingOwnerMatch', 'getBuildingOwnerMatch', 'building_owner_match']
+]) {
+	ApickClient.prototype[requestName] = function (input) {
+		return this._call(requestName, approvalInput(input, false, false));
+	};
+	ApickClient.prototype[getName] = function (transactionId) {
+		return this._call(requestName, { transactionId: normalizeTransactionId(transactionId) }, null, { endpoint: '/rest/get_' + product });
+	};
+}
+
+// 한 번 호출로 결과를 돌려주는 상품. 입력 이름은 개발가이드의 요청 필드 그대로다.
+for (const name of [
+	'registryCaseStatus', 'sanctionsScreening', 'geoIntelPopulation', 'geoIntelHousehold', 'geoIntelCompany',
+	'geoIntelBoundary', 'geoIntelTranscoord', 'geoIntelReverse', 'geoIntelLivingPop', 'geoIntelLivingPopDistrict',
+	'geoIntelEstSales', 'geoIntelSubwayFlow', 'bizDensity', 'bizIndustryMix', 'bizOpenClose',
+	'bizCompetitors', 'bizVacancyScan', 'bizStatusLookup', 'bizSurvivalStats', 'bizCompare',
+	'bizHeatGrid', 'bizNewStores', 'auctionLocationBrief', 'buildingAreaCheck', 'landZoningCheck',
+	'buildingSeismicCheck', 'buildingParkingElevatorCheck', 'accountHolderMatch', 'buildingProfileAutofill', 'bizInvoiceReady',
+	'bizRegistrySummary', 'bizMonthlySalesEstimate', 'webPageDiffCheck', 'jeonseRatioCheck', 'bizDensityCheck',
+	'vinDecodeCheck', 'tireSizeMatch', 'webhookSignatureVerify', 'businessDocValid', 'docStructReady',
+	'docSchemaExtract', 'contractClauseExtract', 'textTranslate', 'textEmbedding', 'aptPriceTrend',
+	'seoulPoptimeReport', 'seoulPopCompare', 'seoulPopTrend', 'geoAgeStructure', 'geoExtinctionIndex',
+	'seoulSubwayCrowdCheck', 'seoulPopEveningCheck', 'bizOpenCloseCheck', 'bizSurvivalCheck', 'bizVacancyCheck',
+	'bizStatusCheck', 'bizAreaCompare', 'bizNewStoresCheck', 'tollFare', 'chargingStation',
+	'fuelPrice', 'corpOutlineLookup', 'bizLicenseLookup', 'bidContractLookup', 'ipGeoBasic',
+	'ipGeoDetail', 'ipAsn', 'ipIsp', 'ipDomain', 'ipConnectionType',
+	'ipNetwork', 'ipGeoConfidence', 'ipEuCheck', 'ipCompany', 'ipVpnCheck',
+	'ipProxyCheck', 'ipHostingCheck', 'ipTorCheck', 'ipAnonymous', 'ipRiskScore',
+	'ipRegionPolicy', 'ipBotLikelihood', 'ipGeoBatch', 'imageQuote', 'docStruct'
+]) {
+	ApickClient.prototype[name] = function (input) {
+		return this._call(name, plainParams(input));
+	};
 }
 
 module.exports = {

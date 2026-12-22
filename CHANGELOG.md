@@ -1,3 +1,9 @@
+## 6.42.0 (2026-12-22)
+
+- 신규 상품 메서드 98개를 추가했습니다. 차량 판정(압류·저당, 자동차세 체납, 의무보험, 튜닝 이력, 전손 처리 이력, 말소·검사유효, 영업용, 차대번호, 검사만료)·체납·건물 소유자 확인 13종의 접수·결과 메서드와, 사업자·상권·인구 분석, 사업자등록증·법인 개요·조달 계약 조회, IP 분석, 건축·토지 판정, 문서 추출·번역·임베딩 등 조회 메서드 85개입니다.
+- `createVideoJob`·`getVideoJob`·`downloadVideoResult` 가 `wan`·`minimax`·`grok`·`vidu`·`magi`·`happywan`·`happyhorse` 모델을 받습니다.
+- Added 98 methods for new products (13 request/result pairs and 85 single-call lookups) and seven async video models.
+
 ## 6.41.1 (2026-12-16)
 
 - 경매 물건 권리분석 묶음에 토지(임야)대장·건축물대장 첨부를 더했습니다. 보고서에 '대장 첨부' 장이 붙고(응답 `data.ledgers`), 실제로 붙었을 때만 100P가 더해져 분석료는 190~460P 입니다. `include_ledger: false` 로 빼면 받지 않습니다. 메서드와 응답 형식 변경은 없고 요금 표기와 예시만 고쳤습니다.

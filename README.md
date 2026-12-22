@@ -18,6 +18,24 @@
 
 </div>
 
+## 새 상품 (6.42.0) / New in 6.42.0
+
+입력 이름은 [개발가이드](https://apick.app/dev_guide)의 요청 필드 그대로입니다. Input names follow the request fields in the developer guide.
+
+```js
+const { ApickClient } = require('apick-api');
+const client = new ApickClient({ apiKey: process.env.APICK_API_KEY });
+
+// 승인형: 접수 후 휴대폰 승인을 마치면 결과를 조회합니다.
+const accepted = await client.requestVehicleTuningCheck({ name, birthDate, phone, authProvider, carNumber, rrn });
+const result = await client.getVehicleTuningCheck(accepted.data.transactionId);
+
+// 한 번 호출
+await client.ipVpnCheck({ ip: '8.8.8.8' });
+```
+
+승인형: `requestVehicleTuningCheck` · `requestVehicleTotalLossCheck` · `requestVehicleTaxCheck` · `requestVehicleInsuranceCheck` · `requestVehicleLienCheck` 외. 전체 메서드는 `SERVICES` 와 타입 선언에서 확인합니다.
+
 ## 빠른 시작 / Quick start
 
 본문이 있는 요청은 `multipart/form-data`로 전송됩니다. 배열·객체도 개별 폼 항목으로 전달하고 SDK가 boundary를 자동 설정합니다. 기존 메서드와 JSON·파일 응답 형식은 유지됩니다.

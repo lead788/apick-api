@@ -1995,6 +1995,215 @@ export interface FirecrawlExtractOptions extends WebCommonOptions {
 }
 
 export class ApickClient {
+	/** 건강·연금보험료 체납 확인 인증 요청 */
+	requestNhisPremiumArrearsCheck(input: ApprovalRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getNhisPremiumArrearsCheck(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** 차량 말소·검사유효 여부 확인 접수 */
+	requestVehicleStatusCheck(input: ApprovalRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getVehicleStatusCheck(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** 차량 영업용 여부 확인 접수 */
+	requestVehicleCommercialCheck(input: ApprovalRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getVehicleCommercialCheck(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** 차량 차대번호 일치 확인 접수 */
+	requestVehicleVinMatch(input: ApprovalRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getVehicleVinMatch(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** 차량 정기검사 만료 확인 접수 */
+	requestVehicleInspectionDue(input: ApprovalRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getVehicleInspectionDue(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** 차량 압류·저당 여부 확인 인증 요청 */
+	requestVehicleLienCheck(input: ApprovalRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getVehicleLienCheck(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** 자동차세 체납 여부 확인 인증 요청 */
+	requestVehicleTaxCheck(input: ApprovalRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getVehicleTaxCheck(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** 의무보험 가입 여부 확인 인증 요청 */
+	requestVehicleInsuranceCheck(input: ApprovalRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getVehicleInsuranceCheck(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** 튜닝 이력 확인 인증 요청 */
+	requestVehicleTuningCheck(input: ApprovalRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getVehicleTuningCheck(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** 전손 처리 이력 확인 인증 요청 */
+	requestVehicleTotalLossCheck(input: ApprovalRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getVehicleTotalLossCheck(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** 지방세 체납 확인 접수 */
+	requestLocalTaxArrearsCheck(input: ApprovalRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getLocalTaxArrearsCheck(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** 임대인 국세 체납 확인 접수 */
+	requestLandlordTaxArrearsCheck(input: ApprovalRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getLandlordTaxArrearsCheck(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** 건축물 소유자 일치 확인 접수 */
+	requestBuildingOwnerMatch(input: ApprovalRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getBuildingOwnerMatch(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** 등기신청사건 처리현황 필수 입력: target_type */
+	registryCaseStatus(input: Record<string, unknown>): Promise<ApickResult>;
+	/** 제재명단 조회(AML 스크리닝) 필수 입력: name */
+	sanctionsScreening(input: Record<string, unknown>): Promise<ApickResult>;
+	/** 행정동 인구 통계 필수 입력: admCd */
+	geoIntelPopulation(input: Record<string, unknown>): Promise<ApickResult>;
+	/** 행정동 가구 통계 필수 입력: admCd */
+	geoIntelHousehold(input: Record<string, unknown>): Promise<ApickResult>;
+	/** 행정동 사업체 통계 필수 입력: admCd */
+	geoIntelCompany(input: Record<string, unknown>): Promise<ApickResult>;
+	/** 행정동 경계 GeoJSON 필수 입력: admCd */
+	geoIntelBoundary(input: Record<string, unknown>): Promise<ApickResult>;
+	/** 좌표계 변환 (WGS84·UTM-K) 필수 입력: src, dst, x, y */
+	geoIntelTranscoord(input: Record<string, unknown>): Promise<ApickResult>;
+	/** 좌표 → 행정동·도로명 주소 */
+	geoIntelReverse(input?: Record<string, unknown>): Promise<ApickResult>;
+	/** 서울 생활인구 (행정동) 필수 입력: admCd */
+	geoIntelLivingPop(input: Record<string, unknown>): Promise<ApickResult>;
+	/** 서울 생활인구 (자치구 일별) */
+	geoIntelLivingPopDistrict(input?: Record<string, unknown>): Promise<ApickResult>;
+	/** 서울 골목상권 추정매출 필수 입력: quarter */
+	geoIntelEstSales(input: Record<string, unknown>): Promise<ApickResult>;
+	/** 지하철역 승하차 유동 필수 입력: lineNum, station, startDate, endDate */
+	geoIntelSubwayFlow(input: Record<string, unknown>): Promise<ApickResult>;
+	/** 상권 사업체 밀도 */
+	bizDensity(input?: Record<string, unknown>): Promise<ApickResult>;
+	/** 상권 업종 구성비 */
+	bizIndustryMix(input?: Record<string, unknown>): Promise<ApickResult>;
+	/** 상권 개폐업 추이 */
+	bizOpenClose(input?: Record<string, unknown>): Promise<ApickResult>;
+	/** 상권 경쟁 사업체 목록 */
+	bizCompetitors(input?: Record<string, unknown>): Promise<ApickResult>;
+	/** 상권 빈 점포·폐업 스캔 */
+	bizVacancyScan(input?: Record<string, unknown>): Promise<ApickResult>;
+	/** 사업체 영업상태 조회 */
+	bizStatusLookup(input?: Record<string, unknown>): Promise<ApickResult>;
+	/** 업종 생존 통계 */
+	bizSurvivalStats(input?: Record<string, unknown>): Promise<ApickResult>;
+	/** 두 상권 비교 필수 입력: a, b */
+	bizCompare(input: Record<string, unknown>): Promise<ApickResult>;
+	/** 상권 밀도 격자 */
+	bizHeatGrid(input?: Record<string, unknown>): Promise<ApickResult>;
+	/** 최근 신규 점포 스캔 */
+	bizNewStores(input?: Record<string, unknown>): Promise<ApickResult>;
+	/** 경매 입지 브리핑 */
+	auctionLocationBrief(input?: Record<string, unknown>): Promise<ApickResult>;
+	/** 건물 전유면적 확인(기준 면적 이상 여부) */
+	buildingAreaCheck(input?: Record<string, unknown>): Promise<ApickResult>;
+	/** 지역지구 지정 확인(용도지역·지구·구역) */
+	landZoningCheck(input?: Record<string, unknown>): Promise<ApickResult>;
+	/** 건물 내진설계 적용 확인 */
+	buildingSeismicCheck(input?: Record<string, unknown>): Promise<ApickResult>;
+	/** 건물 주차·승강기 확인 */
+	buildingParkingElevatorCheck(input?: Record<string, unknown>): Promise<ApickResult>;
+	/** 계좌 예금주 일치 확인 필수 입력: account_num, holder_name */
+	accountHolderMatch(input: Record<string, unknown>): Promise<ApickResult>;
+	/** 매물 정보 자동완성 */
+	buildingProfileAutofill(input?: Record<string, unknown>): Promise<ApickResult>;
+	/** 세금계산서 발행 가능 판정 필수 입력: bizno */
+	bizInvoiceReady(input: Record<string, unknown>): Promise<ApickResult>;
+	/** 법인등기 요약 필수 입력: job_id */
+	bizRegistrySummary(input: Record<string, unknown>): Promise<ApickResult>;
+	/** 상권 월매출 추정 필수 입력: quarter */
+	bizMonthlySalesEstimate(input: Record<string, unknown>): Promise<ApickResult>;
+	/** 웹 페이지 변경 확인 필수 입력: previous_text */
+	webPageDiffCheck(input: Record<string, unknown>): Promise<ApickResult>;
+	/** 전세가율 확인 필수 입력: lawdCd, dealYmd */
+	jeonseRatioCheck(input: Record<string, unknown>): Promise<ApickResult>;
+	/** 상권 밀도 확인 */
+	bizDensityCheck(input?: Record<string, unknown>): Promise<ApickResult>;
+	/** 차대번호 해독 확인 필수 입력: vin */
+	vinDecodeCheck(input: Record<string, unknown>): Promise<ApickResult>;
+	/** 타이어 규격 일치 확인 필수 입력: model, tire_size */
+	tireSizeMatch(input: Record<string, unknown>): Promise<ApickResult>;
+	/** 웹훅 서명 확인 필수 입력: secret, timestamp, body, signature */
+	webhookSignatureVerify(input: Record<string, unknown>): Promise<ApickResult>;
+	/** 사업자 서류 유효 확인 필수 입력: text */
+	businessDocValid(input: Record<string, unknown>): Promise<ApickResult>;
+	/** 문서 구조화 준비 확인 필수 입력: text */
+	docStructReady(input: Record<string, unknown>): Promise<ApickResult>;
+	/** 문서 스키마 값 추출 필수 입력: text, fields */
+	docSchemaExtract(input: Record<string, unknown>): Promise<ApickResult>;
+	/** 계약 핵심 조항 추출 필수 입력: text */
+	contractClauseExtract(input: Record<string, unknown>): Promise<ApickResult>;
+	/** 텍스트 번역 필수 입력: text */
+	textTranslate(input: Record<string, unknown>): Promise<ApickResult>;
+	/** 텍스트 임베딩 벡터 필수 입력: texts */
+	textEmbedding(input: Record<string, unknown>): Promise<ApickResult>;
+	/** 아파트 시세 추이 필수 입력: lawdCd, dealYmd */
+	aptPriceTrend(input: Record<string, unknown>): Promise<ApickResult>;
+	/** 골목상권 피크타임 리포트 필수 입력: admCd */
+	seoulPoptimeReport(input: Record<string, unknown>): Promise<ApickResult>;
+	/** 입지 A/B 비교 필수 입력: admCdA, admCdB */
+	seoulPopCompare(input: Record<string, unknown>): Promise<ApickResult>;
+	/** 유동인구 시계열 필수 입력: admCd */
+	seoulPopTrend(input: Record<string, unknown>): Promise<ApickResult>;
+	/** 연령구조·고령화 필수 입력: admCd */
+	geoAgeStructure(input: Record<string, unknown>): Promise<ApickResult>;
+	/** 소멸위험 진단 필수 입력: admCd */
+	geoExtinctionIndex(input: Record<string, unknown>): Promise<ApickResult>;
+	/** 지하철역 혼잡도 확인 필수 입력: lineNum, station, startDate, endDate */
+	seoulSubwayCrowdCheck(input: Record<string, unknown>): Promise<ApickResult>;
+	/** 저녁 유동인구 확인 필수 입력: admCd */
+	seoulPopEveningCheck(input: Record<string, unknown>): Promise<ApickResult>;
+	/** 개폐업 추이 확인 */
+	bizOpenCloseCheck(input?: Record<string, unknown>): Promise<ApickResult>;
+	/** 업종 생존율 확인 필수 입력: industry */
+	bizSurvivalCheck(input: Record<string, unknown>): Promise<ApickResult>;
+	/** 공실 위험 확인 */
+	bizVacancyCheck(input?: Record<string, unknown>): Promise<ApickResult>;
+	/** 가게 영업상태 확인 필수 입력: name */
+	bizStatusCheck(input: Record<string, unknown>): Promise<ApickResult>;
+	/** 상권 A/B 비교 필수 입력: addressA, addressB */
+	bizAreaCompare(input: Record<string, unknown>): Promise<ApickResult>;
+	/** 신규 개업 확인 */
+	bizNewStoresCheck(input?: Record<string, unknown>): Promise<ApickResult>;
+	/** 고속도로 통행료 조회 필수 입력: from, to */
+	tollFare(input: Record<string, unknown>): Promise<ApickResult>;
+	/** 전기차 충전소 조회 */
+	chargingStation(input?: Record<string, unknown>): Promise<ApickResult>;
+	/** 유가 조회 */
+	fuelPrice(input?: Record<string, unknown>): Promise<ApickResult>;
+	/** 기업 개황 조회 */
+	corpOutlineLookup(input?: Record<string, unknown>): Promise<ApickResult>;
+	/** 사업자 인허가 조회 필수 입력: name */
+	bizLicenseLookup(input: Record<string, unknown>): Promise<ApickResult>;
+	/** 조달청 계약 현황 조회 필수 입력: institution, item, date_from, date_to */
+	bidContractLookup(input: Record<string, unknown>): Promise<ApickResult>;
+	/** IP 위치 기본 조회 필수 입력: ip */
+	ipGeoBasic(input: Record<string, unknown>): Promise<ApickResult>;
+	/** IP 위치·네트워크 상세 조회 필수 입력: ip */
+	ipGeoDetail(input: Record<string, unknown>): Promise<ApickResult>;
+	/** IP ASN 조회 필수 입력: ip */
+	ipAsn(input: Record<string, unknown>): Promise<ApickResult>;
+	/** IP ISP 조회 필수 입력: ip */
+	ipIsp(input: Record<string, unknown>): Promise<ApickResult>;
+	/** IP 도메인 조회 필수 입력: ip */
+	ipDomain(input: Record<string, unknown>): Promise<ApickResult>;
+	/** IP 연결 유형 조회 필수 입력: ip */
+	ipConnectionType(input: Record<string, unknown>): Promise<ApickResult>;
+	/** IP 네트워크 대역 조회 필수 입력: ip */
+	ipNetwork(input: Record<string, unknown>): Promise<ApickResult>;
+	/** IP 위치 정확도 조회 필수 입력: ip */
+	ipGeoConfidence(input: Record<string, unknown>): Promise<ApickResult>;
+	/** IP EU 국가 여부 조회 필수 입력: ip */
+	ipEuCheck(input: Record<string, unknown>): Promise<ApickResult>;
+	/** IP 기업·조직 정보 조회 필수 입력: ip */
+	ipCompany(input: Record<string, unknown>): Promise<ApickResult>;
+	/** IP VPN 여부 판정 필수 입력: ip */
+	ipVpnCheck(input: Record<string, unknown>): Promise<ApickResult>;
+	/** IP 프록시 여부 판정 필수 입력: ip */
+	ipProxyCheck(input: Record<string, unknown>): Promise<ApickResult>;
+	/** IP 호스팅 여부 판정 필수 입력: ip */
+	ipHostingCheck(input: Record<string, unknown>): Promise<ApickResult>;
+	/** IP Tor 출구 여부 판정 필수 입력: ip */
+	ipTorCheck(input: Record<string, unknown>): Promise<ApickResult>;
+	/** IP 익명 네트워크 종합 판정 필수 입력: ip */
+	ipAnonymous(input: Record<string, unknown>): Promise<ApickResult>;
+	/** IP 위험도 점수 필수 입력: ip */
+	ipRiskScore(input: Record<string, unknown>): Promise<ApickResult>;
+	/** IP 지역 정책 판정 필수 입력: ip */
+	ipRegionPolicy(input: Record<string, unknown>): Promise<ApickResult>;
+	/** IP 봇 가능성 점수 필수 입력: ip */
+	ipBotLikelihood(input: Record<string, unknown>): Promise<ApickResult>;
+	/** IP 위치·위험 일괄 조회 필수 입력: ips */
+	ipGeoBatch(input: Record<string, unknown>): Promise<ApickResult>;
+	/** 이미지 견적 조회 필수 입력: model */
+	imageQuote(input: Record<string, unknown>): Promise<ApickResult>;
+	/** 문서 정형화 추출 */
+	docStruct(input?: Record<string, unknown>): Promise<ApickResult>;
 	createVideoJob(model: VideoModel, prompt: string, options?: VideoJobOptions): Promise<ApickResult<VideoJobData>>;
 	getVideoJob(model: VideoModel, jobId: string): Promise<ApickResult<VideoJobData>>;
 	downloadVideoResult(model: VideoModel, jobId: string): Promise<ApickBinaryResult>;
@@ -2783,7 +2992,7 @@ export interface SkillRunResult<T = Record<string, unknown>> {
 
 export default ApickClient;
 
-export type VideoModel = 'seedance' | 'veo' | 'kling';
+export type VideoModel = 'seedance' | 'veo' | 'kling' | 'wan' | 'minimax' | 'grok' | 'vidu' | 'magi' | 'happywan' | 'happyhorse';
 export interface VideoJobOptions {
 	version?: string; tier?: string; mode?: 'text' | 'image' | 'reference'; duration?: number;
 	aspectRatio?: string; resolution?: string; audio?: boolean; negativePrompt?: string;

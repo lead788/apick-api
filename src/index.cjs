@@ -525,7 +525,7 @@ const SERVICE_DEFINITIONS = Object.freeze({
 	vehicleParts: { endpoint: '/rest/vehicle_parts', timeoutMs: 35000, output: 'json' },
 	vehiclePart: { endpoint: '/rest/vehicle_part', timeoutMs: 35000, output: 'json' },
 	vehiclePartFit: { endpoint: '/rest/vehicle_part_fit', timeoutMs: 35000, output: 'json' },
-	emailRiskBatch: { endpoint: '/rest/email_risk_batch', timeoutMs: 35000, output: 'json' },
+	emailRiskBatch: { endpoint: '/rest/email_risk_batch', timeoutMs: 35000, output: 'json', json: true },
 	checkSpamNumber: { endpoint: '/rest/check_spam_number', timeoutMs: 35000, output: 'json' },
 	info: { endpoint: '/rest/info', timeoutMs: 55000, output: 'json' },
 	debarredCompany: { endpoint: '/rest/debarred_company', timeoutMs: 35000, output: 'json' },
@@ -887,7 +887,8 @@ function callOptions(options) {
 const APPROVAL_AUTH_KEYS = new Set(['name', 'birthDate', 'phone', 'authProvider', 'certificate']);
 function approvalInput(input, allowCertificate, needsAuth) {
 	const config = plainParams(input);
-	const payload = needsAuth || config.name !== undefined || config.certificate !== undefined ? dataRequestInput(config, allowCertificate) : {};
+	const hasAuth = Object.keys(config).some((key) => APPROVAL_AUTH_KEYS.has(key) && config[key] !== undefined);
+	const payload = needsAuth || hasAuth ? dataRequestInput(config, allowCertificate) : {};
 	for (const key of Object.keys(config)) if (!APPROVAL_AUTH_KEYS.has(key)) payload[key] = config[key];
 	return payload;
 }
@@ -1017,12 +1018,15 @@ function dataRequestInput(input, allowCertificate) {
 		if (!allowCertificate) throw new TypeError('certificate is supported only for National Tax Service (Hometax) products.');
 		return certificateInput(config.certificate);
 	}
-	return {
+	const payload = {
 		name: requiredString('name', config.name),
 		birthDate: normalizeBirthDate(config.birthDate),
 		phone: normalizeKoreanMobile(config.phone),
 		authProvider: normalizeAuthProvider(config.authProvider)
 	};
+	// PASS 인증의 통신사(telco) 등 선택 항목이 조용히 빠지지 않게 그대로 보낸다.
+	for (const key of ['telco', 'certificate_id', 'auth_type']) if (config[key] !== undefined) payload[key] = config[key];
+	return payload;
 }
 
 // 공동인증서 파일 한 개는 64KB 를 넘지 않는다. 서버도 같은 상한으로 거절한다.
@@ -1548,7 +1552,6 @@ class ApickClient {
 
 		const controller = new AbortController();
 		const timeoutMs = this.#timeoutMs || definition.timeoutMs || DEFAULT_TIMEOUT_MS;
-		const timer = setTimeout(() => controller.abort(), timeoutMs);
 		const headers = {
 			Accept: definition.output === 'binary' || definition.output === 'registry' || definition.output === 'auto' ? '*/*' : 'application/json',
 			Authorization: `Bearer ${this.#apiKey}`
@@ -1566,19 +1569,45 @@ class ApickClient {
 			else request.body = formData || require('./form.cjs').createForm(payload || {}, definition.endpoint);
 		}
 
+		// 직렬화가 실패해도 타이머가 남지 않게 본문을 만든 뒤에 건다.
+		const timer = setTimeout(() => controller.abort(), timeoutMs);
 		let response;
 		try {
 			response = await this.#fetch(this.#baseUrl + definition.endpoint, request);
 		} catch (error) {
-			const timedOut = controller.signal.aborted || error && error.name === 'AbortError';
-			throw new ApickApiError(
-				timedOut ? `APICK request timed out after ${timeoutMs} ms.` : redact(error && error.message || 'APICK network request failed.', this.#apiKey),
-				{ code: timedOut ? 'APICK_TIMEOUT' : 'APICK_NETWORK_ERROR' }
-			);
+			clearTimeout(timer);
+			throw this.#transportError(error, controller, timeoutMs);
+		}
+		clearTimeout(timer);
+		return this.#readBody(controller, timeoutMs, () => this.#readResponse(serviceName, definition, response));
+	}
+
+	#transportError(error, controller, timeoutMs) {
+		const timedOut = controller.signal.aborted || error && error.name === 'AbortError';
+		return new ApickApiError(
+			timedOut ? `APICK request timed out after ${timeoutMs} ms.` : redact(error && error.message || 'APICK network request failed.', this.#apiKey),
+			{ code: timedOut ? 'APICK_TIMEOUT' : 'APICK_NETWORK_ERROR' }
+		);
+	}
+
+	// 헤더를 받은 뒤 본문이 멈춰도 끝나야 한다. 큰 파일 수신을 위해 직접 지정하지 않았으면 최소 120초를 준다.
+	async #readBody(controller, timeoutMs, read) {
+		const limit = this.#timeoutMs || Math.max(timeoutMs, 120_000);
+		let timer;
+		const stalled = new Promise((_, reject) => {
+			timer = setTimeout(() => { controller.abort(); reject(new ApickApiError(`APICK request timed out after ${limit} ms.`, { code: 'APICK_TIMEOUT' })); }, limit);
+		});
+		try {
+			return await Promise.race([read(), stalled]);
+		} catch (error) {
+			if (error instanceof ApickApiError) throw error;
+			throw this.#transportError(error, controller, limit);
 		} finally {
 			clearTimeout(timer);
 		}
+	}
 
+	async #readResponse(serviceName, definition, response) {
 		const contentType = String(response.headers.get('content-type') || '').toLowerCase();
 		const isJson = contentType.includes('application/json') || contentType.includes('+json');
 
@@ -1618,7 +1647,7 @@ class ApickClient {
 			});
 		}
 
-		const failureMessage = publicErrorMessage(body, 'APICK request failed.');
+		const failureMessage = redact(publicErrorMessage(body, 'APICK request failed.'), this.#apiKey);
 		const bodyFailed = Boolean(
 			body && body.data && body.data.error
 			|| body && body.result && body.result.error
@@ -4160,7 +4189,6 @@ class ApickClient {
 		const config = options || {};
 		const controller = new AbortController();
 		const timeoutMs = this.#timeoutMs || config.timeoutMs || DEFAULT_TIMEOUT_MS;
-		const timer = setTimeout(() => controller.abort(), timeoutMs);
 		const headers = { Accept: 'application/json', Authorization: `Bearer ${this.#apiKey}` };
 		const request = { method, headers, signal: controller.signal, redirect: 'error' };
 		if (config.idempotencyKey) headers['Idempotency-Key'] = config.idempotencyKey;
@@ -4172,20 +4200,17 @@ class ApickClient {
 		const query = new URLSearchParams(config.query || {}).toString();
 		if (query) url += '?' + query;
 
+		const timer = setTimeout(() => controller.abort(), timeoutMs);
 		let response;
 		try {
 			response = await this.#fetch(url, request);
 		} catch (error) {
-			const timedOut = controller.signal.aborted || error && error.name === 'AbortError';
-			throw new ApickApiError(
-				timedOut ? `APICK request timed out after ${timeoutMs} ms.` : redact(error && error.message || 'APICK network request failed.', this.#apiKey),
-				{ code: timedOut ? 'APICK_TIMEOUT' : 'APICK_NETWORK_ERROR' }
-			);
-		} finally {
 			clearTimeout(timer);
+			throw this.#transportError(error, controller, timeoutMs);
 		}
+		clearTimeout(timer);
 
-		const raw = await response.text();
+		const raw = await this.#readBody(controller, timeoutMs, () => response.text());
 		let body;
 		try {
 			body = raw ? JSON.parse(raw) : null;
@@ -4194,7 +4219,7 @@ class ApickClient {
 		}
 		const failure = body && typeof body === 'object' && body.error && typeof body.error === 'object' ? body.error : null;
 		if (!response.ok || failure) {
-			throw new ApickApiError(failure && typeof failure.message === 'string' && failure.message || publicErrorMessage(body, 'APICK request failed.'), {
+			throw new ApickApiError(redact(failure && typeof failure.message === 'string' && failure.message || publicErrorMessage(body, 'APICK request failed.'), this.#apiKey), {
 				status: response.status,
 				code: response.status === 401 ? 'APICK_AUTH_ERROR' : 'APICK_API_ERROR',
 				serviceCode: failure && typeof failure.code === 'string' ? failure.code : undefined,
@@ -4298,22 +4323,58 @@ for (const name of [
 }
 
 // 파일 입력 값: 로컬 경로·Buffer·Blob. 파일 필드가 아닌 값은 그대로 보낸다.
+// 문자열은 이 프로그램이 읽을 수 있는 로컬 파일 경로다. 외부 사용자가 보낸 값을 그대로 넘기지 않는다.
+const MAX_UPLOAD_BYTES = 200 * 1024 * 1024;
+const SNIFFED_TYPES = [
+	['png', 'image/png', [[0, '\x89PNG']]], ['jpg', 'image/jpeg', [[0, '\xff\xd8\xff']]], ['gif', 'image/gif', [[0, 'GIF8']]],
+	['webp', 'image/webp', [[0, 'RIFF'], [8, 'WEBP']]], ['wav', 'audio/wav', [[0, 'RIFF'], [8, 'WAVE']]], ['bmp', 'image/bmp', [[0, 'BM']]],
+	['pdf', 'application/pdf', [[0, '%PDF']]], ['docx', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', [[0, 'PK\x03\x04']]],
+	['mp3', 'audio/mpeg', [[0, 'ID3']]], ['mp4', 'video/mp4', [[4, 'ftyp']]], ['webm', 'video/webm', [[0, '\x1a\x45\xdf\xa3']]],
+	['ogg', 'audio/ogg', [[0, 'OggS']]], ['flac', 'audio/flac', [[0, 'fLaC']]]
+];
+
+async function uploadPart(field, value) {
+	const path = require('node:path');
+	let filename = '';
+	let bytes;
+	if (typeof value === 'string') {
+		if (!value.trim()) throw new TypeError(`${field} must be a file path, Buffer or Blob.`);
+		if (/^[a-z][a-z0-9+.-]+:\/\//i.test(value)) throw new TypeError(`${field} must be a local file path, not a URL. Download the file and pass its bytes.`);
+		const fs = require('node:fs/promises');
+		const info = await fs.stat(value);
+		if (!info.isFile()) throw new TypeError(`${field} must point to a file.`);
+		if (info.size > MAX_UPLOAD_BYTES) throw new RangeError(`${field} must not exceed 200 MB.`);
+		bytes = await fs.readFile(value);
+		filename = path.basename(value);
+	} else if (typeof Blob !== 'undefined' && value instanceof Blob) {
+		if (value.size > MAX_UPLOAD_BYTES) throw new RangeError(`${field} must not exceed 200 MB.`);
+		bytes = new Uint8Array(await value.arrayBuffer());
+		filename = typeof value.name === 'string' ? path.basename(value.name) : '';
+	} else if (value instanceof ArrayBuffer || ArrayBuffer.isView(value)) {
+		bytes = value instanceof ArrayBuffer ? new Uint8Array(value) : new Uint8Array(value.buffer, value.byteOffset, value.byteLength);
+		if (bytes.byteLength > MAX_UPLOAD_BYTES) throw new RangeError(`${field} must not exceed 200 MB.`);
+	} else {
+		throw new TypeError(`${field} must be a file path, Buffer or Blob.`);
+	}
+	if (!bytes.byteLength) throw new RangeError(`${field} is an empty file.`);
+	const head = Buffer.from(bytes.subarray(0, 16)).toString('latin1');
+	const found = SNIFFED_TYPES.find(([, , marks]) => marks.every(([at, mark]) => head.startsWith(mark, at)));
+	const type = found ? found[1] : typeof value === 'object' && typeof value.type === 'string' ? value.type : '';
+	return [field, new Blob([bytes], { type }), filename || (found ? `${field}.${found[0]}` : field)];
+}
+
 async function uploadForm(input, fields, endpoint) {
 	const payload = Object.assign({}, plainParams(input));
+	// 병합·비교 상품은 pdf3, compare_image2 처럼 번호를 이어 붙여 더 보낼 수 있다.
+	const numbered = fields.filter((field) => /\d$/.test(field)).map((field) => field.replace(/\d+$/, ''));
+	const names = new Set(fields);
+	for (const key of Object.keys(payload)) if (numbered.includes(key.replace(/\d+$/, '')) && /\d$/.test(key)) names.add(key);
 	const uploads = [];
-	for (const field of fields) {
-		let value = input && input[field];
+	for (const field of names) {
+		const value = payload[field];
 		if (value === undefined || value === null) continue;
 		delete payload[field];
-		let filename = field;
-		if (typeof value === 'string') {
-			filename = require('node:path').basename(value);
-			value = new Blob([await require('node:fs/promises').readFile(value)]);
-		} else {
-			if (typeof value.name === 'string') filename = value.name;
-			if (!(value instanceof Blob)) value = new Blob([value]);
-		}
-		uploads.push([field, value, filename]);
+		uploads.push(await uploadPart(field, value));
 	}
 	const form = require('./form.cjs').createForm(payload, endpoint);
 	for (const [field, blob, filename] of uploads) form.append(field, blob, filename);
@@ -4366,7 +4427,17 @@ for (const [requestName, getName, getPath, auth, idKey] of [
 	['requestLicenseBundle', 'getLicenseBundle', '/rest/get_license_bundle', 1, 'transactionId']
 ]) {
 	ApickClient.prototype[requestName] = function (input) {
-		return this._call(requestName, auth ? approvalInput(input, auth === 2, false) : plainParams(input));
+		if (auth) return this._call(requestName, approvalInput(input, auth === 2, false));
+		const payload = Object.assign({}, plainParams(input));
+		if (payload.certificate !== undefined) throw new TypeError('certificate is supported only for National Tax Service (Hometax) products.');
+		// 통관부호 조회는 생년월일·인증방식 이름이 다르다. 다른 승인형과 같은 이름도 받는다.
+		if (requestName === 'requestPccc') {
+			if (payload.birthday === undefined && payload.birthDate !== undefined) payload.birthday = payload.birthDate;
+			if (payload.provider === undefined && payload.authProvider !== undefined) payload.provider = payload.authProvider;
+			delete payload.birthDate;
+			delete payload.authProvider;
+		}
+		return this._call(requestName, payload);
 	};
 	ApickClient.prototype[getName] = function (transactionId) {
 		const id = idKey === 'transactionId' ? normalizeTransactionId(transactionId) : requiredString(idKey, transactionId, 128);
@@ -4436,7 +4507,7 @@ for (const [name, params] of [
 		let endpoint = SERVICE_DEFINITIONS[name].endpoint;
 		params.forEach((param, index) => {
 			const value = String(values[index] === undefined ? '' : values[index]);
-			if (!/^[A-Za-z0-9_-]{1,128}$/.test(value)) throw new RangeError(`Invalid ${param}.`);
+			if (!(param === 'index' ? /^\d{1,4}$/ : /^[A-Za-z0-9_-]{1,128}$/).test(value)) throw new RangeError(`Invalid ${param}.`);
 			endpoint = endpoint.replace(':' + param, value);
 		});
 		return this._call(name, null, null, { endpoint });

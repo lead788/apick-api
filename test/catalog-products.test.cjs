@@ -60,3 +60,52 @@ test('hometax approval products accept a certificate and path lookups use GET', 
 	assert.equal(calls[1].url, 'https://api.example.test/rest/image-generation/jobs/' + 'c'.repeat(32) + '/images/0');
 	assert.throws(() => client.imageBatchStatus('../x'), RangeError);
 });
+
+test('numbered files beyond the first two are uploaded, not sent as text', async () => {
+	const { calls, client } = recorder();
+	await client.pdfMerge({ pdf1: Buffer.from('%PDF-1'), pdf2: Buffer.from('%PDF-2'), pdf3: Buffer.from('%PDF-3') });
+	await client.imageSimilarity({ image: Buffer.from('a'), compare_image1: Buffer.from('b'), compare_image2: Buffer.from('c') });
+	assert.equal(calls[0].body.get('pdf3').name, 'pdf3.pdf');
+	assert.equal(calls[0].body.get('pdf3').type, 'application/pdf');
+	assert.ok(calls[1].body.get('compare_image2') instanceof Blob);
+});
+
+test('bad file inputs fail before any request', async () => {
+	const { calls, client } = recorder();
+	for (const image of ['', 'https://example.com/a.png', 123, { path: 'x' }, Buffer.alloc(0), require('node:os').tmpdir()]) {
+		await assert.rejects(() => client.ocrIdenti1({ image }), (error) => error instanceof TypeError || error instanceof RangeError);
+	}
+	assert.equal(calls.length, 0);
+});
+
+test('approval inputs are validated and extra auth fields are kept', async () => {
+	const { calls, client } = recorder();
+	const auth = { name: '홍길동', birthDate: '19900101', phone: '01012345678', authProvider: 'pass', telco: 'S' };
+	assert.throws(() => client.requestVehicleTuningCheck({ phone: auth.phone, carNumber: '1' }), TypeError);
+	assert.throws(() => client.requestPccc({ certificate: { password: 'p' } }), TypeError);
+	await client.requestEmployment(auth);
+	await client.requestPccc(auth);
+	assert.equal(calls[0].body.get ? calls[0].body.get('telco') : JSON.parse(calls[0].body).telco, 'S');
+	assert.equal(calls[1].body.get('birthday'), '19900101');
+	assert.equal(calls[1].body.get('provider'), 'pass');
+	assert.equal(calls.length, 2);
+});
+
+test('list inputs are sent as JSON arrays', async () => {
+	const { calls, client } = recorder();
+	await client.emailRiskBatch({ emails: ['a@example.com', 'b@example.com'] });
+	assert.deepEqual(JSON.parse(calls[0].body).emails, ['a@example.com', 'b@example.com']);
+});
+
+test('a stalled or broken response body ends with an ApickApiError', async () => {
+	const json = { headers: { 'content-type': 'application/json' } };
+	for (const [stream, code] of [[{ start() {} }, 'APICK_TIMEOUT'], [{ start(c) { c.error(new Error('reset test-key')); } }, 'APICK_NETWORK_ERROR']]) {
+		const client = new ApickClient({ apiKey: 'test-key', timeoutMs: 1000, fetch: async () => new Response(new ReadableStream(stream), json) });
+		await assert.rejects(() => client.ipVpnCheck({ ip: '8.8.8.8' }), (error) => error.code === code && !error.message.includes('test-key'));
+	}
+});
+
+test('a server message never carries the API key', async () => {
+	const client = new ApickClient({ apiKey: 'test-key', fetch: async () => new Response('{"data":{"error":"bad key test-key"}}', { status: 400, headers: { 'content-type': 'application/json' } }) });
+	await assert.rejects(() => client.ipVpnCheck({ ip: '8.8.8.8' }), (error) => !error.message.includes('test-key'));
+});

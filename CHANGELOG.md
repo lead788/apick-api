@@ -4,6 +4,15 @@
 - `createVideoJob`·`getVideoJob`·`downloadVideoResult` 가 `gemini` 모델을 받습니다.
 - Added dedicated methods for 169 products that previously needed `callApi`, plus the `gemini` video model.
 
+## 6.43.1 (2026-12-22)
+
+- 고침: `pdfMerge` 의 `pdf3` 이상, `imageSimilarity` 의 `compare_image2` 이상도 파일로 업로드합니다(경로 문자열이 텍스트로 전송되던 문제).
+- 고침: `emailRiskBatch` 의 배열 입력, PASS 인증의 `telco`, `requestPccc` 의 `birthDate`·`authProvider` 입력이 서버에 전달됩니다.
+- 고침: 인증 입력 일부만 주면 조용히 버리지 않고 오류를 냅니다. 인증이 없는 상품에 `certificate` 를 주면 거절합니다.
+- 고침: 파일 입력은 로컬 경로·Buffer·Blob 만 받고 URL·빈 파일·200MB 초과는 요청 전에 거절합니다.
+- 고침: 응답 본문이 멈추거나 끊겨도 `ApickApiError` 로 끝납니다. 직렬화 오류 뒤 타이머가 남던 문제를 없앴습니다.
+- 고침: 서버 오류 메시지에도 인증키를 가립니다. 파일 상품과 `requestPccc` 의 타입 선언을 바로잡았습니다.
+
 ## 6.42.1 (2026-12-22)
 
 - README 의 전체 상품 표를 최신 상품 목록(539개)으로 갱신했습니다.

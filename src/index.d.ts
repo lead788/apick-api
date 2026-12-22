@@ -1994,6 +1994,8 @@ export interface FirecrawlExtractOptions extends WebCommonOptions {
 	prompt?: string;
 }
 
+export type ApickFileInput = string | Blob | ArrayBuffer | ArrayBufferView;
+
 export class ApickClient {
 	/** 1원 인증 필수 입력: account_num */
 	transfer1won(input: Record<string, unknown>): Promise<ApickResult>;
@@ -2018,34 +2020,34 @@ export class ApickClient {
 	/** [Text] 외국인등록증 진위 확인 필수 입력: rrn, made_date */
 	identiCard5(input: Record<string, unknown>): Promise<ApickResult>;
 	/** [Image/PDF] 주민등록증 진위 확인 파일 입력: image */
-	identiCardImage1(input: Record<string, unknown>): Promise<ApickResult>;
+	identiCardImage1(input: Record<string, unknown> & { image?: ApickFileInput }): Promise<ApickResult>;
 	/** [Image/PDF] 운전면허증 진위 확인 파일 입력: image */
-	identiCardImage2(input: Record<string, unknown>): Promise<ApickResult>;
+	identiCardImage2(input: Record<string, unknown> & { image?: ApickFileInput }): Promise<ApickResult>;
 	/** [Image/PDF] 여권 진위 확인 파일 입력: image */
-	identiCardImage3(input: Record<string, unknown>): Promise<ApickResult>;
+	identiCardImage3(input: Record<string, unknown> & { image?: ApickFileInput }): Promise<ApickResult>;
 	/** [Image/PDF] 주민등록등본 진위 확인 파일 입력: image */
-	identiCardImage4(input: Record<string, unknown>): Promise<ApickResult>;
+	identiCardImage4(input: Record<string, unknown> & { image?: ApickFileInput }): Promise<ApickResult>;
 	/** [Image/PDF] 외국인등록증 진위 확인 파일 입력: image */
-	identiCardImage5(input: Record<string, unknown>): Promise<ApickResult>;
+	identiCardImage5(input: Record<string, unknown> & { image?: ApickFileInput }): Promise<ApickResult>;
 	/** 성명/주민등록번호 실명확인 필수 입력: name, rrn1, rrn2 */
 	nameRrnAuth(input: Record<string, unknown>): Promise<ApickResult>;
 	/** 결제카드 판독(OCR) 파일 입력: image */
-	paymentCardOcr(input: Record<string, unknown>): Promise<ApickResult>;
+	paymentCardOcr(input: Record<string, unknown> & { image?: ApickFileInput }): Promise<ApickResult>;
 	/** 주민등록증 텍스트 추출(OCR) 파일 입력: image */
-	ocrIdenti1(input: Record<string, unknown>): Promise<ApickResult>;
+	ocrIdenti1(input: Record<string, unknown> & { image?: ApickFileInput }): Promise<ApickResult>;
 	/** 운전면허증 텍스트 추출(OCR) 파일 입력: image */
-	ocrIdenti2(input: Record<string, unknown>): Promise<ApickResult>;
+	ocrIdenti2(input: Record<string, unknown> & { image?: ApickFileInput }): Promise<ApickResult>;
 	/** 여권 텍스트 추출(OCR) 파일 입력: image */
-	ocrIdenti3(input: Record<string, unknown>): Promise<ApickResult>;
+	ocrIdenti3(input: Record<string, unknown> & { image?: ApickFileInput }): Promise<ApickResult>;
 	/** 주민등록등본 텍스트 추출(OCR) 파일 입력: image */
-	ocrIdenti4(input: Record<string, unknown>): Promise<ApickResult>;
+	ocrIdenti4(input: Record<string, unknown> & { image?: ApickFileInput }): Promise<ApickResult>;
 	/** 외국인등록증 텍스트 추출(OCR) 파일 입력: image */
-	ocrIdenti5(input: Record<string, unknown>): Promise<ApickResult>;
+	ocrIdenti5(input: Record<string, unknown> & { image?: ApickFileInput }): Promise<ApickResult>;
 	/** 부동산 실거래가 조회 필수 입력: addr1, addr2, type, year */
 	landRtPrice(input: Record<string, unknown>): Promise<ApickResult>;
 	/** 개인통관고유부호 인증 요청 필수 입력: name, birthday, phone, provider */
-	requestPccc(input: Record<string, unknown>): Promise<ApickResult<DataRequestAcceptedData>>;
-	getPccc(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	requestPccc(input: Record<string, unknown>): Promise<ApickResult<{ tx_id: string; status: string; message?: string; [key: string]: unknown }>>;
+	getPccc(txId: string): Promise<ApickResult<Record<string, unknown>>>;
 	/** 차량 침수차 여부 조회 필수 입력: type, value */
 	getCarFlooding(input: Record<string, unknown>): Promise<ApickResult>;
 	/** 차량 폐차사고처리 여부 조회 필수 입력: type, value */
@@ -2204,7 +2206,7 @@ export class ApickClient {
 	/** 부동산종합보고서 결과 조회 필수 입력: job_id */
 	krasReportJobsStatus(input: Record<string, unknown>): Promise<ApickResult>;
 	/** 부동산종합보고서 PDF 다운로드 필수 입력: job_id */
-	krasReportJobsPdf(input: Record<string, unknown>): Promise<ApickResult | ApickBinaryResult>;
+	krasReportJobsPdf(input: Record<string, unknown>): Promise<ApickBinaryResult>;
 	/** 등기 변동 모니터링 등록 필수 입력: target_type */
 	irosMonitorRegister(input: Record<string, unknown>): Promise<ApickResult>;
 	/** 등기 변동 모니터링 상태 필수 입력: target_id */
@@ -2224,7 +2226,7 @@ export class ApickClient {
 	/** URL 유사도 비교 필수 입력: url1, url2 */
 	urlSimilarity(input: Record<string, unknown>): Promise<ApickResult>;
 	/** 구글 렌즈 검색(이미지로 검색) 파일 입력: image */
-	googleLensSearch(input: Record<string, unknown>): Promise<ApickResult>;
+	googleLensSearch(input: Record<string, unknown> & { image?: ApickFileInput }): Promise<ApickResult>;
 	/** 유튜브 계정 정보 조회 필수 입력: user_id */
 	crawlYoutube(input: Record<string, unknown>): Promise<ApickResult>;
 	/** URL을 Markdown·JSON으로 변환 필수 입력: url */
@@ -2232,43 +2234,43 @@ export class ApickClient {
 	/** 웹페이지 캡처+텍스트 좌표 필수 입력: url */
 	webCaptureExtract(input: Record<string, unknown>): Promise<ApickResult>;
 	/** 오디오 텍스트 변환(STT) 파일 입력: audio */
-	stt(input: Record<string, unknown>): Promise<ApickResult>;
+	stt(input: Record<string, unknown> & { audio?: ApickFileInput }): Promise<ApickResult>;
 	/** 음성 변조 필수 입력: type 파일 입력: media */
-	voiceChange(input: Record<string, unknown>): Promise<ApickResult | ApickBinaryResult>;
+	voiceChange(input: Record<string, unknown> & { media?: ApickFileInput }): Promise<ApickBinaryResult>;
 	/** 얼굴 모자이크 처리 파일 입력: image */
-	faceBlur(input: Record<string, unknown>): Promise<ApickResult | ApickBinaryResult>;
+	faceBlur(input: Record<string, unknown> & { image?: ApickFileInput }): Promise<ApickBinaryResult>;
 	/** PDF 파일 DOCX 변환 파일 입력: pdf */
-	pdfToDocx(input: Record<string, unknown>): Promise<ApickResult | ApickBinaryResult>;
+	pdfToDocx(input: Record<string, unknown> & { pdf?: ApickFileInput }): Promise<ApickBinaryResult>;
 	/** PDF 파일 이미지 변환 파일 입력: pdf */
-	pdfToImage(input: Record<string, unknown>): Promise<ApickResult | ApickBinaryResult>;
+	pdfToImage(input: Record<string, unknown> & { pdf?: ApickFileInput }): Promise<ApickBinaryResult>;
 	/** PDF 파일 합치기 파일 입력: pdf1, pdf2 */
-	pdfMerge(input: Record<string, unknown>): Promise<ApickResult | ApickBinaryResult>;
+	pdfMerge(input: Record<string, unknown> & { pdf1?: ApickFileInput; pdf2?: ApickFileInput }): Promise<ApickBinaryResult>;
 	/** DOCX 파일을 PDF 파일로 변환 파일 입력: docx */
-	docxToPdf(input: Record<string, unknown>): Promise<ApickResult | ApickBinaryResult>;
+	docxToPdf(input: Record<string, unknown> & { docx?: ApickFileInput }): Promise<ApickBinaryResult>;
 	/** base64 이미지 변환 필수 입력: base64 */
-	base64ToImage(input: Record<string, unknown>): Promise<ApickResult | ApickBinaryResult>;
+	base64ToImage(input: Record<string, unknown>): Promise<ApickBinaryResult>;
 	/** 비가시성 워터마크 삽입 필수 입력: code 파일 입력: image */
-	setWatermark(input: Record<string, unknown>): Promise<ApickResult | ApickBinaryResult>;
+	setWatermark(input: Record<string, unknown> & { image?: ApickFileInput }): Promise<ApickBinaryResult>;
 	/** 비가시성 워터마크 조회 파일 입력: image */
-	getWatermark(input: Record<string, unknown>): Promise<ApickResult>;
+	getWatermark(input: Record<string, unknown> & { image?: ApickFileInput }): Promise<ApickResult>;
 	/** PDF 워터마크 삽입 필수 입력: wm 파일 입력: pdf */
-	drawWatermarkPdf(input: Record<string, unknown>): Promise<ApickResult | ApickBinaryResult>;
+	drawWatermarkPdf(input: Record<string, unknown> & { pdf?: ApickFileInput }): Promise<ApickBinaryResult>;
 	/** Image 워터마크 삽입 필수 입력: wm 파일 입력: image */
-	drawWatermarkImage(input: Record<string, unknown>): Promise<ApickResult | ApickBinaryResult>;
+	drawWatermarkImage(input: Record<string, unknown> & { image?: ApickFileInput }): Promise<ApickBinaryResult>;
 	/** 선정적인 컨텐츠(NSFW) 탐지 파일 입력: image */
-	nsfwDetection(input: Record<string, unknown>): Promise<ApickResult>;
+	nsfwDetection(input: Record<string, unknown> & { image?: ApickFileInput }): Promise<ApickResult>;
 	/** 이미지 유사도 비교 파일 입력: image, compare_image1 */
-	imageSimilarity(input: Record<string, unknown>): Promise<ApickResult>;
+	imageSimilarity(input: Record<string, unknown> & { image?: ApickFileInput; compare_image1?: ApickFileInput }): Promise<ApickResult>;
 	/** 동영상 MP3 추출 파일 입력: video */
-	videoToMp3(input: Record<string, unknown>): Promise<ApickResult | ApickBinaryResult>;
+	videoToMp3(input: Record<string, unknown> & { video?: ApickFileInput }): Promise<ApickBinaryResult>;
 	/** 동영상 미리보기 이미지 추출 파일 입력: video */
-	extractVideoThumbnail(input: Record<string, unknown>): Promise<ApickResult | ApickBinaryResult>;
+	extractVideoThumbnail(input: Record<string, unknown> & { video?: ApickFileInput }): Promise<ApickBinaryResult>;
 	/** 워드클라우드 생성 필수 입력: text */
-	wordCloud(input: Record<string, unknown>): Promise<ApickResult | ApickBinaryResult>;
+	wordCloud(input: Record<string, unknown>): Promise<ApickBinaryResult>;
 	/** 이미지 얼굴 인식 파일 입력: image */
-	faceDetection(input: Record<string, unknown>): Promise<ApickResult>;
+	faceDetection(input: Record<string, unknown> & { image?: ApickFileInput }): Promise<ApickResult>;
 	/** eKYC 본인확인 필수 입력: session 파일 입력: document_image, face_video, face_image */
-	kycVerify(input: Record<string, unknown>): Promise<ApickResult>;
+	kycVerify(input: Record<string, unknown> & { document_image?: ApickFileInput; face_video?: ApickFileInput; face_image?: ApickFileInput }): Promise<ApickResult>;
 	/** LLM 모델 카탈로그 */
 	llmModels(input?: Record<string, unknown>): Promise<ApickResult>;
 	/** LLM 채팅 필수 입력: model */
@@ -2276,7 +2278,7 @@ export class ApickClient {
 	/** 이미지 대량 작업 상태 필수 입력: job_id */
 	imageBatchStatus(jobId: string): Promise<ApickResult>;
 	/** 이미지 대량 작업 결과 필수 입력: job_id, index */
-	imageBatchResult(jobId: string, index: number): Promise<ApickResult | ApickBinaryResult>;
+	imageBatchResult(jobId: string, index: number): Promise<ApickBinaryResult>;
 	/** LLM 대화 세션 관리 필수 입력: action */
 	llmSessions(input: Record<string, unknown>): Promise<ApickResult>;
 	/** 한글 표기 정규화 필수 입력: text */

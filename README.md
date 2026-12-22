@@ -45,6 +45,9 @@ const card = await client.identiCardImage1({ image: './id.jpg' });
 const merged = await client.pdfMerge({ pdf1: './a.pdf', pdf2: './b.pdf' }); // 파일 결과는 ApickBinaryResult
 ```
 
+> 문자열 파일 입력은 **이 프로그램이 읽을 수 있는 로컬 경로**입니다. 웹 요청처럼 외부에서 받은 값을 그대로 넘기지 말고 바이트(Buffer·Blob)로 넘기세요.
+> Node.js 내장 `fetch` 는 응답 시작을 300초까지만 기다립니다. 더 오래 걸리는 `stt`·`llmChat` 호출은 대기 시간을 늘린 `fetch` 를 생성자 `fetch` 옵션으로 넘기세요.
+
 ## 빠른 시작 / Quick start
 
 본문이 있는 요청은 `multipart/form-data`로 전송됩니다. 배열·객체도 개별 폼 항목으로 전달하고 SDK가 boundary를 자동 설정합니다. 기존 메서드와 JSON·파일 응답 형식은 유지됩니다.

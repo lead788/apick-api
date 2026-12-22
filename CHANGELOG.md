@@ -1,3 +1,10 @@
+## 6.43.2 (2026-12-22)
+
+- 요금 안내를 새 요금으로 갱신했습니다: 접수할 때 전액을 한 번에 결제하고, 결과는 1회 무료, 2회부터 회당 20P입니다.
+- 등기·경매 AI 권리분석도 접수할 때 분석료까지 결제하고, 결과는 1회 무료, 2회부터 회당 30P입니다.
+- 메서드와 응답 형식은 바뀌지 않았습니다. 문서·주석만 바뀝니다.
+- Pricing notes updated: the full price is paid once at submission; the first result delivery is free and each delivery from the second costs 20P. Registry and auction AI analyses are also paid in full at submission; the first result is free, then 30P per delivery. No API changes.
+
 ## 6.43.0 (2026-12-22)
 
 - 전용 메서드가 없던 상품 169개에 메서드를 추가했습니다. 접수·결과 상품(전자세금계산서·현금영수증·소득·주택·차량 이력 등), 신분증 진위확인·OCR, 파일 변환·워터마크·영상·음성, LLM, 등기 모니터링, 부동산·계좌·환율 조회가 들어 있습니다.

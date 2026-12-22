@@ -3067,7 +3067,7 @@ class ApickClient {
 	}
 
 	// 간편인증 기반 조회 상품: 인증 요청(request*) 뒤 결과 조회(get*)로 폴링한다.
-	// 각 상품은 접수 시 정액, 최초 결과 반환 시 항목 단가가 과금되고 재조회는 무과금이다.
+	// 요금은 접수 때 전액 결제하고, 결과는 1회 무료·2회부터 회당 20P 다.
 	requestEmployment(input) {
 		const payload = dataRequestInput(input);
 		const insuranceYears = optionalRangeInteger('insuranceYears', (input || {}).insuranceYears, 1, 3);
@@ -3285,7 +3285,7 @@ class ApickClient {
 	}
 
 	// 소득 증빙서류 통합발급. 소득금액증명·연금보험료등 소득세액 공제확인서를 승인 한 번으로 발급한다.
-	// 결과는 result.incomeAmountCert·result.pensionCreditCert 로 나뉘어 온다. 접수 20P, 최초 결과 84P.
+	// 결과는 result.incomeAmountCert·result.pensionCreditCert 로 나뉘어 온다. 접수 때 104P, 결과 1회 무료·2회부터 20P.
 	requestIncomeCertBundle(input) {
 		return this._call('requestIncomeCertBundle', hometaxCertInput(input, INCOME_CERT_BUNDLE_OPTIONS));
 	}
@@ -3295,7 +3295,7 @@ class ApickClient {
 	}
 
 	// 사업자 증빙서류 통합발급. 사업자등록증명·부가가치세 과세표준증명·표준재무제표증명을 함께 발급한다.
-	// 결과는 result.businessRegistrationCert·vatTaxBaseCert·financialStatementCert 로 나뉜다. 최초 결과 126P.
+	// 결과는 result.businessRegistrationCert·vatTaxBaseCert·financialStatementCert 로 나뉜다. 접수 때 146P, 결과 1회 무료·2회부터 20P.
 	requestBusinessCertBundle(input) {
 		return this._call('requestBusinessCertBundle', businessCertBundleInput(input));
 	}
@@ -4085,12 +4085,12 @@ class ApickClient {
 		return this._call('registryRealestateAi', plainParams(params), null, callOptions(options));
 	}
 
-	// 경매 물건 권리분석(등기 직접 입력) 접수. court·case_no·item_no 와 registry_job_ids 또는 documents 를 넣는다. 0P, data.job_id 를 돌려준다.
+	// 경매 물건 권리분석(등기 직접 입력) 접수. court·case_no·item_no 와 registry_job_ids 또는 documents 를 넣는다. 분석료 150~250P 를 결제하고 data.job_id 를 돌려준다.
 	courtAuctionRightsAiRequest(params, options) {
 		return this._call('courtAuctionRightsAiRequest', plainParams(params), null, callOptions(options));
 	}
 
-	// 접수한 권리분석 결과. 준비 중이면 HTTP 202·0P, 끝나면 분석료(190~460P, 실제로 들어간 구성만)를 받는다. 같은 작업 재조회는 0P.
+	// 접수한 권리분석 결과. 준비 중이면 HTTP 202·0P, 결과는 1회 무료·2회부터 회당 30P 다.
 	courtAuctionRightsAiResult(jobId, options) {
 		return this._call('courtAuctionRightsAiResult', { job_id: requiredString('jobId', jobId, 64) }, null, callOptions(options));
 	}
@@ -4100,7 +4100,7 @@ class ApickClient {
 		return this._call('courtAuctionRightsAi', plainParams(params), null, callOptions(options));
 	}
 
-	// 경매 물건 토탈 권리분석(등기 열람·발급 포함) 접수. 등기 1장당 열람 1300P(발급 1700P)가 접수 때 차감된다.
+	// 경매 물건 토탈 권리분석(등기 열람·발급 포함) 접수. 등기 1장당 열람 1300P(발급 1700P)와 분석료 150~250P 가 접수 때 차감된다.
 	courtAuctionTotalAiRequest(params, options) {
 		return this._call('courtAuctionTotalAiRequest', plainParams(params), null, callOptions(options));
 	}

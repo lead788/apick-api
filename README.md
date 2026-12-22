@@ -326,8 +326,8 @@ split.data.distribution.rows.forEach((r) => console.log(r.label, r.by_pool)); //
 console.log(split.data.price_thresholds); // 낙찰가 구간별로 어느 채권까지 전액 배당되는지
 console.log(split.data.quality.passed);   // 출고 전 자동 점검(배당 합계·표지와 본문 일치 등) 결과
 
-// 경매 물건 권리분석 묶음: 사건번호만으로 등기 열람(1장 1300P)부터 권리분석(190~460P)까지.
-// 비동기: 요청 → job_id → 결과(준비 중이면 HTTP 202·0P, 끝나면 분석료 과금, 같은 작업 재조회 0P)
+// 경매 물건 권리분석 묶음: 사건번호만으로 등기 열람(1장 1300P)부터 권리분석(150~250P)까지. 요금은 접수 때 모두 결제합니다.
+// 비동기: 요청 → job_id → 결과(준비 중이면 HTTP 202·0P, 결과는 1회 무료·2회부터 회당 30P)
 const job = await client.courtAuctionTotalAiRequest({ court: '수원지방법원', case_no: '2024타경50731', item_no: 1, idempotency_key: 'my-order-0001' });
 let res = await client.courtAuctionTotalAiResult(job.data.job_id);
 while (['waiting', 'analyzing'].includes(res.data.status)) { await new Promise((r) => setTimeout(r, res.data.estimate_seconds > 30 ? 30_000 : 10_000)); res = await client.courtAuctionTotalAiResult(job.data.job_id); }
@@ -1107,8 +1107,8 @@ const income = await pollDataResult(id => apick.getPersonalIncome(id), accepted)
 지원 간편인증 방식(`authProvider`) 13종은 `AUTH_PROVIDERS`로 제공됩니다: `kakao`, `naver`, `toss`, `pass`, `samsung`, `kb`, `shinhan`, `hana`, `woori`, `ibk`, `nh`, `kakaobank`, `banksalad`.
 The 13 supported `authProvider` values are exported as `AUTH_PROVIDERS`: `kakao`, `naver`, `toss`, `pass`, `samsung`, `kb`, `shinhan`, `hana`, `woori`, `ibk`, `nh`, `kakaobank`, `banksalad`.
 
-접수 시 정액 과금되고, 결과는 최초 반환에서만 과금되며 재조회는 무료입니다. 결과는 `resultExpiresAt`까지만 재조회할 수 있고, 그 이후에는 `errorCode: 'RESULT_EXPIRED'`가 오며 접수부터 다시 시작해야 합니다.
-Acceptance is billed at a flat rate; the result is billed only on its first successful return and free to re-poll afterward. The result can be re-fetched until `resultExpiresAt`; after that `errorCode` is `'RESULT_EXPIRED'` and you must request again from the start.
+요금은 접수할 때 한 번에 모두 결제됩니다. 결과는 1회 무료로 받고, 2회부터 회당 20P가 차감되므로 받은 결과를 저장하세요. 결과는 `resultExpiresAt`까지만 다시 받을 수 있고, 그 이후에는 `errorCode: 'RESULT_EXPIRED'`가 오며 접수부터 다시 시작해야 합니다.
+The full price is paid once at submission. The first result delivery is free and each delivery from the second costs 20P, so store the result you receive. The result can be re-fetched until `resultExpiresAt`; after that `errorCode` is `'RESULT_EXPIRED'` and you must request again from the start.
 
 | 상품 / Product | Request / Get | 선택 입력 / Optional input |
 | --- | --- | --- |
@@ -1148,8 +1148,8 @@ Acceptance is billed at a flat rate; the result is billed only on its first succ
 | 표준재무제표증명 발급 / Financial statements certificate | `requestFinancialStatementCert` / `getFinancialStatementCert` | `business_no`, `year`, `use_purpose`, `submit_to`, `delivery` (필수 / required), `engl_yn`, `format` |
 | 폐업사실증명 발급 / Business closure certificate | `requestClosureCert` / `getClosureCert` | `business_no`, `use_purpose`, `submit_to`, `delivery` (필수 / required), `engl_yn`, `format` |
 
-국민연금 증명서 발급 9종(`requestNps*Cert`)은 공통으로 `purpose`(발급 용도 `01` 개인 확인용·`02` 공공기관 제출용·`03` 금융기관 제출용·`04` 기타, 기본 `01`), `pdf`(boolean), `format`(`json`·`pdf`·`both`, 기본 `json`)을 받습니다. 기본은 조회값만 받고, `pdf: true` 또는 `format: 'pdf' | 'both'` 이면 증명서 PDF를 발급해 결과의 `발급` 절에 발급번호와 함께 `발급문서`(PDF base64, `format` 이 `pdf`·`both` 일 때)로 담습니다. 접수 20P, 최초 결과 60P(PDF 발급도 같은 금액)이며 재조회는 무료입니다.
-The nine National Pension certificate methods (`requestNps*Cert`) share `purpose` (`01` personal use, `02` public agency, `03` financial institution, `04` other; default `01`), `pdf` (boolean) and `format` (`json`, `pdf` or `both`; default `json`). By default only the looked-up values are returned; with `pdf: true` or `format: 'pdf' | 'both'` the certificate PDF is issued and the result's `발급` section carries the issue number and `발급문서` (PDF as base64, when `format` is `pdf` or `both`). Acceptance is 20 points and the first result is 60 points (the same with a PDF); re-reads are free.
+국민연금 증명서 발급 9종(`requestNps*Cert`)은 공통으로 `purpose`(발급 용도 `01` 개인 확인용·`02` 공공기관 제출용·`03` 금융기관 제출용·`04` 기타, 기본 `01`), `pdf`(boolean), `format`(`json`·`pdf`·`both`, 기본 `json`)을 받습니다. 기본은 조회값만 받고, `pdf: true` 또는 `format: 'pdf' | 'both'` 이면 증명서 PDF를 발급해 결과의 `발급` 절에 발급번호와 함께 `발급문서`(PDF base64, `format` 이 `pdf`·`both` 일 때)로 담습니다. 요금 80P는 접수할 때 한 번에 결제되고(PDF 발급도 같은 금액), 결과는 1회 무료, 2회부터 회당 20P입니다.
+The nine National Pension certificate methods (`requestNps*Cert`) share `purpose` (`01` personal use, `02` public agency, `03` financial institution, `04` other; default `01`), `pdf` (boolean) and `format` (`json`, `pdf` or `both`; default `json`). By default only the looked-up values are returned; with `pdf: true` or `format: 'pdf' | 'both'` the certificate PDF is issued and the result's `발급` section carries the issue number and `발급문서` (PDF as base64, when `format` is `pdf` or `both`). The full 80P is paid at submission (the same with a PDF); the first result delivery is free and each delivery from the second costs 20P.
 
 ```js
 const accepted = await client.requestNpsJoinCert({ name: '홍길동', birthDate: '19900101', phone: '01012345678', authProvider: 'kakao', format: 'both' });
@@ -1201,8 +1201,8 @@ The four bid and real-estate methods return **analytics**, not raw lists. `bidNo
 
 The three corporate-disclosure methods also return analytics instead of raw lists. `dartDisclosure(options)` returns the disclosure event mix, per-company density and a high-risk timeline; `dartCompany(corpCode)` returns the profile with the last 90 days of disclosure events and risk flags; `dartFinancials(corpCode, bsnsYear, options)` computes margins, debt and current ratios, ROE/ROA, year-over-year growth and distress flags.
 
-증빙서류 묶음 2종은 휴대폰 승인 한 번으로 담긴 증명을 함께 발급합니다. 소득 묶음은 소득금액증명·연금보험료등 소득세액 공제확인서(결과 `result.incomeAmountCert`·`result.pensionCreditCert`), 사업자 묶음은 사업자등록증명·부가가치세 과세표준증명·표준재무제표증명(결과 `result.businessRegistrationCert`·`result.vatTaxBaseCert`·`result.financialStatementCert`)입니다. 접수 20P, 최초 결과는 84P·126P로 개별 발급 합계보다 30% 쌉니다. 사업자 묶음은 대표자 본인 확인을 받으므로 `agreed: true` 또는 이전 응답의 `bind_id`(같은 계정·같은 사업자등록번호, 90일)를 보내야 하며, 빠지면 SDK가 호출 전에 `TypeError` 를 던집니다. 일부 증명만 발급되면 `status` 가 `PARTIAL_SUCCESS` 이고 결과 단가는 그대로 청구됩니다.
-The two certificate bundles issue every included certificate after a single phone approval. Acceptance is 20P and the first result is 84P (income) or 126P (business), 30% below issuing each certificate separately. The business bundle requires representative consent: send `agreed: true` or a `bind_id` from a previous response (same account and business number, valid for 90 days); the SDK throws a `TypeError` before calling the server when both are missing. If only some certificates are issued, `status` is `PARTIAL_SUCCESS` and the bundle result price still applies.
+증빙서류 묶음 2종은 휴대폰 승인 한 번으로 담긴 증명을 함께 발급합니다. 소득 묶음은 소득금액증명·연금보험료등 소득세액 공제확인서(결과 `result.incomeAmountCert`·`result.pensionCreditCert`), 사업자 묶음은 사업자등록증명·부가가치세 과세표준증명·표준재무제표증명(결과 `result.businessRegistrationCert`·`result.vatTaxBaseCert`·`result.financialStatementCert`)입니다. 요금은 접수할 때 104P(소득)·146P(사업자)를 한 번에 결제하며, 결과 단가가 개별 발급 합계보다 30% 쌉니다. 결과는 1회 무료, 2회부터 회당 20P입니다. 사업자 묶음은 대표자 본인 확인을 받으므로 `agreed: true` 또는 이전 응답의 `bind_id`(같은 계정·같은 사업자등록번호, 90일)를 보내야 하며, 빠지면 SDK가 호출 전에 `TypeError` 를 던집니다. 일부 증명만 발급되면 `status` 가 `PARTIAL_SUCCESS` 이고 묶음 결과 단가는 그대로 적용됩니다.
+The two certificate bundles issue every included certificate after a single phone approval. The full 104P (income) or 146P (business) is paid at submission, with the certificate portion 30% below issuing each certificate separately. The first result delivery is free and each delivery from the second costs 20P. The business bundle requires representative consent: send `agreed: true` or a `bind_id` from a previous response (same account and business number, valid for 90 days); the SDK throws a `TypeError` before calling the server when both are missing. If only some certificates are issued, `status` is `PARTIAL_SUCCESS` and the bundle result price still applies.
 
 ```js
 const bundle = await client.requestBusinessCertBundle({

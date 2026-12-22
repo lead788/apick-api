@@ -3072,15 +3072,15 @@ export class ApickClient {
 	registryAiAnalysis(params?: ApickParams, options?: ApickCallOptions): Promise<ApickResult | ApickBinaryResult>;
 	/** 부동산 등기 열람 + AI 권리분석 */
 	registryRealestateAi(params?: ApickParams, options?: ApickCallOptions): Promise<ApickResult | ApickBinaryResult>;
-	/** 경매 물건 권리분석(등기 직접 입력) 접수 — 0P, data.job_id */
+	/** 경매 물건 권리분석(등기 직접 입력) 접수 — 분석료 150~250P 결제, data.job_id */
 	courtAuctionRightsAiRequest(params: ApickParams, options?: ApickCallOptions): Promise<ApickResult>;
-	/** 경매 물건 권리분석 결과 — 준비 중 202·0P, 완료 시 190~460P */
+	/** 경매 물건 권리분석 결과 — 준비 중 202·0P, 결과 1회 무료·2회부터 30P */
 	courtAuctionRightsAiResult(jobId: string, options?: ApickCallOptions): Promise<ApickResult | ApickBinaryResult>;
 	/** 경매 물건 권리분석 동기 호출(서버가 최대 9분 대기, 넘으면 202·job_id) */
 	courtAuctionRightsAi(params: ApickParams, options?: ApickCallOptions): Promise<ApickResult | ApickBinaryResult>;
-	/** 경매 물건 토탈 권리분석(등기 열람·발급 포함) 접수 — 등기 1장 열람 1300P·발급 1700P */
+	/** 경매 물건 토탈 권리분석(등기 열람·발급 포함) 접수 — 등기 1장 열람 1300P·발급 1700P + 분석료 150~250P 결제 */
 	courtAuctionTotalAiRequest(params: ApickParams, options?: ApickCallOptions): Promise<ApickResult>;
-	/** 경매 물건 토탈 권리분석 결과 — 준비 중 202·0P, 완료 시 190~460P */
+	/** 경매 물건 토탈 권리분석 결과 — 준비 중 202·0P, 결과 1회 무료·2회부터 30P */
 	courtAuctionTotalAiResult(jobId: string, options?: ApickCallOptions): Promise<ApickResult | ApickBinaryResult>;
 	/** 경매 물건 토탈 권리분석 동기 호출(서버가 최대 9분 대기, 넘으면 202·job_id) */
 	courtAuctionTotalAi(params: ApickParams, options?: ApickCallOptions): Promise<ApickResult | ApickBinaryResult>;

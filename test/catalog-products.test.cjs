@@ -109,3 +109,13 @@ test('a server message never carries the API key', async () => {
 	const client = new ApickClient({ apiKey: 'test-key', fetch: async () => new Response('{"data":{"error":"bad key test-key"}}', { status: 400, headers: { 'content-type': 'application/json' } }) });
 	await assert.rejects(() => client.ipVpnCheck({ ip: '8.8.8.8' }), (error) => !error.message.includes('test-key'));
 });
+
+test('ftyp files keep their own type', async () => {
+	const { calls, client } = recorder();
+	const heic = Buffer.from('\0\0\0\x18ftypheic0000', 'latin1');
+	await client.ocrIdenti1({ image: heic });
+	await client.ocrIdenti1({ image: new Blob([heic], { type: 'image/x-custom' }) });
+	assert.equal(calls[0].body.get('image').type, 'image/heic');
+	assert.equal(calls[0].body.get('image').name, 'image.heic');
+	assert.equal(calls[1].body.get('image').type, 'image/x-custom');
+});

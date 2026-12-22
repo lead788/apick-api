@@ -4333,6 +4333,11 @@ const SNIFFED_TYPES = [
 	['ogg', 'audio/ogg', [[0, 'OggS']]], ['flac', 'audio/flac', [[0, 'fLaC']]]
 ];
 
+const FTYP_BRANDS = {
+	heic: ['heic', 'image/heic'], heix: ['heic', 'image/heic'], mif1: ['heif', 'image/heif'],
+	avif: ['avif', 'image/avif'], 'm4a ': ['m4a', 'audio/mp4'], 'qt  ': ['mov', 'video/quicktime']
+};
+
 async function uploadPart(field, value) {
 	const path = require('node:path');
 	let filename = '';
@@ -4359,8 +4364,12 @@ async function uploadPart(field, value) {
 	if (!bytes.byteLength) throw new RangeError(`${field} is an empty file.`);
 	const head = Buffer.from(bytes.subarray(0, 16)).toString('latin1');
 	const found = SNIFFED_TYPES.find(([, , marks]) => marks.every(([at, mark]) => head.startsWith(mark, at)));
-	const type = found ? found[1] : typeof value === 'object' && typeof value.type === 'string' ? value.type : '';
-	return [field, new Blob([bytes], { type }), filename || (found ? `${field}.${found[0]}` : field)];
+	// 호출자가 지정한 형식을 먼저 쓴다. ftyp 계열은 내용 표식만으로 영상·사진·음성을 가를 수 없어 브랜드를 본다.
+	const given = typeof value === 'object' && typeof value.type === 'string' ? value.type : '';
+	const brand = found && found[0] === 'mp4' ? FTYP_BRANDS[head.slice(8, 12).toLowerCase()] : undefined;
+	const extension = brand ? brand[0] : found && found[0];
+	const type = given || (brand ? brand[1] : found ? found[1] : '');
+	return [field, new Blob([bytes], { type }), filename || (extension ? `${field}.${extension}` : field)];
 }
 
 async function uploadForm(input, fields, endpoint) {

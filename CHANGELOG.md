@@ -1,3 +1,9 @@
+## 6.43.0 (2026-12-22)
+
+- 전용 메서드가 없던 상품 169개에 메서드를 추가했습니다. 접수·결과 상품(전자세금계산서·현금영수증·소득·주택·차량 이력 등), 신분증 진위확인·OCR, 파일 변환·워터마크·영상·음성, LLM, 등기 모니터링, 부동산·계좌·환율 조회가 들어 있습니다.
+- `createVideoJob`·`getVideoJob`·`downloadVideoResult` 가 `gemini` 모델을 받습니다.
+- Added dedicated methods for 169 products that previously needed `callApi`, plus the `gemini` video model.
+
 ## 6.42.1 (2026-12-22)
 
 - README 의 전체 상품 표를 최신 상품 목록(539개)으로 갱신했습니다.

@@ -39,3 +39,24 @@ test('new video models use the job routes', async () => {
 	assert.equal(calls[0].url, 'https://api.example.test/rest/wan/jobs');
 	assert.equal(calls[1].url, 'https://api.example.test/rest/happyhorse/jobs/' + 'b'.repeat(32));
 });
+
+test('file products upload multipart parts and keep the other fields', async () => {
+	const { calls, client } = recorder();
+	await client.pdfMerge({ pdf1: Buffer.from('a'), pdf2: Buffer.from('b') });
+	await client.identiCard1({ name: '홍길동', rrn1: '900101', rrn2: '1234567', date: '20200101' });
+	assert.equal(calls[0].url, 'https://api.example.test/rest/pdf_merge');
+	assert.ok(calls[0].body.get('pdf1') instanceof Blob);
+	assert.ok(calls[0].body.get('pdf2') instanceof Blob);
+	assert.equal(calls[1].url, 'https://api.example.test/rest/identi_card/1');
+	assert.equal(calls[1].body.get('rrn1'), '900101');
+});
+
+test('hometax approval products accept a certificate and path lookups use GET', async () => {
+	const { calls, client } = recorder();
+	await client.requestPowerBill({ name: '홍길동', birthDate: '19900101', phone: '01012345678', authProvider: 'kakao', customerNo: '1' });
+	await client.imageBatchResult('c'.repeat(32), 0);
+	assert.equal(calls[0].url, 'https://api.example.test/rest/req_power_bill');
+	assert.equal(calls[1].method, 'GET');
+	assert.equal(calls[1].url, 'https://api.example.test/rest/image-generation/jobs/' + 'c'.repeat(32) + '/images/0');
+	assert.throws(() => client.imageBatchStatus('../x'), RangeError);
+});

@@ -36,6 +36,15 @@ await client.ipVpnCheck({ ip: '8.8.8.8' });
 
 승인형: `requestVehicleTuningCheck` · `requestVehicleTotalLossCheck` · `requestVehicleTaxCheck` · `requestVehicleInsuranceCheck` · `requestVehicleLienCheck` 외. 전체 메서드는 `SERVICES` 와 타입 선언에서 확인합니다.
 
+## 파일 입력 상품 / File inputs (6.43.0)
+
+파일을 받는 메서드는 개발가이드의 파일 필드 이름을 그대로 쓰며, 값은 로컬 경로·`Buffer`·`Blob` 입니다. Pass file fields as a local path, `Buffer` or `Blob`.
+
+```js
+const card = await client.identiCardImage1({ image: './id.jpg' });
+const merged = await client.pdfMerge({ pdf1: './a.pdf', pdf2: './b.pdf' }); // 파일 결과는 ApickBinaryResult
+```
+
 ## 빠른 시작 / Quick start
 
 본문이 있는 요청은 `multipart/form-data`로 전송됩니다. 배열·객체도 개별 폼 항목으로 전달하고 SDK가 boundary를 자동 설정합니다. 기존 메서드와 JSON·파일 응답 형식은 유지됩니다.

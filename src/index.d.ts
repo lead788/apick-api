@@ -1995,6 +1995,292 @@ export interface FirecrawlExtractOptions extends WebCommonOptions {
 }
 
 export class ApickClient {
+	/** 1원 인증 필수 입력: account_num */
+	transfer1won(input: Record<string, unknown>): Promise<ApickResult>;
+	/** 계좌 예금주 실명 조회 필수 입력: account_num */
+	accountRealname(input: Record<string, unknown>): Promise<ApickResult>;
+	/** 은행코드 조회 */
+	bankCode(input?: Record<string, unknown>): Promise<ApickResult>;
+	/** 암호화폐 통합 시세·김치프리미엄 */
+	cryptoMarket(input?: Record<string, unknown>): Promise<ApickResult>;
+	/** 대출금리 조회 */
+	loanInterestRate(input?: Record<string, unknown>): Promise<ApickResult>;
+	/** 국제금리 조회 */
+	intlInterestRate(input?: Record<string, unknown>): Promise<ApickResult>;
+	/** [Text] 주민등록증 진위 확인 필수 입력: name, rrn1, rrn2, date */
+	identiCard1(input: Record<string, unknown>): Promise<ApickResult>;
+	/** [Text] 운전면허증 진위 확인 필수 입력: birth_y, birth_m, birth_d, name, licen_no0, licen_no1, licen_no2, licen_no3 */
+	identiCard2(input: Record<string, unknown>): Promise<ApickResult>;
+	/** [Text] 여권 진위 확인 필수 입력: name, pass_num, made_date, exp_date, birth_date */
+	identiCard3(input: Record<string, unknown>): Promise<ApickResult>;
+	/** [Text] 주민등록등본 진위 확인 필수 입력: doc_num1, doc_num2, doc_num3, doc_num4, type */
+	identiCard4(input: Record<string, unknown>): Promise<ApickResult>;
+	/** [Text] 외국인등록증 진위 확인 필수 입력: rrn, made_date */
+	identiCard5(input: Record<string, unknown>): Promise<ApickResult>;
+	/** [Image/PDF] 주민등록증 진위 확인 파일 입력: image */
+	identiCardImage1(input: Record<string, unknown>): Promise<ApickResult>;
+	/** [Image/PDF] 운전면허증 진위 확인 파일 입력: image */
+	identiCardImage2(input: Record<string, unknown>): Promise<ApickResult>;
+	/** [Image/PDF] 여권 진위 확인 파일 입력: image */
+	identiCardImage3(input: Record<string, unknown>): Promise<ApickResult>;
+	/** [Image/PDF] 주민등록등본 진위 확인 파일 입력: image */
+	identiCardImage4(input: Record<string, unknown>): Promise<ApickResult>;
+	/** [Image/PDF] 외국인등록증 진위 확인 파일 입력: image */
+	identiCardImage5(input: Record<string, unknown>): Promise<ApickResult>;
+	/** 성명/주민등록번호 실명확인 필수 입력: name, rrn1, rrn2 */
+	nameRrnAuth(input: Record<string, unknown>): Promise<ApickResult>;
+	/** 결제카드 판독(OCR) 파일 입력: image */
+	paymentCardOcr(input: Record<string, unknown>): Promise<ApickResult>;
+	/** 주민등록증 텍스트 추출(OCR) 파일 입력: image */
+	ocrIdenti1(input: Record<string, unknown>): Promise<ApickResult>;
+	/** 운전면허증 텍스트 추출(OCR) 파일 입력: image */
+	ocrIdenti2(input: Record<string, unknown>): Promise<ApickResult>;
+	/** 여권 텍스트 추출(OCR) 파일 입력: image */
+	ocrIdenti3(input: Record<string, unknown>): Promise<ApickResult>;
+	/** 주민등록등본 텍스트 추출(OCR) 파일 입력: image */
+	ocrIdenti4(input: Record<string, unknown>): Promise<ApickResult>;
+	/** 외국인등록증 텍스트 추출(OCR) 파일 입력: image */
+	ocrIdenti5(input: Record<string, unknown>): Promise<ApickResult>;
+	/** 부동산 실거래가 조회 필수 입력: addr1, addr2, type, year */
+	landRtPrice(input: Record<string, unknown>): Promise<ApickResult>;
+	/** 개인통관고유부호 인증 요청 필수 입력: name, birthday, phone, provider */
+	requestPccc(input: Record<string, unknown>): Promise<ApickResult<DataRequestAcceptedData>>;
+	getPccc(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** 차량 침수차 여부 조회 필수 입력: type, value */
+	getCarFlooding(input: Record<string, unknown>): Promise<ApickResult>;
+	/** 차량 폐차사고처리 여부 조회 필수 입력: type, value */
+	getCarScrap(input: Record<string, unknown>): Promise<ApickResult>;
+	/** 차량 적용부품 조회 필수 입력: model */
+	vehicleParts(input: Record<string, unknown>): Promise<ApickResult>;
+	/** 부품 품번 조회 필수 입력: partNo */
+	vehiclePart(input: Record<string, unknown>): Promise<ApickResult>;
+	/** 차량 부품 적용성 확인 필수 입력: partNo, model */
+	vehiclePartFit(input: Record<string, unknown>): Promise<ApickResult>;
+	/** 이메일 위험도 일괄 검사 필수 입력: emails */
+	emailRiskBatch(input: Record<string, unknown>): Promise<ApickResult>;
+	/** 스팸/광고/범죄 전화번호 조회 필수 입력: number */
+	checkSpamNumber(input: Record<string, unknown>): Promise<ApickResult>;
+	/** 계정 정보 조회 */
+	info(input?: Record<string, unknown>): Promise<ApickResult>;
+	/** 부정당제재 업체 조회 필수 입력: bizno */
+	debarredCompany(input: Record<string, unknown>): Promise<ApickResult>;
+	/** 토지 종합 분석 */
+	landInfo(input?: Record<string, unknown>): Promise<ApickResult>;
+	/** 국세 증명서 원본 확인 필수 입력: cert_no, txpr_no */
+	taxCertVerify(input: Record<string, unknown>): Promise<ApickResult>;
+	/** 전자세금계산서 발급사실 확인 필수 입력: splr_no, dmnr_no, etan, wrt_dt, sum_amt */
+	taxInvoiceThirdPartyCheck(input: Record<string, unknown>): Promise<ApickResult>;
+	/** 상가·오피스텔 기준시가 */
+	stdPriceCommercial(input?: Record<string, unknown>): Promise<ApickResult>;
+	/** 입지 종합 점수 */
+	geoSiteScore(input?: Record<string, unknown>): Promise<ApickResult>;
+	/** 주소록 중복·권역 정비 필수 입력: addresses */
+	geoAddressCleanup(input: Record<string, unknown>): Promise<ApickResult>;
+	/** 건축물대장 등본 발급 접수 필수 입력: address, ledgerSe */
+	requestBuildingRegister(input: Record<string, unknown>): Promise<ApickResult<DataRequestAcceptedData>>;
+	getBuildingRegister(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** 현금영수증 발급 인증 요청 */
+	requestCashReceiptIssue(input: ApprovalRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getCashReceiptIssue(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** 현금영수증 취소 인증 요청 */
+	requestCashReceiptCancel(input: ApprovalRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getCashReceiptCancel(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** 현금영수증 정정 인증 요청 */
+	requestCashReceiptAmend(input: ApprovalRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getCashReceiptAmend(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** 현금영수증 발급내역 조회 인증 요청 */
+	requestCashReceiptList(input: ApprovalRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getCashReceiptList(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** 일용·간이·용역 소득내역 인증 요청 */
+	requestIncomeByPayer(input: ApprovalRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getIncomeByPayer(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** 소득자료 확인 인증 요청 */
+	requestIncomeDataCheck(input: ApprovalRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getIncomeDataCheck(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** 국세 납부·환급·체납조회 인증 요청 */
+	requestTaxPaymentHistory(input: ApprovalRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getTaxPaymentHistory(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** 지방세 납부·환급조회 인증 요청 */
+	requestLocalTaxPayment(input: ApprovalRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getLocalTaxPayment(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** 기납 과태료·범칙금 조회 인증 요청 */
+	requestPolicePenalty(input: ApprovalRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getPolicePenalty(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** 주택담보대출 조회 인증 요청 */
+	requestMortgageLoan(input: ApprovalRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getMortgageLoan(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** 주택자금대출 보증료 미환급금 조회 인증 요청 */
+	requestHousingRefundBalance(input: ApprovalRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getHousingRefundBalance(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** 주택연금 보증잔액 조회 인증 요청 */
+	requestHousingPensionBalance(input: ApprovalRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getHousingPensionBalance(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** 주택금융 대출진행단계 조회 인증 요청 */
+	requestHousingLoanStage(input: ApprovalRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getHousingLoanStage(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** 모기지론 신청결과 조회 인증 요청 */
+	requestMortgageApplication(input: ApprovalRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getMortgageApplication(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** 주정차 과태료 납부 대상 확인 인증 요청 */
+	requestParkingFineTarget(input: ApprovalRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getParkingFineTarget(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** 자격 확인서 진위확인 인증 요청 */
+	requestConfirmVerify(input: ApprovalRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getConfirmVerify(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** 전기요금 납부내역 조회 인증 요청 */
+	requestPowerBill(input: ApprovalRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getPowerBill(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** 병적증명서 발급 인증 요청 */
+	requestMilitaryServiceCert(input: ApprovalRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getMilitaryServiceCert(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** 운전경력증명서 발급 인증 요청 */
+	requestDriverCareerCert(input: ApprovalRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getDriverCareerCert(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** 지방세 납세증명서 발급 인증 요청 */
+	requestLocalTaxClearanceCert(input: ApprovalRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getLocalTaxClearanceCert(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** 건축물대장 초본 발급 접수 필수 입력: address, ledgerSe */
+	requestBuildingRegisterCho(input: Record<string, unknown>): Promise<ApickResult<DataRequestAcceptedData>>;
+	getBuildingRegisterCho(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** 토지(임야)대장 등본 발급 접수 필수 입력: address */
+	requestLandRegister(input: Record<string, unknown>): Promise<ApickResult<DataRequestAcceptedData>>;
+	getLandRegister(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** 국세 신고서 원본 PDF 인증 요청 */
+	requestTaxReturnPdf(input: ApprovalRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getTaxReturnPdf(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** 사업자 매출조회 인증 요청 */
+	requestBusinessSales(input: ApprovalRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getBusinessSales(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** 사업자 매입조회 인증 요청 */
+	requestBusinessPurchase(input: ApprovalRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getBusinessPurchase(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** 전자세금계산서 매출내역 조회 인증 요청 */
+	requestEtaxSalesList(input: ApprovalRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getEtaxSalesList(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** 전자세금계산서 매입내역 조회 인증 요청 */
+	requestEtaxPurchaseList(input: ApprovalRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getEtaxPurchaseList(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** 전자세금계산서 매출 합계표 조회 인증 요청 */
+	requestEtaxSalesSummary(input: ApprovalRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getEtaxSalesSummary(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** 전자세금계산서 매입 합계표 조회 인증 요청 */
+	requestEtaxPurchaseSummary(input: ApprovalRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getEtaxPurchaseSummary(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** 전자세금계산서 매입·매출 통계 조회 인증 요청 */
+	requestEtaxStats(input: ApprovalRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getEtaxStats(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** 전자세금계산서 거래처 목록 조회 인증 요청 */
+	requestEtaxClientList(input: ApprovalRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getEtaxClientList(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** 전자세금계산서 내품목 목록 조회 인증 요청 */
+	requestEtaxItemList(input: ApprovalRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getEtaxItemList(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** 전자세금계산서 발급 인증 요청 */
+	requestEtaxIssue(input: ApprovalRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getEtaxIssue(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** 수정세금계산서 발급 인증 요청 */
+	requestEtaxAmend(input: ApprovalRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getEtaxAmend(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** 전자세금계산서 전송 상태 조회 인증 요청 */
+	requestEtaxStatus(input: ApprovalRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getEtaxStatus(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** 차량 통합이력조회 인증 요청 */
+	requestVehicleHistory(input: ApprovalRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getVehicleHistory(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** 소득 통합조회 인증 요청 */
+	requestIncomeBundle(input: ApprovalRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getIncomeBundle(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** 국세 신고·납부 통합조회 인증 요청 */
+	requestTaxBundle(input: ApprovalRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getTaxBundle(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** 주택금융 통합조회 인증 요청 */
+	requestHousingBundle(input: ApprovalRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getHousingBundle(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** 운전·차량 행정 통합조회 인증 요청 */
+	requestLicenseBundle(input: ApprovalRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getLicenseBundle(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** 부동산종합보고서 접수 필수 입력: bjd_code, bonbun */
+	krasReportJobsCreate(input: Record<string, unknown>): Promise<ApickResult>;
+	/** 부동산종합보고서 결과 조회 필수 입력: job_id */
+	krasReportJobsStatus(input: Record<string, unknown>): Promise<ApickResult>;
+	/** 부동산종합보고서 PDF 다운로드 필수 입력: job_id */
+	krasReportJobsPdf(input: Record<string, unknown>): Promise<ApickResult | ApickBinaryResult>;
+	/** 등기 변동 모니터링 등록 필수 입력: target_type */
+	irosMonitorRegister(input: Record<string, unknown>): Promise<ApickResult>;
+	/** 등기 변동 모니터링 상태 필수 입력: target_id */
+	irosMonitorStatus(input: Record<string, unknown>): Promise<ApickResult>;
+	/** 등기 변동 감지 대상 목록 */
+	irosMonitorChanged(input?: Record<string, unknown>): Promise<ApickResult>;
+	/** 등기 변동 모니터링 목록 */
+	irosMonitorList(input?: Record<string, unknown>): Promise<ApickResult>;
+	/** 사업자 통합 검색 */
+	bizSearch(input?: Record<string, unknown>): Promise<ApickResult>;
+	/** IP로 도메인 조회 필수 입력: ip */
+	reverseIp(input: Record<string, unknown>): Promise<ApickResult>;
+	/** IP 변경 이력 조회 필수 입력: domain */
+	ipHistory(input: Record<string, unknown>): Promise<ApickResult>;
+	/** URL HTML 추출 필수 입력: url */
+	urlHtml(input: Record<string, unknown>): Promise<ApickResult>;
+	/** URL 유사도 비교 필수 입력: url1, url2 */
+	urlSimilarity(input: Record<string, unknown>): Promise<ApickResult>;
+	/** 구글 렌즈 검색(이미지로 검색) 파일 입력: image */
+	googleLensSearch(input: Record<string, unknown>): Promise<ApickResult>;
+	/** 유튜브 계정 정보 조회 필수 입력: user_id */
+	crawlYoutube(input: Record<string, unknown>): Promise<ApickResult>;
+	/** URL을 Markdown·JSON으로 변환 필수 입력: url */
+	urlToMarkdown(input: Record<string, unknown>): Promise<ApickResult>;
+	/** 웹페이지 캡처+텍스트 좌표 필수 입력: url */
+	webCaptureExtract(input: Record<string, unknown>): Promise<ApickResult>;
+	/** 오디오 텍스트 변환(STT) 파일 입력: audio */
+	stt(input: Record<string, unknown>): Promise<ApickResult>;
+	/** 음성 변조 필수 입력: type 파일 입력: media */
+	voiceChange(input: Record<string, unknown>): Promise<ApickResult | ApickBinaryResult>;
+	/** 얼굴 모자이크 처리 파일 입력: image */
+	faceBlur(input: Record<string, unknown>): Promise<ApickResult | ApickBinaryResult>;
+	/** PDF 파일 DOCX 변환 파일 입력: pdf */
+	pdfToDocx(input: Record<string, unknown>): Promise<ApickResult | ApickBinaryResult>;
+	/** PDF 파일 이미지 변환 파일 입력: pdf */
+	pdfToImage(input: Record<string, unknown>): Promise<ApickResult | ApickBinaryResult>;
+	/** PDF 파일 합치기 파일 입력: pdf1, pdf2 */
+	pdfMerge(input: Record<string, unknown>): Promise<ApickResult | ApickBinaryResult>;
+	/** DOCX 파일을 PDF 파일로 변환 파일 입력: docx */
+	docxToPdf(input: Record<string, unknown>): Promise<ApickResult | ApickBinaryResult>;
+	/** base64 이미지 변환 필수 입력: base64 */
+	base64ToImage(input: Record<string, unknown>): Promise<ApickResult | ApickBinaryResult>;
+	/** 비가시성 워터마크 삽입 필수 입력: code 파일 입력: image */
+	setWatermark(input: Record<string, unknown>): Promise<ApickResult | ApickBinaryResult>;
+	/** 비가시성 워터마크 조회 파일 입력: image */
+	getWatermark(input: Record<string, unknown>): Promise<ApickResult>;
+	/** PDF 워터마크 삽입 필수 입력: wm 파일 입력: pdf */
+	drawWatermarkPdf(input: Record<string, unknown>): Promise<ApickResult | ApickBinaryResult>;
+	/** Image 워터마크 삽입 필수 입력: wm 파일 입력: image */
+	drawWatermarkImage(input: Record<string, unknown>): Promise<ApickResult | ApickBinaryResult>;
+	/** 선정적인 컨텐츠(NSFW) 탐지 파일 입력: image */
+	nsfwDetection(input: Record<string, unknown>): Promise<ApickResult>;
+	/** 이미지 유사도 비교 파일 입력: image, compare_image1 */
+	imageSimilarity(input: Record<string, unknown>): Promise<ApickResult>;
+	/** 동영상 MP3 추출 파일 입력: video */
+	videoToMp3(input: Record<string, unknown>): Promise<ApickResult | ApickBinaryResult>;
+	/** 동영상 미리보기 이미지 추출 파일 입력: video */
+	extractVideoThumbnail(input: Record<string, unknown>): Promise<ApickResult | ApickBinaryResult>;
+	/** 워드클라우드 생성 필수 입력: text */
+	wordCloud(input: Record<string, unknown>): Promise<ApickResult | ApickBinaryResult>;
+	/** 이미지 얼굴 인식 파일 입력: image */
+	faceDetection(input: Record<string, unknown>): Promise<ApickResult>;
+	/** eKYC 본인확인 필수 입력: session 파일 입력: document_image, face_video, face_image */
+	kycVerify(input: Record<string, unknown>): Promise<ApickResult>;
+	/** LLM 모델 카탈로그 */
+	llmModels(input?: Record<string, unknown>): Promise<ApickResult>;
+	/** LLM 채팅 필수 입력: model */
+	llmChat(input: Record<string, unknown>): Promise<ApickResult>;
+	/** 이미지 대량 작업 상태 필수 입력: job_id */
+	imageBatchStatus(jobId: string): Promise<ApickResult>;
+	/** 이미지 대량 작업 결과 필수 입력: job_id, index */
+	imageBatchResult(jobId: string, index: number): Promise<ApickResult | ApickBinaryResult>;
+	/** LLM 대화 세션 관리 필수 입력: action */
+	llmSessions(input: Record<string, unknown>): Promise<ApickResult>;
+	/** 한글 표기 정규화 필수 입력: text */
+	textPronunciation(input: Record<string, unknown>): Promise<ApickResult>;
 	/** 건강·연금보험료 체납 확인 인증 요청 */
 	requestNhisPremiumArrearsCheck(input: ApprovalRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
 	getNhisPremiumArrearsCheck(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
@@ -2992,7 +3278,7 @@ export interface SkillRunResult<T = Record<string, unknown>> {
 
 export default ApickClient;
 
-export type VideoModel = 'seedance' | 'veo' | 'kling' | 'wan' | 'minimax' | 'grok' | 'vidu' | 'magi' | 'happywan' | 'happyhorse';
+export type VideoModel = 'seedance' | 'veo' | 'kling' | 'gemini' | 'wan' | 'minimax' | 'grok' | 'vidu' | 'magi' | 'happywan' | 'happyhorse';
 export interface VideoJobOptions {
 	version?: string; tier?: string; mode?: 'text' | 'image' | 'reference'; duration?: number;
 	aspectRatio?: string; resolution?: string; audio?: boolean; negativePrompt?: string;

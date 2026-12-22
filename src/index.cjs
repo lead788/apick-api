@@ -50,7 +50,7 @@ const EFINE_BUNDLE_PRODUCTS = Object.freeze([
 ]);
 const EFINE_BUNDLE_PRODUCT_SET = new Set(EFINE_BUNDLE_PRODUCTS);
 
-const VIDEO_MODELS = Object.freeze(['seedance', 'veo', 'kling', 'wan', 'minimax', 'grok', 'vidu', 'magi', 'happywan', 'happyhorse']);
+const VIDEO_MODELS = Object.freeze(['seedance', 'veo', 'kling', 'gemini', 'wan', 'minimax', 'grok', 'vidu', 'magi', 'happywan', 'happyhorse']);
 
 const SERVICE_DEFINITIONS = Object.freeze({
 	businessDetails: { endpoint: '/rest/biz_detail', timeoutMs: 50_000, output: 'json' },
@@ -495,6 +495,128 @@ const SERVICE_DEFINITIONS = Object.freeze({
 	ipGeoBatch: { endpoint: '/rest/ip_geo_batch', timeoutMs: 65000, output: 'json', json: true },
 	imageQuote: { endpoint: '/rest/image-generation/quote', timeoutMs: 35000, output: 'json', json: true },
 	docStruct: { endpoint: '/rest/doc_struct', timeoutMs: 185000, output: 'json', json: true },
+	transfer1won: { endpoint: '/rest/transfer_1won', timeoutMs: 65000, output: 'json' },
+	accountRealname: { endpoint: '/rest/account_realname', timeoutMs: 65000, output: 'json' },
+	bankCode: { endpoint: '/rest/bank_code', timeoutMs: 35000, output: 'json' },
+	cryptoMarket: { endpoint: '/rest/crypto_market', timeoutMs: 35000, output: 'json' },
+	loanInterestRate: { endpoint: '/rest/loan_interest_rate', timeoutMs: 35000, output: 'json' },
+	intlInterestRate: { endpoint: '/rest/intl_interest_rate', timeoutMs: 35000, output: 'json' },
+	identiCard1: { endpoint: '/rest/identi_card/1', timeoutMs: 55000, output: 'json' },
+	identiCard2: { endpoint: '/rest/identi_card/2', timeoutMs: 55000, output: 'json' },
+	identiCard3: { endpoint: '/rest/identi_card/3', timeoutMs: 55000, output: 'json' },
+	identiCard4: { endpoint: '/rest/identi_card/4', timeoutMs: 55000, output: 'json' },
+	identiCard5: { endpoint: '/rest/identi_card/5', timeoutMs: 55000, output: 'json' },
+	identiCardImage1: { endpoint: '/rest/identi_card_image/1', timeoutMs: 65000, output: 'json' },
+	identiCardImage2: { endpoint: '/rest/identi_card_image/2', timeoutMs: 65000, output: 'json' },
+	identiCardImage3: { endpoint: '/rest/identi_card_image/3', timeoutMs: 65000, output: 'json' },
+	identiCardImage4: { endpoint: '/rest/identi_card_image/4', timeoutMs: 65000, output: 'json' },
+	identiCardImage5: { endpoint: '/rest/identi_card_image/5', timeoutMs: 65000, output: 'json' },
+	nameRrnAuth: { endpoint: '/rest/name_rrn_auth', timeoutMs: 50000, output: 'json' },
+	paymentCardOcr: { endpoint: '/rest/payment_card_ocr', timeoutMs: 45000, output: 'json' },
+	ocrIdenti1: { endpoint: '/rest/ocr_identi1', timeoutMs: 40000, output: 'json' },
+	ocrIdenti2: { endpoint: '/rest/ocr_identi2', timeoutMs: 40000, output: 'json' },
+	ocrIdenti3: { endpoint: '/rest/ocr_identi3', timeoutMs: 40000, output: 'json' },
+	ocrIdenti4: { endpoint: '/rest/ocr_identi4', timeoutMs: 40000, output: 'json' },
+	ocrIdenti5: { endpoint: '/rest/ocr_identi5', timeoutMs: 40000, output: 'json' },
+	landRtPrice: { endpoint: '/rest/land_rt_price', timeoutMs: 80000, output: 'json' },
+	requestPccc: { endpoint: '/rest/req_pccc', timeoutMs: 35000, output: 'json' },
+	getCarFlooding: { endpoint: '/rest/get_car_flooding', timeoutMs: 35000, output: 'json' },
+	getCarScrap: { endpoint: '/rest/get_car_scrap', timeoutMs: 35000, output: 'json' },
+	vehicleParts: { endpoint: '/rest/vehicle_parts', timeoutMs: 35000, output: 'json' },
+	vehiclePart: { endpoint: '/rest/vehicle_part', timeoutMs: 35000, output: 'json' },
+	vehiclePartFit: { endpoint: '/rest/vehicle_part_fit', timeoutMs: 35000, output: 'json' },
+	emailRiskBatch: { endpoint: '/rest/email_risk_batch', timeoutMs: 35000, output: 'json' },
+	checkSpamNumber: { endpoint: '/rest/check_spam_number', timeoutMs: 35000, output: 'json' },
+	info: { endpoint: '/rest/info', timeoutMs: 55000, output: 'json' },
+	debarredCompany: { endpoint: '/rest/debarred_company', timeoutMs: 35000, output: 'json' },
+	landInfo: { endpoint: '/rest/land_info', timeoutMs: 35000, output: 'json' },
+	taxCertVerify: { endpoint: '/rest/tax_cert_verify', timeoutMs: 35000, output: 'json' },
+	taxInvoiceThirdPartyCheck: { endpoint: '/rest/tax_invoice_third_party_check', timeoutMs: 35000, output: 'json' },
+	stdPriceCommercial: { endpoint: '/rest/std_price_commercial', timeoutMs: 35000, output: 'json' },
+	geoSiteScore: { endpoint: '/rest/geo_site_score', timeoutMs: 35000, output: 'json' },
+	geoAddressCleanup: { endpoint: '/rest/geo_address_cleanup', timeoutMs: 35000, output: 'json' },
+	requestBuildingRegister: { endpoint: '/rest/req_building_register', timeoutMs: 35000, output: 'json' },
+	requestCashReceiptIssue: { endpoint: '/rest/req_cash_receipt_issue', timeoutMs: 35000, output: 'json' },
+	requestCashReceiptCancel: { endpoint: '/rest/req_cash_receipt_cancel', timeoutMs: 35000, output: 'json' },
+	requestCashReceiptAmend: { endpoint: '/rest/req_cash_receipt_amend', timeoutMs: 35000, output: 'json' },
+	requestCashReceiptList: { endpoint: '/rest/req_cash_receipt_list', timeoutMs: 35000, output: 'json' },
+	requestIncomeByPayer: { endpoint: '/rest/req_income_by_payer', timeoutMs: 35000, output: 'json' },
+	requestIncomeDataCheck: { endpoint: '/rest/req_income_data_check', timeoutMs: 35000, output: 'json' },
+	requestTaxPaymentHistory: { endpoint: '/rest/req_tax_payment_history', timeoutMs: 35000, output: 'json' },
+	requestLocalTaxPayment: { endpoint: '/rest/req_local_tax_payment', timeoutMs: 35000, output: 'json' },
+	requestPolicePenalty: { endpoint: '/rest/req_police_penalty', timeoutMs: 35000, output: 'json' },
+	requestMortgageLoan: { endpoint: '/rest/req_mortgage_loan', timeoutMs: 35000, output: 'json' },
+	requestHousingRefundBalance: { endpoint: '/rest/req_housing_refund_balance', timeoutMs: 35000, output: 'json' },
+	requestHousingPensionBalance: { endpoint: '/rest/req_housing_pension_balance', timeoutMs: 35000, output: 'json' },
+	requestHousingLoanStage: { endpoint: '/rest/req_housing_loan_stage', timeoutMs: 35000, output: 'json' },
+	requestMortgageApplication: { endpoint: '/rest/req_mortgage_application', timeoutMs: 35000, output: 'json' },
+	requestParkingFineTarget: { endpoint: '/rest/req_parking_fine_target', timeoutMs: 35000, output: 'json' },
+	requestConfirmVerify: { endpoint: '/rest/req_confirm_verify', timeoutMs: 35000, output: 'json' },
+	requestPowerBill: { endpoint: '/rest/req_power_bill', timeoutMs: 35000, output: 'json' },
+	requestMilitaryServiceCert: { endpoint: '/rest/req_military_service_cert', timeoutMs: 35000, output: 'json' },
+	requestDriverCareerCert: { endpoint: '/rest/req_driver_career_cert', timeoutMs: 35000, output: 'json' },
+	requestLocalTaxClearanceCert: { endpoint: '/rest/req_local_tax_clearance_cert', timeoutMs: 35000, output: 'json' },
+	requestBuildingRegisterCho: { endpoint: '/rest/req_building_register_cho', timeoutMs: 35000, output: 'json' },
+	requestLandRegister: { endpoint: '/rest/req_land_register', timeoutMs: 35000, output: 'json' },
+	requestTaxReturnPdf: { endpoint: '/rest/req_tax_return_pdf', timeoutMs: 35000, output: 'json' },
+	requestBusinessSales: { endpoint: '/rest/req_business_sales', timeoutMs: 35000, output: 'json' },
+	requestBusinessPurchase: { endpoint: '/rest/req_business_purchase', timeoutMs: 35000, output: 'json' },
+	requestEtaxSalesList: { endpoint: '/rest/req_etax_sales_list', timeoutMs: 35000, output: 'json' },
+	requestEtaxPurchaseList: { endpoint: '/rest/req_etax_purchase_list', timeoutMs: 35000, output: 'json' },
+	requestEtaxSalesSummary: { endpoint: '/rest/req_etax_sales_summary', timeoutMs: 35000, output: 'json' },
+	requestEtaxPurchaseSummary: { endpoint: '/rest/req_etax_purchase_summary', timeoutMs: 35000, output: 'json' },
+	requestEtaxStats: { endpoint: '/rest/req_etax_stats', timeoutMs: 35000, output: 'json' },
+	requestEtaxClientList: { endpoint: '/rest/req_etax_client_list', timeoutMs: 35000, output: 'json' },
+	requestEtaxItemList: { endpoint: '/rest/req_etax_item_list', timeoutMs: 35000, output: 'json' },
+	requestEtaxIssue: { endpoint: '/rest/req_etax_issue', timeoutMs: 35000, output: 'json' },
+	requestEtaxAmend: { endpoint: '/rest/req_etax_amend', timeoutMs: 35000, output: 'json' },
+	requestEtaxStatus: { endpoint: '/rest/req_etax_status', timeoutMs: 35000, output: 'json' },
+	requestVehicleHistory: { endpoint: '/rest/req_vehicle_history', timeoutMs: 35000, output: 'json' },
+	requestIncomeBundle: { endpoint: '/rest/req_income_bundle', timeoutMs: 35000, output: 'json' },
+	requestTaxBundle: { endpoint: '/rest/req_tax_bundle', timeoutMs: 35000, output: 'json' },
+	requestHousingBundle: { endpoint: '/rest/req_housing_bundle', timeoutMs: 35000, output: 'json' },
+	requestLicenseBundle: { endpoint: '/rest/req_license_bundle', timeoutMs: 35000, output: 'json' },
+	krasReportJobsCreate: { endpoint: '/rest/kras_report_jobs', timeoutMs: 35000, output: 'json' },
+	krasReportJobsStatus: { endpoint: '/rest/kras_report_jobs/status', timeoutMs: 35000, output: 'json' },
+	krasReportJobsPdf: { endpoint: '/rest/kras_report_jobs/pdf', timeoutMs: 35000, output: 'auto', filename: 'kras_report_jobs_pdf' },
+	irosMonitorRegister: { endpoint: '/rest/iros_monitor', timeoutMs: 65000, output: 'json' },
+	irosMonitorStatus: { endpoint: '/rest/iros_monitor/status', timeoutMs: 35000, output: 'json' },
+	irosMonitorChanged: { endpoint: '/rest/iros_monitor/changed', timeoutMs: 35000, output: 'json' },
+	irosMonitorList: { endpoint: '/rest/iros_monitor/list', timeoutMs: 35000, output: 'json' },
+	bizSearch: { endpoint: '/rest/biz_search', timeoutMs: 35000, output: 'json' },
+	reverseIp: { endpoint: '/rest/reverse_ip', timeoutMs: 40000, output: 'json' },
+	ipHistory: { endpoint: '/rest/ip_history', timeoutMs: 40000, output: 'json' },
+	urlHtml: { endpoint: '/rest/url_html', timeoutMs: 80000, output: 'json' },
+	urlSimilarity: { endpoint: '/rest/url_similarity', timeoutMs: 80000, output: 'json' },
+	googleLensSearch: { endpoint: '/rest/google_lens_search', timeoutMs: 40000, output: 'json' },
+	crawlYoutube: { endpoint: '/rest/crawl_youtube', timeoutMs: 50000, output: 'json' },
+	urlToMarkdown: { endpoint: '/rest/url_to_markdown', timeoutMs: 90000, output: 'json' },
+	webCaptureExtract: { endpoint: '/rest/web_capture_extract', timeoutMs: 90000, output: 'json' },
+	stt: { endpoint: '/rest/stt', timeoutMs: 605000, output: 'json' },
+	voiceChange: { endpoint: '/rest/voice_change', timeoutMs: 35000, output: 'auto', filename: 'voice_change' },
+	faceBlur: { endpoint: '/rest/face_blur', timeoutMs: 40000, output: 'auto', filename: 'face_blur' },
+	pdfToDocx: { endpoint: '/rest/pdf_to_docx', timeoutMs: 65000, output: 'auto', filename: 'pdf_to_docx' },
+	pdfToImage: { endpoint: '/rest/pdf_to_image', timeoutMs: 65000, output: 'auto', filename: 'pdf_to_image' },
+	pdfMerge: { endpoint: '/rest/pdf_merge', timeoutMs: 65000, output: 'auto', filename: 'pdf_merge' },
+	docxToPdf: { endpoint: '/rest/docx_to_pdf', timeoutMs: 35000, output: 'auto', filename: 'docx_to_pdf' },
+	base64ToImage: { endpoint: '/rest/base64_to_image', timeoutMs: 35000, output: 'auto', filename: 'base64_to_image' },
+	setWatermark: { endpoint: '/rest/set_watermark', timeoutMs: 35000, output: 'auto', filename: 'set_watermark' },
+	getWatermark: { endpoint: '/rest/get_watermark', timeoutMs: 35000, output: 'json' },
+	drawWatermarkPdf: { endpoint: '/rest/draw_watermark_pdf', timeoutMs: 35000, output: 'auto', filename: 'draw_watermark_pdf' },
+	drawWatermarkImage: { endpoint: '/rest/draw_watermark_image', timeoutMs: 35000, output: 'auto', filename: 'draw_watermark_image' },
+	nsfwDetection: { endpoint: '/rest/nsfw_detection', timeoutMs: 40000, output: 'json' },
+	imageSimilarity: { endpoint: '/rest/image_similarity', timeoutMs: 40000, output: 'json' },
+	videoToMp3: { endpoint: '/rest/video_to_mp3', timeoutMs: 65000, output: 'auto', filename: 'video_to_mp3' },
+	extractVideoThumbnail: { endpoint: '/rest/extract_video_thumbnail', timeoutMs: 65000, output: 'auto', filename: 'extract_video_thumbnail' },
+	wordCloud: { endpoint: '/rest/word_cloud', timeoutMs: 80000, output: 'auto', filename: 'word_cloud' },
+	faceDetection: { endpoint: '/rest/face_detection', timeoutMs: 40000, output: 'json' },
+	kycVerify: { endpoint: '/rest/kyc_verify', timeoutMs: 95000, output: 'json' },
+	llmModels: { endpoint: '/rest/llm/models', timeoutMs: 35000, output: 'json' },
+	llmChat: { endpoint: '/rest/llm/chat', timeoutMs: 620000, output: 'json' },
+	imageBatchStatus: { endpoint: '/rest/image-generation/jobs/:job_id', timeoutMs: 35000, output: 'json', method: 'GET' },
+	imageBatchResult: { endpoint: '/rest/image-generation/jobs/:job_id/images/:index', timeoutMs: 35000, output: 'auto', filename: 'image_batch_result', method: 'GET' },
+	llmSessions: { endpoint: '/rest/llm/sessions/create', timeoutMs: 35000, output: 'json' },
+	textPronunciation: { endpoint: '/rest/llm/text_pronunciation', timeoutMs: 140000, output: 'json' },
 });
 
 const SERVICES = Object.freeze(Object.fromEntries(
@@ -4172,6 +4294,152 @@ for (const name of [
 ]) {
 	ApickClient.prototype[name] = function (input) {
 		return this._call(name, plainParams(input));
+	};
+}
+
+// 파일 입력 값: 로컬 경로·Buffer·Blob. 파일 필드가 아닌 값은 그대로 보낸다.
+async function uploadForm(input, fields, endpoint) {
+	const payload = Object.assign({}, plainParams(input));
+	const uploads = [];
+	for (const field of fields) {
+		let value = input && input[field];
+		if (value === undefined || value === null) continue;
+		delete payload[field];
+		let filename = field;
+		if (typeof value === 'string') {
+			filename = require('node:path').basename(value);
+			value = new Blob([await require('node:fs/promises').readFile(value)]);
+		} else {
+			if (typeof value.name === 'string') filename = value.name;
+			if (!(value instanceof Blob)) value = new Blob([value]);
+		}
+		uploads.push([field, value, filename]);
+	}
+	const form = require('./form.cjs').createForm(payload, endpoint);
+	for (const [field, blob, filename] of uploads) form.append(field, blob, filename);
+	return form;
+}
+
+// 접수·결과 두 단계 상품: [접수, 결과, 결과 경로, 인증 방식(0 없음·1 간편인증·2 간편인증 또는 공동인증서), 결과 조회 키]
+for (const [requestName, getName, getPath, auth, idKey] of [
+	['requestPccc', 'getPccc', '/rest/get_pccc', 0, 'tx_id'],
+	['requestBuildingRegister', 'getBuildingRegister', '/rest/get_building_register', 0, 'transactionId'],
+	['requestCashReceiptIssue', 'getCashReceiptIssue', '/rest/get_cash_receipt_issue', 2, 'transactionId'],
+	['requestCashReceiptCancel', 'getCashReceiptCancel', '/rest/get_cash_receipt_cancel', 2, 'transactionId'],
+	['requestCashReceiptAmend', 'getCashReceiptAmend', '/rest/get_cash_receipt_amend', 2, 'transactionId'],
+	['requestCashReceiptList', 'getCashReceiptList', '/rest/get_cash_receipt_list', 2, 'transactionId'],
+	['requestIncomeByPayer', 'getIncomeByPayer', '/rest/get_income_by_payer', 2, 'transactionId'],
+	['requestIncomeDataCheck', 'getIncomeDataCheck', '/rest/get_income_data_check', 2, 'transactionId'],
+	['requestTaxPaymentHistory', 'getTaxPaymentHistory', '/rest/get_tax_payment_history', 2, 'transactionId'],
+	['requestLocalTaxPayment', 'getLocalTaxPayment', '/rest/get_local_tax_payment', 1, 'transactionId'],
+	['requestPolicePenalty', 'getPolicePenalty', '/rest/get_police_penalty', 1, 'transactionId'],
+	['requestMortgageLoan', 'getMortgageLoan', '/rest/get_mortgage_loan', 1, 'transactionId'],
+	['requestHousingRefundBalance', 'getHousingRefundBalance', '/rest/get_housing_refund_balance', 1, 'transactionId'],
+	['requestHousingPensionBalance', 'getHousingPensionBalance', '/rest/get_housing_pension_balance', 1, 'transactionId'],
+	['requestHousingLoanStage', 'getHousingLoanStage', '/rest/get_housing_loan_stage', 1, 'transactionId'],
+	['requestMortgageApplication', 'getMortgageApplication', '/rest/get_mortgage_application', 1, 'transactionId'],
+	['requestParkingFineTarget', 'getParkingFineTarget', '/rest/get_parking_fine_target', 1, 'transactionId'],
+	['requestConfirmVerify', 'getConfirmVerify', '/rest/get_confirm_verify', 1, 'transactionId'],
+	['requestPowerBill', 'getPowerBill', '/rest/get_power_bill', 1, 'transactionId'],
+	['requestMilitaryServiceCert', 'getMilitaryServiceCert', '/rest/get_military_service_cert', 1, 'transactionId'],
+	['requestDriverCareerCert', 'getDriverCareerCert', '/rest/get_driver_career_cert', 1, 'transactionId'],
+	['requestLocalTaxClearanceCert', 'getLocalTaxClearanceCert', '/rest/get_local_tax_clearance_cert', 1, 'transactionId'],
+	['requestBuildingRegisterCho', 'getBuildingRegisterCho', '/rest/get_building_register_cho', 0, 'transactionId'],
+	['requestLandRegister', 'getLandRegister', '/rest/get_land_register', 0, 'transactionId'],
+	['requestTaxReturnPdf', 'getTaxReturnPdf', '/rest/get_tax_return_pdf', 2, 'transactionId'],
+	['requestBusinessSales', 'getBusinessSales', '/rest/get_business_sales', 2, 'transactionId'],
+	['requestBusinessPurchase', 'getBusinessPurchase', '/rest/get_business_purchase', 2, 'transactionId'],
+	['requestEtaxSalesList', 'getEtaxSalesList', '/rest/get_etax_sales_list', 2, 'transactionId'],
+	['requestEtaxPurchaseList', 'getEtaxPurchaseList', '/rest/get_etax_purchase_list', 2, 'transactionId'],
+	['requestEtaxSalesSummary', 'getEtaxSalesSummary', '/rest/get_etax_sales_summary', 2, 'transactionId'],
+	['requestEtaxPurchaseSummary', 'getEtaxPurchaseSummary', '/rest/get_etax_purchase_summary', 2, 'transactionId'],
+	['requestEtaxStats', 'getEtaxStats', '/rest/get_etax_stats', 2, 'transactionId'],
+	['requestEtaxClientList', 'getEtaxClientList', '/rest/get_etax_client_list', 2, 'transactionId'],
+	['requestEtaxItemList', 'getEtaxItemList', '/rest/get_etax_item_list', 2, 'transactionId'],
+	['requestEtaxIssue', 'getEtaxIssue', '/rest/get_etax_issue', 2, 'transactionId'],
+	['requestEtaxAmend', 'getEtaxAmend', '/rest/get_etax_amend', 2, 'transactionId'],
+	['requestEtaxStatus', 'getEtaxStatus', '/rest/get_etax_status', 2, 'transactionId'],
+	['requestVehicleHistory', 'getVehicleHistory', '/rest/get_vehicle_history', 1, 'transactionId'],
+	['requestIncomeBundle', 'getIncomeBundle', '/rest/get_income_bundle', 2, 'transactionId'],
+	['requestTaxBundle', 'getTaxBundle', '/rest/get_tax_bundle', 2, 'transactionId'],
+	['requestHousingBundle', 'getHousingBundle', '/rest/get_housing_bundle', 1, 'transactionId'],
+	['requestLicenseBundle', 'getLicenseBundle', '/rest/get_license_bundle', 1, 'transactionId']
+]) {
+	ApickClient.prototype[requestName] = function (input) {
+		return this._call(requestName, auth ? approvalInput(input, auth === 2, false) : plainParams(input));
+	};
+	ApickClient.prototype[getName] = function (transactionId) {
+		const id = idKey === 'transactionId' ? normalizeTransactionId(transactionId) : requiredString(idKey, transactionId, 128);
+		return this._call(requestName, { [idKey]: id }, null, { endpoint: getPath });
+	};
+}
+
+for (const name of [
+	'transfer1won', 'accountRealname', 'bankCode', 'cryptoMarket', 'loanInterestRate',
+	'intlInterestRate', 'identiCard1', 'identiCard2', 'identiCard3', 'identiCard4',
+	'identiCard5', 'nameRrnAuth', 'landRtPrice', 'getCarFlooding', 'getCarScrap',
+	'vehicleParts', 'vehiclePart', 'vehiclePartFit', 'emailRiskBatch', 'checkSpamNumber',
+	'info', 'debarredCompany', 'landInfo', 'taxCertVerify', 'taxInvoiceThirdPartyCheck',
+	'stdPriceCommercial', 'geoSiteScore', 'geoAddressCleanup', 'krasReportJobsCreate', 'krasReportJobsStatus',
+	'krasReportJobsPdf', 'irosMonitorRegister', 'irosMonitorStatus', 'irosMonitorChanged', 'irosMonitorList',
+	'bizSearch', 'reverseIp', 'ipHistory', 'urlHtml', 'urlSimilarity',
+	'crawlYoutube', 'urlToMarkdown', 'webCaptureExtract', 'base64ToImage', 'wordCloud',
+	'llmModels', 'llmChat', 'llmSessions', 'textPronunciation'
+]) {
+	ApickClient.prototype[name] = function (input) {
+		return this._call(name, plainParams(input));
+	};
+}
+
+for (const [name, fields] of [
+	['identiCardImage1', ['image']],
+	['identiCardImage2', ['image']],
+	['identiCardImage3', ['image']],
+	['identiCardImage4', ['image']],
+	['identiCardImage5', ['image']],
+	['paymentCardOcr', ['image']],
+	['ocrIdenti1', ['image']],
+	['ocrIdenti2', ['image']],
+	['ocrIdenti3', ['image']],
+	['ocrIdenti4', ['image']],
+	['ocrIdenti5', ['image']],
+	['googleLensSearch', ['image']],
+	['stt', ['audio']],
+	['voiceChange', ['media']],
+	['faceBlur', ['image']],
+	['pdfToDocx', ['pdf']],
+	['pdfToImage', ['pdf']],
+	['pdfMerge', ['pdf1','pdf2']],
+	['docxToPdf', ['docx']],
+	['setWatermark', ['image']],
+	['getWatermark', ['image']],
+	['drawWatermarkPdf', ['pdf']],
+	['drawWatermarkImage', ['image']],
+	['nsfwDetection', ['image']],
+	['imageSimilarity', ['image','compare_image1']],
+	['videoToMp3', ['video']],
+	['extractVideoThumbnail', ['video']],
+	['faceDetection', ['image']],
+	['kycVerify', ['document_image','face_video','face_image']]
+]) {
+	ApickClient.prototype[name] = async function (input) {
+		return this._call(name, null, await uploadForm(input, fields, SERVICE_DEFINITIONS[name].endpoint));
+	};
+}
+
+// 경로에 식별자가 들어가는 조회
+for (const [name, params] of [
+	['imageBatchStatus', ['job_id']],
+	['imageBatchResult', ['job_id','index']]
+]) {
+	ApickClient.prototype[name] = function (...values) {
+		let endpoint = SERVICE_DEFINITIONS[name].endpoint;
+		params.forEach((param, index) => {
+			const value = String(values[index] === undefined ? '' : values[index]);
+			if (!/^[A-Za-z0-9_-]{1,128}$/.test(value)) throw new RangeError(`Invalid ${param}.`);
+			endpoint = endpoint.replace(':' + param, value);
+		});
+		return this._call(name, null, null, { endpoint });
 	};
 }
 

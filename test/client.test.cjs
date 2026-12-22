@@ -58,8 +58,8 @@ test('vehicleCatalog sends brand-only and paging filters and validates limits be
 	assert.equal(requests.length, 3);
 });
 
-test('exports a focused catalog of 432 named services', () => {
-	assert.equal(Object.keys(SERVICES).length, 432);
+test('exports a focused catalog of 554 named services', () => {
+	assert.equal(Object.keys(SERVICES).length, 554);
 	for (const name of Object.keys(SERVICES)) {
 		assert.equal(typeof ApickClient.prototype[name], 'function');
 		assert.match(SERVICES[name].endpoint, /^\/rest\//);

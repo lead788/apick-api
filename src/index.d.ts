@@ -2488,6 +2488,16 @@ export class ApickClient {
 	ipBotLikelihood(input: Record<string, unknown>): Promise<ApickResult>;
 	/** IP 위치·위험 일괄 조회 필수 입력: ips */
 	ipGeoBatch(input: Record<string, unknown>): Promise<ApickResult>;
+	/** 자동차 종합 조회 패키지 필수 입력: car_no */
+	vehicleTotalCheck(input: Record<string, unknown>): Promise<ApickResult>;
+	/** 부동산 통합 조회 패키지 address 또는 pnu 중 하나 */
+	realestateTotalCheck(input: Record<string, unknown>): Promise<ApickResult>;
+	/** IP 위협 이력 조회 필수 입력: ip */
+	threatIpCheck(input: Record<string, unknown>): Promise<ApickResult>;
+	/** 가상자산 지갑 위협 이력 조회 필수 입력: address */
+	threatWalletCheck(input: Record<string, unknown>): Promise<ApickResult>;
+	/** 해외 발신번호 신고 이력 조회 필수 입력: phone */
+	threatPhoneCheck(input: Record<string, unknown>): Promise<ApickResult>;
 	/** 이미지 견적 조회 필수 입력: model */
 	imageQuote(input: Record<string, unknown>): Promise<ApickResult>;
 	/** 문서 정형화 추출 */
@@ -3068,6 +3078,22 @@ export class ApickClient {
 	requestPkgTrafficAccidentCheck(input: ApprovalRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
 	/** 교통사고 처리 패키지 — 인증 뒤 결과 받기. */
 	getPkgTrafficAccidentCheck(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** 헬스케어 조회 패키지 인증 요청. */
+	requestPkgHealthcareCheck(input: ApprovalRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	/** 헬스케어 조회 패키지 결과 */
+	getPkgHealthcareCheck(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** 부가가치세 통합 조회 패키지 인증 요청. 추가 필수 입력: business_no, year */
+	requestPkgVatFilingCheck(input: ApprovalRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	/** 부가가치세 통합 조회 패키지 결과 */
+	getPkgVatFilingCheck(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** 가맹점 매출 정산 패키지 인증 요청. 추가 필수 입력: business_no */
+	requestPkgFranchiseSalesCheck(input: ApprovalRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	/** 가맹점 매출 정산 패키지 결과 */
+	getPkgFranchiseSalesCheck(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** 거래처 검증 서류 패키지 인증 요청. 추가 필수 입력: business_no, year */
+	requestPkgCounterpartyDocsCheck(input: ApprovalRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	/** 거래처 검증 서류 패키지 결과 */
+	getPkgCounterpartyDocsCheck(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
 	/** 등기부등본 AI 권리분석 */
 	registryAiAnalysis(params?: ApickParams, options?: ApickCallOptions): Promise<ApickResult | ApickBinaryResult>;
 	/** 부동산 등기 열람 + AI 권리분석 */

@@ -1,3 +1,9 @@
+## 6.44.0 (2026-12-22)
+
+- 한 번에 조회하는 패키지 6종의 메서드를 추가했습니다: `vehicleTotalCheck`, `realestateTotalCheck`, `requestPkg*Check`·`getPkg*Check`(헬스케어·부가가치세·가맹점 매출·거래처 검증 서류).
+- 위협 이력 조회 메서드를 추가했습니다: `threatIpCheck`, `threatWalletCheck`, `threatPhoneCheck`.
+- Added methods for six one-call packages and three threat-history lookups.
+
 ## 6.43.2 (2026-12-22)
 
 - 요금 안내를 새 요금으로 갱신했습니다: 접수할 때 전액을 한 번에 결제하고, 결과는 1회 무료, 2회부터 회당 20P입니다.

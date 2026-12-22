@@ -119,3 +119,20 @@ test('ftyp files keep their own type', async () => {
 	assert.equal(calls[0].body.get('image').name, 'image.heic');
 	assert.equal(calls[1].body.get('image').type, 'image/x-custom');
 });
+
+test('one-call packages and threat lookups use the documented routes', async () => {
+	const { calls, client } = recorder();
+	const auth = { name: '홍길동', birthDate: '19900101', phone: '01012345678', authProvider: 'kakao', business_no: '1234567890', year: '2025' };
+	for (const [method, key] of [['Healthcare', 'healthcare'], ['VatFiling', 'vat_filing'], ['FranchiseSales', 'franchise_sales'], ['CounterpartyDocs', 'counterparty_docs']]) {
+		await client['requestPkg' + method + 'Check'](auth);
+		assert.equal(calls.at(-1).url, 'https://api.example.test/rest/req_pkg_' + key + '_check');
+		assert.equal(JSON.parse(calls.at(-1).body).business_no, '1234567890');
+		await client['getPkg' + method + 'Check']('d'.repeat(32));
+		assert.equal(calls.at(-1).url, 'https://api.example.test/rest/get_pkg_' + key + '_check');
+	}
+	for (const [method, key, input] of [['vehicleTotalCheck', 'pkg_vehicle_total_check', { car_no: '12가3456' }], ['realestateTotalCheck', 'pkg_realestate_total_check', { address: '서울특별시 중구 세종대로 110' }], ['threatIpCheck', 'threat_ip_check', { ip: '8.8.8.8' }], ['threatWalletCheck', 'threat_wallet_check', { address: '0x0' }], ['threatPhoneCheck', 'threat_phone_check', { phone: '2025550100' }]]) {
+		await client[method](input);
+		assert.equal(calls.at(-1).url, 'https://api.example.test/rest/' + key);
+		assert.deepEqual(JSON.parse(calls.at(-1).body), input);
+	}
+});

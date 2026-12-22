@@ -371,6 +371,15 @@ const SERVICE_DEFINITIONS = Object.freeze({
 	requestPkgBusinessClosureCheck: { endpoint: '/rest/req_pkg_business_closure_check', timeoutMs: 35_000, output: 'json', json: true },
 	requestPkgRentalEligibilityCheck: { endpoint: '/rest/req_pkg_rental_eligibility_check', timeoutMs: 35_000, output: 'json', json: true },
 	requestPkgTrafficAccidentCheck: { endpoint: '/rest/req_pkg_traffic_accident_check', timeoutMs: 35_000, output: 'json', json: true },
+	requestPkgHealthcareCheck: { endpoint: '/rest/req_pkg_healthcare_check', timeoutMs: 35_000, output: 'json', json: true },
+	requestPkgVatFilingCheck: { endpoint: '/rest/req_pkg_vat_filing_check', timeoutMs: 35_000, output: 'json', json: true },
+	requestPkgFranchiseSalesCheck: { endpoint: '/rest/req_pkg_franchise_sales_check', timeoutMs: 35_000, output: 'json', json: true },
+	requestPkgCounterpartyDocsCheck: { endpoint: '/rest/req_pkg_counterparty_docs_check', timeoutMs: 35_000, output: 'json', json: true },
+	vehicleTotalCheck: { endpoint: '/rest/pkg_vehicle_total_check', timeoutMs: 90000, output: 'json', json: true },
+	realestateTotalCheck: { endpoint: '/rest/pkg_realestate_total_check', timeoutMs: 90000, output: 'json', json: true },
+	threatIpCheck: { endpoint: '/rest/threat_ip_check', timeoutMs: 35000, output: 'json', json: true },
+	threatWalletCheck: { endpoint: '/rest/threat_wallet_check', timeoutMs: 35000, output: 'json', json: true },
+	threatPhoneCheck: { endpoint: '/rest/threat_phone_check', timeoutMs: 35000, output: 'json', json: true },
 	registryAiAnalysis: { endpoint: '/rest/registry_ai_analysis', timeoutMs: 145_000, output: 'auto', json: true, filename: 'registry_ai_report.pdf' },
 	registryRealestateAi: { endpoint: '/rest/registry_realestate_ai', timeoutMs: 240_000, output: 'auto', json: true, filename: 'registry_ai_report.pdf' },
 	// 2026-12-16 경매 물건 권리분석 묶음. 요청(접수 202·job_id) → 결과(준비 중 202, 완료 시 과금). 동기 메서드는 서버가 요청·결과를 이어 부르고 최대 9분 기다린다.
@@ -4077,6 +4086,38 @@ class ApickClient {
 		return this._call('requestPkgTrafficAccidentCheck', { transactionId: normalizeTransactionId(transactionId) }, null, { endpoint: '/rest/get_pkg_traffic_accident_check' });
 	}
 
+	requestPkgHealthcareCheck(input) {
+		return this._call('requestPkgHealthcareCheck', approvalInput(input, false, true));
+	}
+
+	getPkgHealthcareCheck(transactionId) {
+		return this._call('requestPkgHealthcareCheck', { transactionId: normalizeTransactionId(transactionId) }, null, { endpoint: '/rest/get_pkg_healthcare_check' });
+	}
+
+	requestPkgVatFilingCheck(input) {
+		return this._call('requestPkgVatFilingCheck', approvalInput(input, false, true));
+	}
+
+	getPkgVatFilingCheck(transactionId) {
+		return this._call('requestPkgVatFilingCheck', { transactionId: normalizeTransactionId(transactionId) }, null, { endpoint: '/rest/get_pkg_vat_filing_check' });
+	}
+
+	requestPkgFranchiseSalesCheck(input) {
+		return this._call('requestPkgFranchiseSalesCheck', approvalInput(input, false, true));
+	}
+
+	getPkgFranchiseSalesCheck(transactionId) {
+		return this._call('requestPkgFranchiseSalesCheck', { transactionId: normalizeTransactionId(transactionId) }, null, { endpoint: '/rest/get_pkg_franchise_sales_check' });
+	}
+
+	requestPkgCounterpartyDocsCheck(input) {
+		return this._call('requestPkgCounterpartyDocsCheck', approvalInput(input, false, true));
+	}
+
+	getPkgCounterpartyDocsCheck(transactionId) {
+		return this._call('requestPkgCounterpartyDocsCheck', { transactionId: normalizeTransactionId(transactionId) }, null, { endpoint: '/rest/get_pkg_counterparty_docs_check' });
+	}
+
 	registryAiAnalysis(params, options) {
 		return this._call('registryAiAnalysis', plainParams(params), null, callOptions(options));
 	}
@@ -4315,7 +4356,8 @@ for (const name of [
 	'ipGeoDetail', 'ipAsn', 'ipIsp', 'ipDomain', 'ipConnectionType',
 	'ipNetwork', 'ipGeoConfidence', 'ipEuCheck', 'ipCompany', 'ipVpnCheck',
 	'ipProxyCheck', 'ipHostingCheck', 'ipTorCheck', 'ipAnonymous', 'ipRiskScore',
-	'ipRegionPolicy', 'ipBotLikelihood', 'ipGeoBatch', 'imageQuote', 'docStruct'
+	'ipRegionPolicy', 'ipBotLikelihood', 'ipGeoBatch', 'imageQuote', 'docStruct',
+	'vehicleTotalCheck', 'realestateTotalCheck', 'threatIpCheck', 'threatWalletCheck', 'threatPhoneCheck'
 ]) {
 	ApickClient.prototype[name] = function (input) {
 		return this._call(name, plainParams(input));

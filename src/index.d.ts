@@ -476,7 +476,7 @@ export interface CourtAuctionFileEntry {
 	readonly url: string;
 }
 
-/** 사진·문서 작업 결과. 준비 중이면 HTTP 202 와 status 'preparing' 입니다. */
+/** 사진·문서 결과. 자료가 오면 status 는 'ready' 입니다. 아직 준비되지 않은 물건은 과금 없이 ApickApiError(serviceCode 'COURT_AUCTION_NOT_PREPARED', retryAfter 초)로 끝납니다. */
 export interface CourtAuctionFileJob {
 	readonly success?: number;
 	readonly job_id: string;

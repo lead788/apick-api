@@ -1,3 +1,10 @@
+## 6.47.1 (2026-12-23)
+
+- 법원 경매 안내를 현재 응답에 맞췄습니다: `courtAuctionPhotos`·`courtAuctionDocs`·`courtAuctionAppraisal` 은 자료를 바로 돌려주고, 아직 준비되지 않은 물건은 과금 없이 `ApickApiError`(`serviceCode` `COURT_AUCTION_NOT_PREPARED`, `retryAfter` 초)로 끝납니다. 예시 코드도 바꿨습니다.
+- 목록 검색 결과가 0건이면 과금되지 않는다는 점과 사진 요금(30P) 표기를 바로잡았습니다.
+- 메서드와 입력값은 바뀌지 않았습니다. 문서·주석만 바뀝니다.
+- Court auction docs now match current responses: files are returned right away, or the call fails with `COURT_AUCTION_NOT_PREPARED` at no charge when they are not ready yet. Corrected the empty-result and photo price notes. Documentation only.
+
 ## 6.47.0 (2026-12-23)
 
 - 법인 등기 접수에 `includeCancelled`·`includeBranches`·`includeManagers`·`overloadFallback`, 부동산 등기 접수에 `includeJointCollateral` 을 추가했습니다. 과다등기로 실패하면 항목을 빼고 다시 접수할 수 있습니다.

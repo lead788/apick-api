@@ -2225,7 +2225,7 @@ class ApickClient {
 	// 법원 경매 목록 검색(호출 1회 40P). 조건은 모두 선택이며 한 번에 최대 100건(pageSize), 매각기일 순이다.
 	// court(이름 앞부분·코드)·kind(토지·건물·차량 또는 용도 이름에 포함된 글자)·sido·sigungu·saleDateFrom·saleDateTo(YYYY-MM-DD)·
 	// minPriceFrom·minPriceTo(최저매각가격, 원)·status('bidding' 기본, 'all' 은 목록에서 사라진 물건 포함)·page(≤200)·pageSize(≤100).
-	// 조건에 맞는 물건이 없으면 total 0 으로 응답하며 정상 조회로 과금된다. 잘못된 조건은 과금 없이 data.error 로 온다.
+	// 조건에 맞는 물건이 없으면 total 0 으로 응답하며 과금되지 않는다. 잘못된 조건은 과금 없이 data.error 로 온다.
 	courtAuctionSearch(options) {
 		const config = options || {};
 		if (typeof config !== 'object' || Array.isArray(config)) throw new TypeError('options must be an object.');
@@ -2271,16 +2271,16 @@ class ApickClient {
 		});
 	}
 
-	// 법원 경매 물건 사진(호출 1회 20P, 전 장 원본). 준비된 물건은 data.photos[] 를 바로 돌려주고, 처음 요청하는 물건은 HTTP 202 와
-	// data.job_id(status 'preparing')를 준다. 같은 요청을 다시 보내거나 courtAuctionJob(jobId)로 준비가 끝날 때까지 확인한 뒤
-	// courtAuctionJobFile(jobId, { seq })로 파일을 내려받는다. 같은 idempotencyKey 는 한 번만 차감된다.
+	// 법원 경매 물건 사진(호출 1회 30P, 전 장 원본). status 'ready' 와 data.photos[] 를 바로 돌려주며
+	// courtAuctionJobFile(jobId, { seq })로 파일을 내려받는다. 아직 준비되지 않은 물건은 과금 없이 HTTP 422 로 끝나고
+	// ApickApiError.serviceCode 가 'COURT_AUCTION_NOT_PREPARED' 다. retryAfter(초) 뒤 같은 요청을 다시 보낸다(문서·감정평가서도 같다). 같은 idempotencyKey 는 한 번만 차감된다.
 	courtAuctionPhotos(options) {
 		return this._call('courtAuctionPhotos', courtAuctionFileInput(options, false));
 	}
 
 	// 법원 경매 문서(호출 1회 120P). docType: 'specification'(매각물건명세서, 이미지로 만든 PDF), 'status_report'(현황조사서, JSON),
-	// 'all'(기본, 둘 다). 기일 임박 때만 공개되며 공개 전이면 과금 없이 data.error_code 'COURT_AUCTION_NOT_PUBLISHED' 와
-	// data.publish_from 이 온다. 감정평가서·배당내역·전입세대는 제공하지 않는다. 접수는 HTTP 202 와 data.job_id 를 줄 수 있다.
+	// 'appraisal'(감정평가서), 'all'(기본, 전부). 기일 임박 때만 공개되며 공개 전이면 과금 없이 data.error_code 'COURT_AUCTION_NOT_PUBLISHED' 와
+	// data.publish_from 이 온다. 배당내역·전입세대는 제공하지 않는다.
 	courtAuctionDocs(options) {
 		return this._call('courtAuctionDocs', courtAuctionFileInput(options, true));
 	}

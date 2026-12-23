@@ -136,3 +136,19 @@ test('one-call packages and threat lookups use the documented routes', async () 
 		assert.deepEqual(JSON.parse(calls.at(-1).body), input);
 	}
 });
+
+test('file conversion methods upload the file field and keep its name', async () => {
+	const { calls, client } = recorder();
+	const file = new File(['x'], '계약서.hwp');
+	for (const [method, path, extra] of [['fileConvert', 'file_convert', { to: 'docx' }], ['hwpToPdf', 'hwp_to_pdf', {}], ['fileToMarkdown', 'file_to_markdown', {}]]) {
+		await client[method]({ file, filename: '계약서.hwp', ...extra });
+		const call = calls.at(-1);
+		assert.equal(call.url, 'https://api.example.test/rest/' + path);
+		assert.equal(call.body.get('file').name, '계약서.hwp');
+		assert.equal(call.body.get('filename'), '계약서.hwp');
+		assert.equal(call.body.get('to'), extra.to || null);
+	}
+	await client.fileConvertFormats();
+	assert.equal(calls.at(-1).url, 'https://api.example.test/rest/file_convert/formats');
+	assert.equal(calls.at(-1).method, 'GET');
+});

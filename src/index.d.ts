@@ -2245,8 +2245,16 @@ export class ApickClient {
 	pdfToImage(input: Record<string, unknown> & { pdf?: ApickFileInput }): Promise<ApickBinaryResult>;
 	/** PDF 파일 합치기 파일 입력: pdf1, pdf2 */
 	pdfMerge(input: Record<string, unknown> & { pdf1?: ApickFileInput; pdf2?: ApickFileInput }): Promise<ApickBinaryResult>;
-	/** DOCX 파일을 PDF 파일로 변환 파일 입력: docx */
+	/** 문서를 PDF 파일로 변환(DOCX·DOC·XLSX·PPTX·HWP 등) 파일 입력: docx */
 	docxToPdf(input: Record<string, unknown> & { docx?: ApickFileInput }): Promise<ApickBinaryResult>;
+	/** 파일 형식 변환 필수 입력: file, to(바꿀 확장자). 내용만 보낼 때는 filename 도 넣는다. 결과가 여러 개면 ZIP */
+	fileConvert(input: { file: ApickFileInput; to: string; filename?: string }): Promise<ApickBinaryResult>;
+	/** 한글(HWP·HWPX) 파일을 PDF로 변환 필수 입력: file */
+	hwpToPdf(input: { file: ApickFileInput; filename?: string }): Promise<ApickBinaryResult>;
+	/** 문서 파일을 Markdown으로 변환 필수 입력: file */
+	fileToMarkdown(input: { file: ApickFileInput; filename?: string }): Promise<ApickResult>;
+	/** 파일 형식 변환이 지원하는 형식 목록(무료) */
+	fileConvertFormats(): Promise<ApickResult>;
 	/** base64 이미지 변환 필수 입력: base64 */
 	base64ToImage(input: Record<string, unknown>): Promise<ApickBinaryResult>;
 	/** 비가시성 워터마크 삽입 필수 입력: code 파일 입력: image */

@@ -428,6 +428,10 @@ const result = await client.getFamilyCertBasic(data.transactionId);
 | `threatIpCheck(input)` | IP 위협 이력 조회(필수 입력: ip) | JSON |
 | `threatWalletCheck(input)` | 가상자산 지갑 위협 이력 조회(필수 입력: address) | JSON |
 | `threatPhoneCheck(input)` | 해외 발신번호 신고 이력 조회(필수 입력: phone) | JSON |
+| `fileConvert({ file, to })` | 파일 형식 변환(한글·워드·엑셀·PPT·이메일·전자책·이미지 등, 필수 입력: file, to) | 파일(여러 개면 ZIP) |
+| `hwpToPdf({ file })` | 한글(HWP·HWPX) 파일을 PDF로 변환 | PDF |
+| `fileToMarkdown({ file })` | 문서 파일을 Markdown으로 변환 | JSON |
+| `fileConvertFormats()` | 지원 형식 목록(무료) | JSON |
 | `registryAiAnalysis(params)` | 등기부등본 AI 권리분석 | JSON 또는 PDF |
 | `registryRealestateAi(params)` | 부동산 등기 열람 + AI 권리분석 | JSON 또는 PDF |
 | `courtAuctionRightsAiRequest(params)` / `courtAuctionRightsAiResult(jobId)` / `courtAuctionRightsAi(params)` | 경매 물건 권리분석(등기 직접 입력) — 요청·결과·동기 | JSON 또는 PDF |
@@ -444,7 +448,7 @@ const result = await client.getFamilyCertBasic(data.transactionId);
 | `commercialZone(params)` | 상권 업종 분석 | JSON |
 | `auctionInsight(params)` | 경매 수익성 분석 | JSON |
 
-## 에이픽이 지원하는 전체 상품 (548개)
+## 에이픽이 지원하는 전체 상품 (551개)
 
 에이픽의 모든 상품은 **같은 인증키 하나**로 쓸 수 있습니다. 상품마다 이용 방법은 세 가지입니다.
 
@@ -500,13 +504,13 @@ const result = await client.getFamilyCertBasic(data.transactionId);
 </details>
 
 <details>
-<summary><b>문서·서식·변환 (64개)</b></summary>
+<summary><b>문서·서식·변환 (67개)</b></summary>
 
 | 분류 | 기능별 패키지 (npm·GitHub) | 패키지 없이 `apick-api`·`apick-mcp`·REST API 로 쓰는 상품 |
 | --- | --- | --- |
 | 진위 확인 | [`korean-id-masking`](https://www.npmjs.com/package/korean-id-masking) — 개인정보 마스킹(주민등록번호), 외국인등록증 개인정보 마스킹, 여권 개인정보 마스킹, 주민등록증 개인정보 마스킹, 운전면허증 개인정보 마스킹 | - |
 | OCR | [`korean-ocr`](https://www.npmjs.com/package/korean-ocr) — 이미지 텍스트 추출(OCR)<br>[`korean-card-ocr`](https://www.npmjs.com/package/korean-card-ocr) — 사업자 서류 판독(OCR), 결제카드 판독(OCR)<br>[`korean-id-ocr`](https://www.npmjs.com/package/korean-id-ocr) — 주민등록증 텍스트 추출(OCR), 운전면허증 텍스트 추출(OCR)<br>[`korean-passport-ocr`](https://www.npmjs.com/package/korean-passport-ocr) — 여권 텍스트 추출(OCR)<br>[`korean-resident-register-ocr`](https://www.npmjs.com/package/korean-resident-register-ocr) — 주민등록등본 텍스트 추출(OCR)<br>[`korean-foreigner-id-ocr`](https://www.npmjs.com/package/korean-foreigner-id-ocr) — 외국인등록증 텍스트 추출(OCR) | - |
-| 파일 변환 | [`korean-face-compare`](https://www.npmjs.com/package/korean-face-compare) — 얼굴 모자이크 처리<br>[`korean-pdf-tools`](https://www.npmjs.com/package/korean-pdf-tools) — PDF 파일 DOCX 변환, PDF 파일 이미지 변환, PDF 파일 합치기, HTML PDF 변환, DOCX 파일을 PDF 파일로 변환<br>[`korean-excel-converter`](https://www.npmjs.com/package/korean-excel-converter) — JSON 데이터 EXCEL 파일 변환, base64 이미지 변환 | - |
+| 파일 변환 | [`korean-face-compare`](https://www.npmjs.com/package/korean-face-compare) — 얼굴 모자이크 처리<br>[`korean-pdf-tools`](https://www.npmjs.com/package/korean-pdf-tools) — PDF 파일 DOCX 변환, PDF 파일 이미지 변환, PDF 파일 합치기, HTML PDF 변환, DOCX 파일을 PDF 파일로 변환<br>[`korean-excel-converter`](https://www.npmjs.com/package/korean-excel-converter) — JSON 데이터 EXCEL 파일 변환, base64 이미지 변환 | 파일 형식 변환 · 한글(HWP) 파일을 PDF로 변환 · 파일을 Markdown으로 변환 |
 | 파일 추출 | [`korean-image-moderation`](https://www.npmjs.com/package/korean-image-moderation) — 선정적인 컨텐츠(NSFW) 탐지, 이미지 유사도 비교<br>[`korean-video-tools`](https://www.npmjs.com/package/korean-video-tools) — 동영상 MP3 추출, 동영상 미리보기 이미지 추출, 워드클라우드 생성 | - |
 | 워터마크 | [`korean-watermark`](https://www.npmjs.com/package/korean-watermark) — 비가시성 워터마크 삽입, 비가시성 워터마크 조회, PDF 워터마크 삽입, Image 워터마크 삽입 | - |
 | 물체 인식 AI | [`korean-face-compare`](https://www.npmjs.com/package/korean-face-compare) — 이미지 얼굴 인식, 얼굴 유사도 비교<br>[`korean-ekyc`](https://www.npmjs.com/package/korean-ekyc) — eKYC 본인확인 | eKYC 촬영 세션 · eKYC 촬영 서명 |

@@ -607,7 +607,11 @@ const SERVICE_DEFINITIONS = Object.freeze({
 	pdfToDocx: { endpoint: '/rest/pdf_to_docx', timeoutMs: 65000, output: 'auto', filename: 'pdf_to_docx' },
 	pdfToImage: { endpoint: '/rest/pdf_to_image', timeoutMs: 65000, output: 'auto', filename: 'pdf_to_image' },
 	pdfMerge: { endpoint: '/rest/pdf_merge', timeoutMs: 65000, output: 'auto', filename: 'pdf_merge' },
-	docxToPdf: { endpoint: '/rest/docx_to_pdf', timeoutMs: 35000, output: 'auto', filename: 'docx_to_pdf' },
+	docxToPdf: { endpoint: '/rest/docx_to_pdf', timeoutMs: 125000, output: 'auto', filename: 'docx_to_pdf' },
+	fileConvert: { endpoint: '/rest/file_convert', timeoutMs: 125000, output: 'auto', filename: 'file_convert' },
+	hwpToPdf: { endpoint: '/rest/hwp_to_pdf', timeoutMs: 125000, output: 'auto', filename: 'hwp_to_pdf' },
+	fileToMarkdown: { endpoint: '/rest/file_to_markdown', timeoutMs: 125000, output: 'json' },
+	fileConvertFormats: { endpoint: '/rest/file_convert/formats', timeoutMs: 35000, output: 'json', method: 'GET' },
 	base64ToImage: { endpoint: '/rest/base64_to_image', timeoutMs: 35000, output: 'auto', filename: 'base64_to_image' },
 	setWatermark: { endpoint: '/rest/set_watermark', timeoutMs: 35000, output: 'auto', filename: 'set_watermark' },
 	getWatermark: { endpoint: '/rest/get_watermark', timeoutMs: 35000, output: 'json' },
@@ -4533,6 +4537,9 @@ for (const [name, fields] of [
 	['pdfToImage', ['pdf']],
 	['pdfMerge', ['pdf1','pdf2']],
 	['docxToPdf', ['docx']],
+	['fileConvert', ['file']],
+	['hwpToPdf', ['file']],
+	['fileToMarkdown', ['file']],
 	['setWatermark', ['image']],
 	['getWatermark', ['image']],
 	['drawWatermarkPdf', ['pdf']],
@@ -4551,6 +4558,7 @@ for (const [name, fields] of [
 
 // 경로에 식별자가 들어가는 조회
 for (const [name, params] of [
+	['fileConvertFormats', []],
 	['imageBatchStatus', ['job_id']],
 	['imageBatchResult', ['job_id','index']]
 ]) {

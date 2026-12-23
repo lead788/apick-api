@@ -1,3 +1,9 @@
+## 6.45.0 (2026-12-23)
+
+- 파일 변환 메서드를 추가했습니다: `fileConvert`(한글·워드·엑셀·PPT·이메일·전자책·이미지 등), `hwpToPdf`, `fileToMarkdown`, 무료 형식 조회 `fileConvertFormats`.
+- `docxToPdf` 가 DOC·XLSX·PPTX·HWP·HWPX 등도 받습니다. 큰 문서를 기다리도록 제한 시간을 125초로 늘렸습니다.
+- Added `fileConvert`, `hwpToPdf`, `fileToMarkdown` and the free `fileConvertFormats` lookup. `docxToPdf` now accepts more document formats.
+
 ## 6.44.0 (2026-12-22)
 
 - 한 번에 조회하는 패키지 6종의 메서드를 추가했습니다: `vehicleTotalCheck`, `realestateTotalCheck`, `requestPkg*Check`·`getPkg*Check`(헬스케어·부가가치세·가맹점 매출·거래처 검증 서류).

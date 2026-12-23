@@ -1,3 +1,9 @@
+## 6.46.0 (2026-12-23)
+
+- 워터마크 제거 메서드 3개를 추가했습니다: `removeWatermarkImage`, `removeWatermarkPdf`, `removeWatermarkVideo`. 직접 만들었거나 편집 권한이 있는 파일에만 쓰고, 확인한 뒤 `rights_confirmed: '1'` 을 보냅니다.
+- 부동산 메서드를 추가했습니다: `buildingStdValue`(건축물 시가표준액), `houseMarketValue`(주택 시가인정액), `requestCadastralMap`·`getCadastralMap`(지적도 등본), `requestForestMap`·`getForestMap`(임야도 등본).
+- Added watermark removal, building standard value, recognized house market value, and cadastral/forest map issuance methods.
+
 ## 6.45.0 (2026-12-23)
 
 - 파일 변환 메서드를 추가했습니다: `fileConvert`(한글·워드·엑셀·PPT·이메일·전자책·이미지 등), `hwpToPdf`, `fileToMarkdown`, 무료 형식 조회 `fileConvertFormats`.

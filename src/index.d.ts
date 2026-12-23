@@ -2074,6 +2074,10 @@ export class ApickClient {
 	taxInvoiceThirdPartyCheck(input: Record<string, unknown>): Promise<ApickResult>;
 	/** 상가·오피스텔 기준시가 */
 	stdPriceCommercial(input?: Record<string, unknown>): Promise<ApickResult>;
+	/** 건축물 시가표준액 조회. address 또는 pnu(19자리) 중 하나 필수 */
+	buildingStdValue(input: { address?: string; pnu?: string; dong?: string; ho?: string; year?: number | string; land_area?: number }): Promise<ApickResult>;
+	/** 주택 시가인정액 조회. base_date(YYYY-MM-DD)와 address 또는 pnu 필수 */
+	houseMarketValue(input: { base_date: string; address?: string; pnu?: string; dong?: string; ho?: string; area_within_5pct?: string; price_within_5pct?: string; outside_period?: string }): Promise<ApickResult>;
 	/** 입지 종합 점수 */
 	geoSiteScore(input?: Record<string, unknown>): Promise<ApickResult>;
 	/** 주소록 중복·권역 정비 필수 입력: addresses */
@@ -2147,6 +2151,12 @@ export class ApickClient {
 	/** 토지(임야)대장 등본 발급 접수 필수 입력: address */
 	requestLandRegister(input: Record<string, unknown>): Promise<ApickResult<DataRequestAcceptedData>>;
 	getLandRegister(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** 지적도 등본 발급 접수. address 또는 pnu(19자리) 중 하나 필수 */
+	requestCadastralMap(input: { address?: string; pnu?: string; bungi?: string; san?: '0' | '1'; ledger?: '토지' | '임야'; scale?: string; zipcode?: string; admdstCd?: string; lctnCd?: string }): Promise<ApickResult<DataRequestAcceptedData>>;
+	getCadastralMap(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** 임야도 등본 발급 접수. address 또는 pnu(19자리) 중 하나 필수 */
+	requestForestMap(input: { address?: string; pnu?: string; bungi?: string; san?: '0' | '1'; ledger?: '토지' | '임야'; scale?: string; zipcode?: string; admdstCd?: string; lctnCd?: string }): Promise<ApickResult<DataRequestAcceptedData>>;
+	getForestMap(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
 	/** 국세 신고서 원본 PDF 인증 요청 */
 	requestTaxReturnPdf(input: ApprovalRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
 	getTaxReturnPdf(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
@@ -2265,6 +2275,12 @@ export class ApickClient {
 	drawWatermarkPdf(input: Record<string, unknown> & { pdf?: ApickFileInput }): Promise<ApickBinaryResult>;
 	/** Image 워터마크 삽입 필수 입력: wm 파일 입력: image */
 	drawWatermarkImage(input: Record<string, unknown> & { image?: ApickFileInput }): Promise<ApickBinaryResult>;
+	/** 이미지 워터마크 제거. 편집 권한이 있는 파일만, 확인했으면 rights_confirmed 를 '1' 로 보낸다 */
+	removeWatermarkImage(input: { image: ApickFileInput; rights_confirmed: '1'; mode?: 'region' | 'box' | 'mask' | 'logo' | 'document'; regions?: string; sensitivity?: number; logo?: ApickFileInput; mask?: ApickFileInput }): Promise<ApickBinaryResult>;
+	/** PDF 배경 글자·도장 워터마크 제거. 편집 권한이 있는 파일만 */
+	removeWatermarkPdf(input: { pdf: ApickFileInput; rights_confirmed: '1'; text?: string; scan?: '0' | '1' }): Promise<ApickBinaryResult>;
+	/** 동영상의 고정 워터마크 제거(2분, 1920×1080 이하). 편집 권한이 있는 파일만 */
+	removeWatermarkVideo(input: { video: ApickFileInput; rights_confirmed: '1'; regions: string; mode?: 'region' | 'box' }): Promise<ApickBinaryResult>;
 	/** 선정적인 컨텐츠(NSFW) 탐지 파일 입력: image */
 	nsfwDetection(input: Record<string, unknown> & { image?: ApickFileInput }): Promise<ApickResult>;
 	/** 이미지 유사도 비교 파일 입력: image, compare_image1 */

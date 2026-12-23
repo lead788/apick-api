@@ -152,3 +152,35 @@ test('file conversion methods upload the file field and keep its name', async ()
 	assert.equal(calls.at(-1).url, 'https://api.example.test/rest/file_convert/formats');
 	assert.equal(calls.at(-1).method, 'GET');
 });
+
+test('watermark removal uploads files and sends the rights confirmation', async () => {
+	const { calls, client } = recorder();
+	const file = (name) => new File(['x'], name);
+	await client.removeWatermarkImage({ image: file('a.png'), logo: file('logo.png'), mode: 'logo', rights_confirmed: '1' });
+	assert.equal(calls.at(-1).url, 'https://api.example.test/rest/remove_watermark_image');
+	assert.equal(calls.at(-1).body.get('image').name, 'a.png');
+	assert.equal(calls.at(-1).body.get('logo').name, 'logo.png');
+	assert.equal(calls.at(-1).body.get('mask'), null);
+	assert.equal(calls.at(-1).body.get('rights_confirmed'), '1');
+	await client.removeWatermarkPdf({ pdf: file('a.pdf'), text: '초안', rights_confirmed: '1' });
+	assert.equal(calls.at(-1).url, 'https://api.example.test/rest/remove_watermark_pdf');
+	assert.equal(calls.at(-1).body.get('text'), '초안');
+	await client.removeWatermarkVideo({ video: file('a.mp4'), regions: '10,10,100,40', rights_confirmed: '1' });
+	assert.equal(calls.at(-1).url, 'https://api.example.test/rest/remove_watermark_video');
+	assert.equal(calls.at(-1).body.get('regions'), '10,10,100,40');
+});
+
+test('property value lookups and map issuance call their own endpoints', async () => {
+	const { calls, client } = recorder();
+	const address = '서울특별시 가상구 가상로 1';
+	for (const [method, path, input] of [['buildingStdValue', 'building_std_value', { address, ho: '101' }], ['houseMarketValue', 'house_market_value', { address, base_date: '2026-12-01' }], ['requestCadastralMap', 'req_cadastral_map', { address }], ['requestForestMap', 'req_forest_map', { address }]]) {
+		await client[method](input);
+		assert.equal(calls.at(-1).url, 'https://api.example.test/rest/' + path);
+		assert.deepEqual(Object.fromEntries(calls.at(-1).body), input);
+	}
+	await client.getCadastralMap('a'.repeat(32));
+	assert.equal(calls.at(-1).url, 'https://api.example.test/rest/get_cadastral_map');
+	await client.getForestMap('b'.repeat(32));
+	assert.equal(calls.at(-1).url, 'https://api.example.test/rest/get_forest_map');
+	assert.equal(calls.at(-1).body.get('transactionId'), 'b'.repeat(32));
+});

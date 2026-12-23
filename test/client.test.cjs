@@ -1679,3 +1679,23 @@ test('sale registry bundle sends the issued registry job and seller name', async
 	assert.throws(() => client.saleRegistryCheck('', '홍길동'), /jobId/);
 	assert.equal(requests.length, 1);
 });
+
+test('과다등기를 피하려고 뺀 항목을 보내고, 실패 응답의 옵션·환급 여부를 오류에 담는다', async () => {
+	const bodies = [];
+	const client = new ApickClient({ apiKey: 'test-key', baseUrl: 'https://api.example.test', fetch: async (url, options) => {
+		bodies.push(registryBody(options));
+		return jsonResponse({
+			data: { error: '과다등기', code: 'REGISTRY_OVERLOADED', retry_options: ['include_cancelled', 'include_branches'], refund_policy: 'not_refundable_after_payment' },
+			api: { success: false, cost: 0 }
+		}, { status: 422 });
+	} });
+	const failed = (error) => error instanceof ApickApiError && error.serviceCode === 'REGISTRY_OVERLOADED'
+		&& error.retryOptions.join() === 'include_cancelled,include_branches'
+		&& error.refundPolicy === 'not_refundable_after_payment' && error.toJSON().retryOptions.length === 2;
+	await assert.rejects(client.submitRegistryCorporateJob({ corpRegNo: '1101110000001', includeCancelled: false, includeBranches: false, includeManagers: false, overloadFallback: true }), failed);
+	await assert.rejects(client.submitRegistryRealestateJob({ pin: '11461996012345', includeJointCollateral: false }), failed);
+	assert.deepEqual(bodies, [
+		{ corp_reg_no: '1101110000001', include_cancelled: 'false', include_branches: 'false', include_managers: 'false', overload_fallback: 'true' },
+		{ pin: '11461996012345', 'extras[joint_collateral]': 'false' }
+	]);
+});

@@ -1273,6 +1273,17 @@ function retryAfterOf(response) {
 	return Number.isFinite(value) && value > 0 ? value : undefined;
 }
 
+// 과다등기(422 REGISTRY_OVERLOADED) 응답에 실린, false 로 보내 뺄 수 있는 옵션 이름. 없으면 undefined.
+function retryOptionsOf(body) {
+	const data = body && body.data && typeof body.data === 'object' ? body.data : null;
+	return data && Array.isArray(data.retry_options) ? Object.freeze(data.retry_options.slice()) : undefined;
+}
+
+function refundPolicyOf(body) {
+	const data = body && body.data && typeof body.data === 'object' ? body.data : null;
+	return data && typeof data.refund_policy === 'string' ? data.refund_policy : undefined;
+}
+
 // 등기 접수·결과 조회의 JSON 응답. 실패(422·410 등)는 작업 번호·환급 결과를 담은 ApickApiError 로 던진다.
 // 대기 중(202)과 접수 완료는 status 'waiting', 완료된 작업(재접수·format json 결과)은 'completed' 다.
 function registryJsonResult(response, body, bodyFailed, failureMessage, definition) {
@@ -1288,6 +1299,8 @@ function registryJsonResult(response, body, bodyFailed, failureMessage, definiti
 			refunded,
 			refundWindowHours: data.refund_window_hours === undefined ? undefined : Number(data.refund_window_hours) || 0,
 			maintenance: maintenanceOf(body),
+			retryOptions: retryOptionsOf(body),
+			refundPolicy: refundPolicyOf(body),
 			retryAfter: retryAfterOf(response)
 		});
 	}
@@ -1319,6 +1332,11 @@ function waitDelay(ms, signal) {
 	});
 }
 
+// 켜고 끄는 선택 항목. 생략하면 보내지 않아 서버 기본값을 따른다.
+function optionalFlag(value) {
+	return value === undefined ? undefined : String(Boolean(value));
+}
+
 function registryRealestatePayload(options) {
 	const config = options || {};
 	if (!config.query && !config.pin) throw new TypeError('query or pin is required.');
@@ -1328,8 +1346,9 @@ function registryRealestatePayload(options) {
 		index: optionalRangeInteger('index', config.index, 1, 100),
 		usage: config.usage,
 		record_scope: config.recordScope,
-		include_cancelled: config.includeCancelled === undefined ? undefined : String(Boolean(config.includeCancelled)),
-		publish_resident_no: config.publishResidentNo === undefined ? undefined : String(Boolean(config.publishResidentNo)),
+		include_cancelled: optionalFlag(config.includeCancelled),
+		extras: config.includeJointCollateral === undefined ? undefined : { joint_collateral: optionalFlag(config.includeJointCollateral) },
+		publish_resident_no: optionalFlag(config.publishResidentNo),
 		idempotency_key: config.idempotencyKey === undefined ? undefined : requiredString('idempotencyKey', config.idempotencyKey, 128)
 	});
 }
@@ -1343,6 +1362,10 @@ function registryCorporatePayload(options) {
 	const config = options || {};
 	return Object.assign(registryCorporateTarget(config), compact({
 		usage: config.usage,
+		include_cancelled: optionalFlag(config.includeCancelled),
+		include_branches: optionalFlag(config.includeBranches),
+		include_managers: optionalFlag(config.includeManagers),
+		overload_fallback: optionalFlag(config.overloadFallback),
 		idempotency_key: config.idempotencyKey === undefined ? undefined : requiredString('idempotencyKey', config.idempotencyKey, 128)
 	}));
 }
@@ -1464,6 +1487,9 @@ class ApickApiError extends Error {
 		if (options && options.refundWindowHours !== undefined) this.refundWindowHours = options.refundWindowHours;
 		// 등기 점검(REGISTRY_MAINTENANCE): 점검 시간 { window, startAt, endAt } 과 다시 시도할 때까지의 초(Retry-After).
 		if (options && options.maintenance) this.maintenance = options.maintenance;
+		// 과다등기(REGISTRY_OVERLOADED): 빼고 다시 접수할 수 있는 옵션. refundPolicy 는 실패한 등기의 환급 여부.
+		if (options && options.retryOptions !== undefined) this.retryOptions = options.retryOptions;
+		if (options && options.refundPolicy !== undefined) this.refundPolicy = options.refundPolicy;
 		if (options && options.retryAfter !== undefined) this.retryAfter = options.retryAfter;
 	}
 
@@ -1478,6 +1504,8 @@ class ApickApiError extends Error {
 		if (this.jobId !== undefined) json.jobId = this.jobId;
 		if (this.refunded !== undefined) json.refunded = this.refunded;
 		if (this.maintenance !== undefined) json.maintenance = this.maintenance;
+		if (this.retryOptions !== undefined) json.retryOptions = this.retryOptions;
+		if (this.refundPolicy !== undefined) json.refundPolicy = this.refundPolicy;
 		if (this.retryAfter !== undefined) json.retryAfter = this.retryAfter;
 		return json;
 	}
@@ -1690,6 +1718,8 @@ class ApickClient {
 				code: response.status === 401 ? 'APICK_AUTH_ERROR' : 'APICK_API_ERROR',
 				serviceCode: extractServiceCode(body),
 				maintenance: maintenanceOf(body),
+				retryOptions: retryOptionsOf(body),
+				refundPolicy: refundPolicyOf(body),
 				retryAfter: retryAfterOf(response)
 			});
 		}

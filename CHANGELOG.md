@@ -1,3 +1,10 @@
+## 6.47.0 (2026-12-23)
+
+- 법인 등기 접수에 `includeCancelled`·`includeBranches`·`includeManagers`·`overloadFallback`, 부동산 등기 접수에 `includeJointCollateral` 을 추가했습니다. 과다등기로 실패하면 항목을 빼고 다시 접수할 수 있습니다.
+- 법인 등기 접수에서 `includeCancelled` 를 줘도 전송되지 않던 문제를 고쳤습니다.
+- `ApickApiError` 에 `retryOptions`(뺄 수 있는 옵션)와 `refundPolicy`(환급 여부)를 추가했습니다.
+- Added options to leave out items from oversized registries, fixed `includeCancelled` being ignored for corporate jobs, and exposed `retryOptions` and `refundPolicy` on `ApickApiError`.
+
 ## 6.46.0 (2026-12-23)
 
 - 워터마크 제거 메서드 3개를 추가했습니다: `removeWatermarkImage`, `removeWatermarkPdf`, `removeWatermarkVideo`. 직접 만들었거나 편집 권한이 있는 파일에만 쓰고, 확인한 뒤 `rights_confirmed: '1'` 을 보냅니다.

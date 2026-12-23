@@ -297,3 +297,7 @@ client.formFields('hr_employment_certificate').then(r => { const ok: boolean = r
 // @ts-expect-error status 는 '서비스' | '준비중' 이다.
 const badStatus: FormStatus = '중단';
 void badStatus;
+const registryReduced = client.submitRegistryCorporateJob({ bizNo: '1234567890', includeCancelled: false, includeBranches: false, includeManagers: false, overloadFallback: false });
+const registryNoLots = client.submitRegistryRealestateJob({ pin: '11461996012345', includeJointCollateral: false });
+void registryReduced;
+void registryNoLots;

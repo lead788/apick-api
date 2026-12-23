@@ -818,7 +818,10 @@ export interface RegistryRealestateJobOptions {
 	readonly index?: number;
 	readonly usage?: 'view' | 'issue' | 'transfer-gov24' | 'transfer-court';
 	readonly recordScope?: 'all' | 'part';
+	/** 말소사항 포함 여부, 기본 true. false 면 현재 유효사항만 */
 	readonly includeCancelled?: boolean;
+	/** 공동담보목록 포함 여부, 기본 true. false 면 목록이 온라인 발급 한도를 넘을 때만 빼고 발급한다 */
+	readonly includeJointCollateral?: boolean;
 	readonly publishResidentNo?: boolean;
 	/** 같은 접수를 다시 보낼 때 중복 접수·과금을 막는 키 */
 	readonly idempotencyKey?: string;
@@ -826,6 +829,14 @@ export interface RegistryRealestateJobOptions {
 
 export type RegistryCorporateJobOptions = RegistryCorporateTarget & {
 	readonly usage?: 'view' | 'issue';
+	/** 말소사항 포함 여부, 기본 true. false 면 현재 유효사항만 */
+	readonly includeCancelled?: boolean;
+	/** 지점/분사무소 포함 여부, 기본 true. 과다등기면 false 로 빼고 다시 접수한다 */
+	readonly includeBranches?: boolean;
+	/** 지배인/대리인 포함 여부, 기본 true. 과다등기면 false 로 빼고 다시 접수한다 */
+	readonly includeManagers?: boolean;
+	/** 지점/분사무소·지배인/대리인 중 하나만 선택할 수 있는 법인의 처리. 기본은 실패, true 면 가능한 항목만 남겨 발급한다 */
+	readonly overloadFallback?: boolean;
 	/** 같은 접수를 다시 보낼 때 중복 접수·과금을 막는 키 */
 	readonly idempotencyKey?: string;
 };
@@ -1821,6 +1832,10 @@ export class ApickApiError extends Error {
 	readonly refundWindowHours?: number;
 	/** 등기 점검(serviceCode REGISTRY_MAINTENANCE): 점검 시간. window 예: '11월 19일(목) 21:00 ~ 11월 20일(금) 06:00', startAt·endAt 은 ISO 시각 */
 	readonly maintenance?: { readonly window: string; readonly startAt: string | null; readonly endAt: string | null };
+	/** 과다등기(serviceCode REGISTRY_OVERLOADED): false 로 보내 항목을 뺄 수 있는 옵션의 API 이름. 예: ['include_cancelled', 'include_branches', 'include_managers'] */
+	readonly retryOptions?: readonly string[];
+	/** 등기 발급 실패의 환급 여부. 예: 'refunded', 'not_refundable_after_payment' */
+	readonly refundPolicy?: string;
 	/** 다시 시도하기까지 기다릴 초(Retry-After). 등기 점검이면 점검 종료까지 남은 초 */
 	readonly retryAfter?: number;
 	toJSON(): {
@@ -1832,6 +1847,8 @@ export class ApickApiError extends Error {
 		jobId?: string;
 		refunded?: number;
 		maintenance?: { window: string; startAt: string | null; endAt: string | null };
+		retryOptions?: readonly string[];
+		refundPolicy?: string;
 		retryAfter?: number;
 	};
 }

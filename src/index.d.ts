@@ -2669,6 +2669,8 @@ export class ApickClient {
 	courtAuctionAppraisalStatus(jobId: string): Promise<ApickResult<CourtAuctionFileJob>>;
 	courtAuctionJob(jobId: string): Promise<ApickResult<CourtAuctionFileJob>>;
 	courtAuctionJobFile(jobId: string, options?: CourtAuctionFileDownloadOptions): Promise<ApickBinaryResult>;
+	/** 등기부등본 PDF 분석 필수 입력: pdf. type 을 생략하면 문서 내용으로 부동산·법인을 판별한다 */
+	registryPdfParse(input: { pdf: ApickFileInput; type?: 'realestate' | 'corporate' }): Promise<ApickResult>;
 	registryDocVerify(issueNo: string, options?: { readonly kind?: 'realestate' | 'corporate' | 'movable' }): Promise<ApickResult<RegistryDocVerify>>;
 	bidNotice(options: BidQueryOptions): Promise<ApickResult<BidNotice>>;
 	bidAward(options: BidQueryOptions): Promise<ApickResult<BidAward>>;

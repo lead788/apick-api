@@ -184,3 +184,14 @@ test('property value lookups and map issuance call their own endpoints', async (
 	assert.equal(calls.at(-1).url, 'https://api.example.test/rest/get_forest_map');
 	assert.equal(calls.at(-1).body.get('transactionId'), 'b'.repeat(32));
 });
+
+test('registry PDF analysis uploads the pdf field with an optional type', async () => {
+	const { calls, client } = recorder();
+	const pdf = new File(['x'], '등기부등본.pdf');
+	await client.registryPdfParse({ pdf, type: 'corporate' });
+	assert.equal(calls.at(-1).url, 'https://api.example.test/rest/registry_pdf_parse');
+	assert.equal(calls.at(-1).body.get('pdf').name, '등기부등본.pdf');
+	assert.equal(calls.at(-1).body.get('type'), 'corporate');
+	await client.registryPdfParse({ pdf });
+	assert.equal(calls.at(-1).body.get('type'), null);
+});

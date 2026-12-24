@@ -1,3 +1,8 @@
+## 6.48.0 (2026-12-24)
+
+- 등기부등본 PDF 분석 `registryPdfParse({ pdf, type })` 를 추가했습니다. 부동산·법인 등기부등본 PDF의 기재 사항을 항목별 JSON으로 돌려줍니다. 스캔본은 지원하지 않으며 실패는 과금하지 않습니다.
+- Added `registryPdfParse({ pdf, type })`: turns a Korean real estate or corporate registry certificate PDF into structured JSON. Scanned PDFs are not supported and failed calls are not charged.
+
 ## 6.47.1 (2026-12-23)
 
 - 법원 경매 안내를 현재 응답에 맞췄습니다: `courtAuctionPhotos`·`courtAuctionDocs`·`courtAuctionAppraisal` 은 자료를 바로 돌려주고, 아직 준비되지 않은 물건은 과금 없이 `ApickApiError`(`serviceCode` `COURT_AUCTION_NOT_PREPARED`, `retryAfter` 초)로 끝납니다. 예시 코드도 바꿨습니다.

@@ -1404,6 +1404,65 @@ Supply a `request_id` for create, update, AI and download; reuse it when retryin
 
 저장 후 `documentVerify`로 근거·계산·공식 요건을 확인하고, 차단 항목이 없을 때 반환된 `verification_hash`와 현재 `version`으로 `documentFinalize`를 호출합니다. 자료와 일치함은 실재나 법적 효력 보증이 아닙니다. 수정하면 다시 검증해야 합니다. `documentDownloadPdf`·`documentDownloadBundle`은 DOCX와 같은 구매 권리를 사용합니다. 기존 8개 메서드는 그대로 유지합니다.
 
+## 은행 계좌 조회 / Korean bank account lookups
+
+본인 동의(간편인증 또는 공동인증서)를 받아 계좌 자료를 조회합니다. 접수 메서드로 `transactionId` 를 받고, 휴대폰 승인 뒤 결과 메서드에 전달합니다. 요금은 [apick.app](https://apick.app) 개발가이드를 확인하세요.
+
+```js
+const accepted = await client.requestKbTransactionHistory({ name, birthDate, phone, authProvider: 'kakao', accountNumber });
+const result = await client.getKbTransactionHistory(accepted.data.transactionId);
+```
+
+| 은행 | 상품 | 접수 | 결과 |
+| --- | --- | --- | --- |
+| 국민은행 | 계좌목록 | `requestKbAccountList()` | `getKbAccountList()` |
+| 국민은행 | 거래내역 | `requestKbTransactionHistory()` | `getKbTransactionHistory()` |
+| 국민은행 기업 | 계좌목록 | `requestKbBizAccountList()` | `getKbBizAccountList()` |
+| 국민은행 기업 | 거래내역 | `requestKbBizTransactionHistory()` | `getKbBizTransactionHistory()` |
+| 기업은행 | 계좌목록 | `requestIbkAccountList()` | `getIbkAccountList()` |
+| 기업은행 | 거래내역 | `requestIbkTransactionHistory()` | `getIbkTransactionHistory()` |
+| 기업은행 기업 | 계좌목록 | `requestIbkBizAccountList()` | `getIbkBizAccountList()` |
+| 기업은행 기업 | 거래내역 | `requestIbkBizTransactionHistory()` | `getIbkBizTransactionHistory()` |
+| 하나은행 | 계좌목록 | `requestHanaAccountList()` | `getHanaAccountList()` |
+| 하나은행 | 거래내역 | `requestHanaTransactionHistory()` | `getHanaTransactionHistory()` |
+| 하나은행 기업 | 계좌목록 | `requestHanaBizAccountList()` | `getHanaBizAccountList()` |
+| 하나은행 기업 | 거래내역 | `requestHanaBizTransactionHistory()` | `getHanaBizTransactionHistory()` |
+| 농협은행 | 계좌목록 | `requestNhAccountList()` | `getNhAccountList()` |
+| 농협은행 | 거래내역 | `requestNhTransactionHistory()` | `getNhTransactionHistory()` |
+| 국민은행 | 계좌 상세 | `requestKbAccountDetail()` | `getKbAccountDetail()` |
+| 국민은행 기업 | 계좌 상세 | `requestKbBizAccountDetail()` | `getKbBizAccountDetail()` |
+| 기업은행 | 계좌 상세 | `requestIbkAccountDetail()` | `getIbkAccountDetail()` |
+| 기업은행 기업 | 계좌 상세 | `requestIbkBizAccountDetail()` | `getIbkBizAccountDetail()` |
+| 하나은행 | 계좌 상세 | `requestHanaAccountDetail()` | `getHanaAccountDetail()` |
+| 하나은행 기업 | 계좌 상세 | `requestHanaBizAccountDetail()` | `getHanaBizAccountDetail()` |
+| 농협은행 | 계좌 상세 | `requestNhAccountDetail()` | `getNhAccountDetail()` |
+| 국민은행 | 이체한도 | `requestKbTransferLimit()` | `getKbTransferLimit()` |
+| 국민은행 기업 | 이체한도 | `requestKbBizTransferLimit()` | `getKbBizTransferLimit()` |
+| 기업은행 | 이체한도 | `requestIbkTransferLimit()` | `getIbkTransferLimit()` |
+| 기업은행 기업 | 이체한도 | `requestIbkBizTransferLimit()` | `getIbkBizTransferLimit()` |
+| 하나은행 | 이체한도 | `requestHanaTransferLimit()` | `getHanaTransferLimit()` |
+| 하나은행 기업 | 이체한도 | `requestHanaBizTransferLimit()` | `getHanaBizTransferLimit()` |
+| 농협은행 | 이체한도 | `requestNhTransferLimit()` | `getNhTransferLimit()` |
+| 국민은행 | 통장사본 | `requestKbPassbookCopy()` | `getKbPassbookCopy()` |
+| 국민은행 기업 | 통장사본 | `requestKbBizPassbookCopy()` | `getKbBizPassbookCopy()` |
+| 기업은행 | 통장사본 | `requestIbkPassbookCopy()` | `getIbkPassbookCopy()` |
+| 기업은행 기업 | 통장사본 | `requestIbkBizPassbookCopy()` | `getIbkBizPassbookCopy()` |
+| 하나은행 | 통장사본 | `requestHanaPassbookCopy()` | `getHanaPassbookCopy()` |
+| 하나은행 기업 | 통장사본 | `requestHanaBizPassbookCopy()` | `getHanaBizPassbookCopy()` |
+| 농협은행 | 통장사본 | `requestNhPassbookCopy()` | `getNhPassbookCopy()` |
+| 국민은행 | 계좌 통합조회 | `requestKbBankBundle()` | `getKbBankBundle()` |
+| 국민은행 기업 | 계좌 통합조회 | `requestKbBizBankBundle()` | `getKbBizBankBundle()` |
+| 기업은행 | 계좌 통합조회 | `requestIbkBankBundle()` | `getIbkBankBundle()` |
+| 기업은행 기업 | 계좌 통합조회 | `requestIbkBizBankBundle()` | `getIbkBizBankBundle()` |
+| 하나은행 | 계좌 통합조회 | `requestHanaBankBundle()` | `getHanaBankBundle()` |
+| 하나은행 기업 | 계좌 통합조회 | `requestHanaBizBankBundle()` | `getHanaBizBankBundle()` |
+| 신한은행 기업 | 계좌목록 | `requestShinhanBizAccountList()` | `getShinhanBizAccountList()` |
+| 신한은행 기업 | 거래내역 | `requestShinhanBizTransactionHistory()` | `getShinhanBizTransactionHistory()` |
+| 신한은행 기업 | 계좌 상세 | `requestShinhanBizAccountDetail()` | `getShinhanBizAccountDetail()` |
+| 신한은행 기업 | 통장사본 | `requestShinhanBizPassbookCopy()` | `getShinhanBizPassbookCopy()` |
+| 신한은행 기업 | 계좌 통합조회 | `requestShinhanBizBankBundle()` | `getShinhanBizBankBundle()` |
+| 농협은행 | 계좌 통합조회 | `requestNhBankBundle()` | `getNhBankBundle()` |
+
 ## Core document workflows and verification
 
 Search 30 core profiles with `documentTemplates`, and select an edition with `documentTemplate`. Use `documentWorkflowQuote`, `documentWorkflowStart`, `documentWorkflowGet`, `documentWorkflowAnswer` and `documentWorkflowApply` in sequence. Supply a per-step `max_points` and an initial `total_max_points`; child steps inherit the total cap. Each additional step needs a new request ID and consent. Reuse the identical ID and body on retry. Cancel pending work with `documentWorkflowCancel`.

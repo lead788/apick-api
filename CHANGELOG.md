@@ -1,3 +1,8 @@
+## 6.49.0 (2026-12-25)
+
+- 은행 계좌 조회 47종의 접수·결과 메서드를 추가했습니다(국민·기업·하나·농협·신한: 계좌목록·거래내역·계좌 상세·이체한도·통장사본·통합조회). 예: `requestKbAccountList()` → `getKbAccountList()`.
+- Added request/result methods for 47 Korean bank account lookups (user consent required).
+
 ## 6.48.0 (2026-12-24)
 
 - 등기부등본 PDF 분석 `registryPdfParse({ pdf, type })` 를 추가했습니다. 부동산·법인 등기부등본 PDF의 기재 사항을 항목별 JSON으로 돌려줍니다. 스캔본은 지원하지 않으며 실패는 과금하지 않습니다.

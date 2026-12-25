@@ -195,3 +195,62 @@ test('registry PDF analysis uploads the pdf field with an optional type', async 
 	await client.registryPdfParse({ pdf });
 	assert.equal(calls.at(-1).body.get('type'), null);
 });
+
+test('bank account lookups call their own request and result endpoints', async () => {
+	const { calls, client } = recorder();
+	const input = { name: '홍길동', birthDate: '19900101', phone: '01000000000', authProvider: 'kakao', accountNumber: '12345678901234' };
+	for (const [request, get, key] of [
+		['requestKbAccountList', 'getKbAccountList', 'kb_account_list'],
+		['requestKbTransactionHistory', 'getKbTransactionHistory', 'kb_transaction_history'],
+		['requestKbBizAccountList', 'getKbBizAccountList', 'kb_biz_account_list'],
+		['requestKbBizTransactionHistory', 'getKbBizTransactionHistory', 'kb_biz_transaction_history'],
+		['requestIbkAccountList', 'getIbkAccountList', 'ibk_account_list'],
+		['requestIbkTransactionHistory', 'getIbkTransactionHistory', 'ibk_transaction_history'],
+		['requestIbkBizAccountList', 'getIbkBizAccountList', 'ibk_biz_account_list'],
+		['requestIbkBizTransactionHistory', 'getIbkBizTransactionHistory', 'ibk_biz_transaction_history'],
+		['requestHanaAccountList', 'getHanaAccountList', 'hana_account_list'],
+		['requestHanaTransactionHistory', 'getHanaTransactionHistory', 'hana_transaction_history'],
+		['requestHanaBizAccountList', 'getHanaBizAccountList', 'hana_biz_account_list'],
+		['requestHanaBizTransactionHistory', 'getHanaBizTransactionHistory', 'hana_biz_transaction_history'],
+		['requestNhAccountList', 'getNhAccountList', 'nh_account_list'],
+		['requestNhTransactionHistory', 'getNhTransactionHistory', 'nh_transaction_history'],
+		['requestKbAccountDetail', 'getKbAccountDetail', 'kb_account_detail'],
+		['requestKbBizAccountDetail', 'getKbBizAccountDetail', 'kb_biz_account_detail'],
+		['requestIbkAccountDetail', 'getIbkAccountDetail', 'ibk_account_detail'],
+		['requestIbkBizAccountDetail', 'getIbkBizAccountDetail', 'ibk_biz_account_detail'],
+		['requestHanaAccountDetail', 'getHanaAccountDetail', 'hana_account_detail'],
+		['requestHanaBizAccountDetail', 'getHanaBizAccountDetail', 'hana_biz_account_detail'],
+		['requestNhAccountDetail', 'getNhAccountDetail', 'nh_account_detail'],
+		['requestKbTransferLimit', 'getKbTransferLimit', 'kb_transfer_limit'],
+		['requestKbBizTransferLimit', 'getKbBizTransferLimit', 'kb_biz_transfer_limit'],
+		['requestIbkTransferLimit', 'getIbkTransferLimit', 'ibk_transfer_limit'],
+		['requestIbkBizTransferLimit', 'getIbkBizTransferLimit', 'ibk_biz_transfer_limit'],
+		['requestHanaTransferLimit', 'getHanaTransferLimit', 'hana_transfer_limit'],
+		['requestHanaBizTransferLimit', 'getHanaBizTransferLimit', 'hana_biz_transfer_limit'],
+		['requestNhTransferLimit', 'getNhTransferLimit', 'nh_transfer_limit'],
+		['requestKbPassbookCopy', 'getKbPassbookCopy', 'kb_passbook_copy'],
+		['requestKbBizPassbookCopy', 'getKbBizPassbookCopy', 'kb_biz_passbook_copy'],
+		['requestIbkPassbookCopy', 'getIbkPassbookCopy', 'ibk_passbook_copy'],
+		['requestIbkBizPassbookCopy', 'getIbkBizPassbookCopy', 'ibk_biz_passbook_copy'],
+		['requestHanaPassbookCopy', 'getHanaPassbookCopy', 'hana_passbook_copy'],
+		['requestHanaBizPassbookCopy', 'getHanaBizPassbookCopy', 'hana_biz_passbook_copy'],
+		['requestNhPassbookCopy', 'getNhPassbookCopy', 'nh_passbook_copy'],
+		['requestKbBankBundle', 'getKbBankBundle', 'kb_bank_bundle'],
+		['requestKbBizBankBundle', 'getKbBizBankBundle', 'kb_biz_bank_bundle'],
+		['requestIbkBankBundle', 'getIbkBankBundle', 'ibk_bank_bundle'],
+		['requestIbkBizBankBundle', 'getIbkBizBankBundle', 'ibk_biz_bank_bundle'],
+		['requestHanaBankBundle', 'getHanaBankBundle', 'hana_bank_bundle'],
+		['requestHanaBizBankBundle', 'getHanaBizBankBundle', 'hana_biz_bank_bundle'],
+		['requestShinhanBizAccountList', 'getShinhanBizAccountList', 'shinhan_biz_account_list'],
+		['requestShinhanBizTransactionHistory', 'getShinhanBizTransactionHistory', 'shinhan_biz_transaction_history'],
+		['requestShinhanBizAccountDetail', 'getShinhanBizAccountDetail', 'shinhan_biz_account_detail'],
+		['requestShinhanBizPassbookCopy', 'getShinhanBizPassbookCopy', 'shinhan_biz_passbook_copy'],
+		['requestShinhanBizBankBundle', 'getShinhanBizBankBundle', 'shinhan_biz_bank_bundle'],
+		['requestNhBankBundle', 'getNhBankBundle', 'nh_bank_bundle'],
+	]) {
+		await client[request](input);
+		assert.equal(calls.at(-1).url, 'https://api.example.test/rest/req_' + key);
+		await client[get]('a'.repeat(32));
+		assert.equal(calls.at(-1).url, 'https://api.example.test/rest/get_' + key);
+	}
+});

@@ -1,3 +1,9 @@
+## 6.52.0 (2026-12-26)
+
+- `registryCorporateSearch` 를 상호로도 부를 수 있습니다: `{ corpName, registryOffice, page }`. `registryOffice`(관할 등기소)를 생략하면 전국에서 찾습니다. 번호로 찾는 기존 호출은 그대로 동작합니다.
+- 상호 검색 응답의 `data.same_name_total`(같은 상호 등기 수)·`data.same_name_active`(그중 살아 있는 등기 수)로 법인 설립 전에 같은 상호가 있는지 확인할 수 있습니다. 쪽당 10건이며 쪽마다 40P입니다.
+- `registryCorporateSearch` now accepts a company name: `{ corpName, registryOffice, page }`. Check `data.same_name_total` and `data.same_name_active` for existing registrations of the same name. Existing calls keep working.
+
 ## 6.51.1 (2026-12-26)
 
 - `buildingStdValue` 에 `page`·`page_size`(최대 5,000) 타입을 추가했습니다. 호가 수천 개인 건물도 끊기지 않도록 기본 대기 시간을 35초에서 65초로 늘렸습니다.

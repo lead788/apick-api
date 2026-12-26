@@ -804,6 +804,18 @@ export interface GeoTarget {
 
 export type RegistryCorporateTarget = { readonly corpRegNo: string; readonly bizNo?: undefined } | { readonly bizNo: string; readonly corpRegNo?: undefined };
 
+/** 상호로 법인 등기 찾기. 응답의 data.same_name_total·data.same_name_active 로 같은 상호 등기 수를 확인한다. */
+export interface RegistryCorporateNameTarget {
+	/** 찾을 상호(한글·숫자 1~50글자). 영문 상호는 등기된 한글 표기로 보낸다. 3글자 이하는 상호가 같은 등기만, 4글자 이상은 그 상호로 시작하는 등기까지 찾는다. */
+	readonly corpName: string;
+	/** 관할 등기소의 전체 이름이나 한 곳만 가리키는 이름(예: '분당등기소'). 생략하면 전국에서 찾는다. */
+	readonly registryOffice?: string;
+	readonly corpRegNo?: undefined;
+	readonly bizNo?: undefined;
+}
+
+export type RegistryCorporateSearchTarget = RegistryCorporateTarget | RegistryCorporateNameTarget;
+
 /** 등기 검색 쪽 번호. 쪽당 10건, 1~50, 쪽마다 40P. 생략하면 1쪽. */
 export interface RegistrySearchPageOptions {
 	readonly page?: number;
@@ -2976,7 +2988,7 @@ export class ApickClient {
 	geoDistrictBoundary(query: string | number, options?: { readonly level?: 'L1' | 'L2' | 'L3' | 'L4'; readonly simplify?: number; readonly includeGeometry?: boolean }): Promise<ApickResult>;
 	geoNeighborhood(input: string | GeoNeighborhoodInput): Promise<ApickResult>;
 	registryRealestateSearch(query: string, options?: RegistrySearchPageOptions): Promise<ApickResult>;
-	registryCorporateSearch(input: RegistryCorporateTarget & RegistrySearchPageOptions): Promise<ApickResult>;
+	registryCorporateSearch(input: RegistryCorporateSearchTarget & RegistrySearchPageOptions): Promise<ApickResult>;
 	/** 접수 후 완료될 때까지 결과 조회를 반복해 PDF 를 돌려준다(jobId 포함). 실패면 jobId·refunded 를 담은 ApickApiError. */
 	createRegistryRealestateJob(options: RegistryRealestateJobOptions & RegistryIssueWaitOptions): Promise<ApickBinaryResult>;
 	createRegistryCorporateJob(options: RegistryCorporateJobOptions & RegistryIssueWaitOptions): Promise<ApickBinaryResult>;

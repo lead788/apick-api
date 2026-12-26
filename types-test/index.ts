@@ -308,3 +308,8 @@ void client.usedCarPrice({ keyword: '그랜저', year_from: 2020, year_to: '2022
 void client.carMarketTrend({ keyword: '포터2', vehicle_type: 'truck' });
 // @ts-expect-error sort 는 정해진 다섯 값만 받는다.
 void client.usedCarPrice({ keyword: '그랜저', sort: 'newest' });
+void client.registryCorporateSearch({ corpName: '예시상사', registryOffice: '분당등기소', page: 2 });
+// @ts-expect-error registryOffice 는 corpName 과 함께 보낸다.
+void client.registryCorporateSearch({ registryOffice: '분당등기소' });
+// @ts-expect-error 접수는 번호로만 한다.
+void client.createRegistryCorporateJob({ corpName: '예시상사', usage: 'view' });

@@ -1111,6 +1111,17 @@ function registryCorporateTarget(input) {
 	return corp ? { corp_reg_no: corp } : { biz_no: biz };
 }
 
+// 법인 등기 검색 대상. 번호가 있으면 번호로, 없으면 상호(corpName)와 관할 등기소(registryOffice)로 찾는다.
+function registryCorporateSearchTarget(input) {
+	const config = input || {};
+	if (config.corpRegNo || config.bizNo) return registryCorporateTarget(config);
+	if (config.corpName === undefined || config.corpName === '') throw new TypeError('corpRegNo, bizNo or corpName is required.');
+	return compact({
+		corp_name: requiredString('corpName', config.corpName, 200),
+		registry_office: config.registryOffice === undefined || config.registryOffice === '' ? undefined : requiredString('registryOffice', config.registryOffice, 100)
+	});
+}
+
 // 등기 검색 쪽 번호. 1~50 정수, 생략하면 서버가 1쪽을 돌려준다.
 function registrySearchPage(options) {
 	return optionalRangeInteger('page', (options || {}).page, 1, 50);
@@ -2726,9 +2737,10 @@ class ApickClient {
 		return this._call('registryRealestateSearch', body);
 	}
 
-	// 법인 등기 검색. corpRegNo(법인등록번호 13자리) 또는 bizNo(사업자등록번호 10자리) 중 하나. page(1~50)를 주면 10건씩 나눠 받는다.
+	// 법인 등기 검색. corpRegNo(법인등록번호 13자리), bizNo(사업자등록번호 10자리), corpName(상호) 중 하나. page(1~50)를 주면 10건씩 나눠 받는다.
+	// corpName 은 registryOffice(관할 등기소)로 좁힐 수 있고, 항상 쪽당 10건이다.
 	registryCorporateSearch(input) {
-		const body = registryCorporateTarget(input);
+		const body = registryCorporateSearchTarget(input);
 		const page = registrySearchPage(input);
 		if (page !== undefined) body.page = page;
 		return this._call('registryCorporateSearch', body);

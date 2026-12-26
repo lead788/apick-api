@@ -1344,7 +1344,12 @@ test('registry issue submits, polls the result endpoint and returns the PDF', as
 	assert.equal(corporate.jobId, 'b'.repeat(32));
 	assert.equal(client.getRegistryJob, undefined);
 	assert.equal(client.downloadRegistryPdf, undefined);
-	assert.throws(() => client.registryCorporateSearch({}), /corpRegNo or bizNo/);
+	assert.throws(() => client.registryCorporateSearch({}), /corpRegNo, bizNo or corpName/);
+	assert.throws(() => client.registryCorporateSearch({ registryOffice: '분당등기소' }), /corpRegNo, bizNo or corpName/);
+	assert.throws(() => client.createRegistryCorporateJob({ corpName: '예시상사', usage: 'view' }), /corpRegNo or bizNo/);
+	await client.registryCorporateSearch({ corpName: '예시상사', registryOffice: '분당등기소' });
+	await client.registryCorporateSearch({ corpName: '예시상사', page: 2 });
+	assert.deepEqual(requests.slice(-2).map(r => r.body), [{ corp_name: '예시상사', registry_office: '분당등기소' }, { corp_name: '예시상사', page: '2' }]);
 	await client.registryRealestateSearch('서울특별시 가상구 가상로 1', { page: 2 });
 	await client.registryCorporateSearch({ bizNo: '123-45-67890', page: 3 });
 	assert.deepEqual(requests.slice(-2).map(r => r.body), [{ query: '서울특별시 가상구 가상로 1', page: '2' }, { biz_no: '1234567890', page: '3' }]);

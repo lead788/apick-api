@@ -301,6 +301,9 @@ const registryReduced = client.submitRegistryCorporateJob({ bizNo: '1234567890',
 const registryNoLots = client.submitRegistryRealestateJob({ pin: '11461996012345', includeJointCollateral: false });
 void registryReduced;
 void registryNoLots;
+void client.buildingStdValue({ address: '서울특별시 가상구 가상로 1', dong: '7층', ho: 'B-87호', page: 1, page_size: 5000 });
+// @ts-expect-error page_size 는 숫자입니다.
+void client.buildingStdValue({ address: '서울특별시 가상구 가상로 1', page_size: 'all' });
 void client.usedCarPrice({ keyword: '그랜저', year_from: 2020, year_to: '2022-12', grade: '캘리그래피', sort: 'price_asc', limit: 10 });
 void client.carMarketTrend({ keyword: '포터2', vehicle_type: 'truck' });
 // @ts-expect-error sort 는 정해진 다섯 값만 받는다.

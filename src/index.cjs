@@ -547,7 +547,7 @@ const SERVICE_DEFINITIONS = Object.freeze({
 	taxCertVerify: { endpoint: '/rest/tax_cert_verify', timeoutMs: 35000, output: 'json' },
 	taxInvoiceThirdPartyCheck: { endpoint: '/rest/tax_invoice_third_party_check', timeoutMs: 35000, output: 'json' },
 	stdPriceCommercial: { endpoint: '/rest/std_price_commercial', timeoutMs: 35000, output: 'json' },
-	buildingStdValue: { endpoint: '/rest/building_std_value', timeoutMs: 35000, output: 'json' },
+	buildingStdValue: { endpoint: '/rest/building_std_value', timeoutMs: 65000, output: 'json' },
 	houseMarketValue: { endpoint: '/rest/house_market_value', timeoutMs: 35000, output: 'json' },
 	geoSiteScore: { endpoint: '/rest/geo_site_score', timeoutMs: 35000, output: 'json' },
 	geoAddressCleanup: { endpoint: '/rest/geo_address_cleanup', timeoutMs: 35000, output: 'json' },

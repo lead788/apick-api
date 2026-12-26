@@ -1,3 +1,9 @@
+## 6.51.1 (2026-12-26)
+
+- `buildingStdValue` 에 `page`·`page_size`(최대 5,000) 타입을 추가했습니다. 호가 수천 개인 건물도 끊기지 않도록 기본 대기 시간을 35초에서 65초로 늘렸습니다.
+- 동·호를 `A동`·`7층`·`B-87호`·`지하101호` 처럼 건물에 적힌 표기로 보낼 수 있고, 금액의 상태를 `data.value_status` 로 확인할 수 있습니다.
+- Added `page`/`page_size` typings to `buildingStdValue`, raised its default timeout from 35s to 65s, and documented `data.value_status`.
+
 ## 6.51.0 (2026-12-26)
 
 - `usedCarPrice`·`carMarketTrend` 의 조회 조건 타입을 추가했습니다: 연식(`year_from`·`year_to`), 등급(`grade`), 주행거리, 가격, 연료, 지역, 차량 구분. `usedCarPrice` 는 정렬(`sort`)도 받습니다. 기존 호출은 그대로 동작합니다.

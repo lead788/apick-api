@@ -453,8 +453,8 @@ const result = await client.getFamilyCertBasic(data.transactionId);
 | `naverRank(params)` | 네이버 검색 순위 | JSON |
 | `jobPostings(params)` | 채용공고 검색 | JSON |
 | `hiringSignal(params)` | 채용 증가 신호 | JSON |
-| `usedCarPrice(params)` | 중고차 시세 | JSON |
-| `carMarketTrend(params)` | 차종별 시세 추이 | JSON |
+| `usedCarPrice({ keyword, year_from, year_to, grade })` | 중고차 시세(판매 희망가, 연식·등급 조건) | JSON |
+| `carMarketTrend({ keyword, year_from, year_to, grade })` | 차종별 시세 추이(가격대·연식별 분포) | JSON |
 | `aptSchool(params)` | 학교 기본정보·위치 조회 | JSON |
 | `commercialZone(params)` | 상권 업종 분석 | JSON |
 | `auctionInsight(params)` | 경매 수익성 분석 | JSON |
@@ -1365,6 +1365,22 @@ console.log(data.총건수, data.차량목록[0]);
 const one = await client.vehicleCatalog({ specId: data.차량목록[0].제원관리번호 });
 console.log(one.data.차량);
 ```
+
+### 중고차 시세 / Used car prices
+
+차종 이름에 연식·등급·주행거리·가격·연료·지역 조건을 더해 좁힙니다. 값은 실제 거래가가 아니라 판매 희망가입니다. Values are asking prices, not sale prices.
+
+```js
+const price = await client.usedCarPrice({
+  keyword: '그랜저',
+  year_from: '2020',
+  year_to: '2022',
+  grade: '캘리그래피'
+});
+console.log(price.data.summary.median, price.data.basis.citation);
+```
+
+대표값은 `data.summary.median`(중앙값, 만원)을 권합니다. `data.basis.citation` 은 조회 시각·조건·매물 수를 한 문장으로 적은 기준 문구입니다. 입력값과 응답은 [개발가이드](https://apick.app/dev_guide/used_car_price)에서 확인합니다.
 
 ### 차량정보 안내 / Vehicle information notices
 

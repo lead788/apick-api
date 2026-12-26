@@ -1128,6 +1128,39 @@ export interface RequestEfineBundleInput extends RequestEfineInput {
 export type EfineResultPayload = Record<string, unknown>;
 /** 상품별 요청 값. 개발가이드의 요청 필드 이름을 그대로 쓴다. */
 export type ApickParams = Record<string, unknown>;
+
+/** 중고차 시세·차종별 시세 추이의 조회 조건 / Used car price filters */
+export interface UsedCarFilterParams extends ApickParams {
+	/** 차종 이름. 예: 그랜저, 아반떼 CN7, BMW 5시리즈, 포터2 / Car model name (required by the API) */
+	keyword?: string;
+	/** 연식 시작. 2020 또는 2020-05 / First model year or year-month */
+	year_from?: string | number;
+	/** 연식 끝. 2022 또는 2022-12 / Last model year or year-month */
+	year_to?: string | number;
+	/** 등급·트림에 들어 있는 낱말. 예: 캘리그래피 / Trim word */
+	grade?: string;
+	/** 최소 주행거리(km) / Minimum mileage in km */
+	mileage_min?: number;
+	/** 최대 주행거리(km) / Maximum mileage in km */
+	mileage_max?: number;
+	/** 최저 가격(만원) / Minimum asking price in 10,000 KRW */
+	price_min?: number;
+	/** 최고 가격(만원) / Maximum asking price in 10,000 KRW */
+	price_max?: number;
+	/** 가솔린·디젤·LPG·하이브리드·전기·수소 / Fuel type */
+	fuel?: string;
+	/** 시도 이름. 예: 서울, 경기 / Province or city */
+	region?: string;
+	/** all(기본)·passenger(승용·승합)·truck(화물·버스·특장) / Vehicle group */
+	vehicle_type?: 'all' | 'passenger' | 'truck';
+}
+
+export interface UsedCarPriceParams extends UsedCarFilterParams {
+	/** 목록 순서. 기본 recent / List order */
+	sort?: 'recent' | 'price_asc' | 'price_desc' | 'mileage_asc' | 'year_desc';
+	/** 매물 목록 수 1~100, 기본 20 / Number of listings to return */
+	limit?: number;
+}
 /** 호출별 옵션. */
 export interface ApickCallOptions {
 	/** 이번 호출의 시간 제한(ms). */
@@ -3392,10 +3425,10 @@ export class ApickClient {
 	jobPostings(params?: ApickParams, options?: ApickCallOptions): Promise<ApickResult>;
 	/** 채용 증가 신호 */
 	hiringSignal(params?: ApickParams, options?: ApickCallOptions): Promise<ApickResult>;
-	/** 중고차 시세 */
-	usedCarPrice(params?: ApickParams, options?: ApickCallOptions): Promise<ApickResult>;
-	/** 차종별 시세 추이 */
-	carMarketTrend(params?: ApickParams, options?: ApickCallOptions): Promise<ApickResult>;
+	/** 중고차 시세(판매 희망가). 연식·등급 등으로 좁힐 수 있습니다 / Used car asking prices */
+	usedCarPrice(params?: UsedCarPriceParams, options?: ApickCallOptions): Promise<ApickResult>;
+	/** 차종별 시세 추이(가격대·연식별 분포) / Asking price distribution by model */
+	carMarketTrend(params?: UsedCarFilterParams, options?: ApickCallOptions): Promise<ApickResult>;
 	/** 학교 기본정보·위치 조회 */
 	aptSchool(params?: ApickParams, options?: ApickCallOptions): Promise<ApickResult>;
 	/** 상권 업종 분석 */

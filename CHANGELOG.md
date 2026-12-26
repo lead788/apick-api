@@ -1,3 +1,9 @@
+## 6.51.0 (2026-12-26)
+
+- `usedCarPrice`·`carMarketTrend` 의 조회 조건 타입을 추가했습니다: 연식(`year_from`·`year_to`), 등급(`grade`), 주행거리, 가격, 연료, 지역, 차량 구분. `usedCarPrice` 는 정렬(`sort`)도 받습니다. 기존 호출은 그대로 동작합니다.
+- 응답의 중앙값(`data.summary.median`)과 기준 문구(`data.basis.citation`) 사용 예시를 README 에 추가했습니다.
+- Added typed filters for `usedCarPrice` and `carMarketTrend` (year, grade, mileage, price, fuel, region, vehicle type). Existing calls keep working.
+
 ## 6.50.0 (2026-12-26)
 
 - 법인카드 조회 43종과 기업 계좌 조회 8종의 접수·결과 메서드를 추가했습니다. 예: `requestKbcardBizTransactionHistory()` → `getKbcardBizTransactionHistory()`.

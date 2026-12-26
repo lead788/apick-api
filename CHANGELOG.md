@@ -1,3 +1,10 @@
+## 6.50.0 (2026-12-26)
+
+- 법인카드 조회 43종과 기업 계좌 조회 8종의 접수·결과 메서드를 추가했습니다. 예: `requestKbcardBizTransactionHistory()` → `getKbcardBizTransactionHistory()`.
+- 결과를 2회 이상 다시 받을 때의 요금 안내를 현재 요금(회당 30P)으로 바로잡았습니다. 첫 결과 1회는 그대로 무료입니다.
+- IP 보안 조회 `threatIpList`·`ipThreat`·`ipThreatBulk`·`ipThreatFeed` 를 추가했습니다.
+- Added request/result methods for 43 corporate card and 8 business account lookups (user consent required), plus four IP threat methods.
+
 ## 6.49.0 (2026-12-25)
 
 - 은행 계좌 조회 47종의 접수·결과 메서드를 추가했습니다(국민·기업·하나·농협·신한: 계좌목록·거래내역·계좌 상세·이체한도·통장사본·통합조회). 예: `requestKbAccountList()` → `getKbAccountList()`.

@@ -1136,7 +1136,7 @@ export interface ApickCallOptions {
 	idempotencyKey?: string;
 }
 /** 승인형 상품 입력: 간편인증 또는 공동인증서 입력에 상품별 추가 입력(개발가이드 필드 이름)을 더한다. 인증이 없는 상품은 추가 입력만 보낸다. */
-/** 은행 계좌 조회 접수 입력. 거래내역·상세·통장사본은 accountNumber 가 필요하고, 통합조회는 products 를 함께 보냅니다. */
+/** 은행 계좌·법인카드 조회 접수 입력. 계좌 거래내역·상세·통장사본은 accountNumber 가, 카드별 조회는 cardNumber 가 필요하고, 통합조회는 products 를 함께 보냅니다. */
 export type BankLookupRequestInput = ApprovalRequestInput & {
 	accountNumber?: string;
 	startDate?: string;
@@ -1144,6 +1144,10 @@ export type BankLookupRequestInput = ApprovalRequestInput & {
 	productCode?: string;
 	accountSeqNo?: string;
 	products?: string;
+	cardNumber?: string;
+	approvalNo?: string;
+	merchantNo?: string;
+	month?: string;
 	business_type?: string;
 	certificate_id?: string;
 	auth_type?: string;
@@ -2230,6 +2234,108 @@ export class ApickClient {
 	getShinhanBizBankBundle(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
 	requestNhBankBundle(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
 	getNhBankBundle(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	requestShinhanBizTransferLimit(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getShinhanBizTransferLimit(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	requestWooriBizTransferLimit(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getWooriBizTransferLimit(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	requestNhBizTransferLimit(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getNhBizTransferLimit(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	requestBccardBizCardLimit(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getBccardBizCardLimit(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	requestShinhancardBizCardLimit(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getShinhancardBizCardLimit(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	requestHanacardBizCardLimit(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getHanacardBizCardLimit(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	requestHanaBizCardLimit(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getHanaBizCardLimit(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	requestWooriBizCardLimit(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getWooriBizCardLimit(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	requestShinhanBizCardLimit(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getShinhanBizCardLimit(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	requestLottecardBizCardList(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getLottecardBizCardList(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	requestLottecardBizTransactionHistory(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getLottecardBizTransactionHistory(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	requestLottecardBizCardLimit(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getLottecardBizCardLimit(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	requestSamsungcardBizCardList(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getSamsungcardBizCardList(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	requestSamsungcardBizTransactionHistory(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getSamsungcardBizTransactionHistory(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	requestSamsungcardBizCardLimit(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getSamsungcardBizCardLimit(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	requestWooricardBizCardList(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getWooricardBizCardList(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	requestWooricardBizTransactionHistory(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getWooricardBizTransactionHistory(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	requestWooricardBizCardLimit(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getWooricardBizCardLimit(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	requestNhcardBizCardList(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getNhcardBizCardList(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	requestNhcardBizTransactionHistory(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getNhcardBizTransactionHistory(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	requestNhcardBizCardLimit(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getNhcardBizCardLimit(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	requestHyundaicardBizCardList(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getHyundaicardBizCardList(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	requestHyundaicardBizTransactionHistory(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getHyundaicardBizTransactionHistory(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	requestHyundaicardBizCardLimit(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getHyundaicardBizCardLimit(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	requestWooriBizAccountList(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getWooriBizAccountList(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	requestWooriBizTransactionHistory(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getWooriBizTransactionHistory(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	requestWooriBizAccountDetail(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getWooriBizAccountDetail(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	requestNhBizAccountList(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getNhBizAccountList(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	requestNhBizTransactionHistory(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getNhBizTransactionHistory(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	requestKbcardBizCardList(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getKbcardBizCardList(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	requestKbcardBizCardLimit(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getKbcardBizCardLimit(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	requestKbcardBizCardDetail(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getKbcardBizCardDetail(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	requestKbcardBizTransactionHistory(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getKbcardBizTransactionHistory(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	requestKbcardBizTransactionDetail(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getKbcardBizTransactionDetail(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	requestHanaBizCardList(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getHanaBizCardList(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	requestHanaBizCardTransactionHistory(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getHanaBizCardTransactionHistory(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	requestHanacardBizCardList(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getHanacardBizCardList(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	requestHanacardBizTransactionHistory(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getHanacardBizTransactionHistory(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	requestShinhanBizCardList(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getShinhanBizCardList(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	requestShinhanBizCardTransactionHistory(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getShinhanBizCardTransactionHistory(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	requestWooriBizCardList(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getWooriBizCardList(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	requestIbkBizCardList(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getIbkBizCardList(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	requestIbkBizCardLimit(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getIbkBizCardLimit(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	requestIbkBizCardTransactionHistory(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getIbkBizCardTransactionHistory(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	requestIbkBizCardTransactionDetail(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getIbkBizCardTransactionDetail(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	requestIbkBizMonthlyUsage(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getIbkBizMonthlyUsage(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	requestIbkBizNextPayment(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getIbkBizNextPayment(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	requestIbkBizStatement(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getIbkBizStatement(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	requestIbkBizOverdue(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getIbkBizOverdue(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	requestIbkBizSlipHistory(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getIbkBizSlipHistory(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	requestIbkBizTransitHistory(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getIbkBizTransitHistory(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
 	/** 지방세 납부·환급조회 인증 요청 */
 	requestLocalTaxPayment(input: ApprovalRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
 	getLocalTaxPayment(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
@@ -2646,6 +2752,14 @@ export class ApickClient {
 	threatWalletCheck(input: Record<string, unknown>): Promise<ApickResult>;
 	/** 해외 발신번호 신고 이력 조회 필수 입력: phone */
 	threatPhoneCheck(input: Record<string, unknown>): Promise<ApickResult>;
+	/** 악성 IP 목록 조회. page·limit(최대 100)·category 는 선택 */
+	threatIpList(input?: { page?: number; limit?: number; category?: string }): Promise<ApickResult>;
+	/** IP 위협·악성 행위 조회 */
+	ipThreat(input: { ip: string }): Promise<ApickResult>;
+	/** IP 대량 위협 조회. 한 번에 최대 1,000개 */
+	ipThreatBulk(input: { ips: string[] }): Promise<ApickResult>;
+	/** IP 위협 피드. since 를 보내면 그 버전 이후 변경분만 받습니다 */
+	ipThreatFeed(input?: { since?: number | string; level?: 'critical' | 'high' | 'medium' }): Promise<ApickResult>;
 	/** 이미지 견적 조회 필수 입력: model */
 	imageQuote(input: Record<string, unknown>): Promise<ApickResult>;
 	/** 문서 정형화 추출 */

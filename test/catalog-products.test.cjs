@@ -130,7 +130,7 @@ test('one-call packages and threat lookups use the documented routes', async () 
 		await client['getPkg' + method + 'Check']('d'.repeat(32));
 		assert.equal(calls.at(-1).url, 'https://api.example.test/rest/get_pkg_' + key + '_check');
 	}
-	for (const [method, key, input] of [['vehicleTotalCheck', 'pkg_vehicle_total_check', { car_no: '12가3456' }], ['realestateTotalCheck', 'pkg_realestate_total_check', { address: '서울특별시 중구 세종대로 110' }], ['threatIpCheck', 'threat_ip_check', { ip: '8.8.8.8' }], ['threatWalletCheck', 'threat_wallet_check', { address: '0x0' }], ['threatPhoneCheck', 'threat_phone_check', { phone: '2025550100' }]]) {
+	for (const [method, key, input] of [['vehicleTotalCheck', 'pkg_vehicle_total_check', { car_no: '12가3456' }], ['realestateTotalCheck', 'pkg_realestate_total_check', { address: '서울특별시 중구 세종대로 110' }], ['threatIpCheck', 'threat_ip_check', { ip: '8.8.8.8' }], ['threatWalletCheck', 'threat_wallet_check', { address: '0x0' }], ['threatPhoneCheck', 'threat_phone_check', { phone: '2025550100' }], ['threatIpList', 'threat_ip_list', { page: 1, limit: 100 }], ['ipThreat', 'ip_threat', { ip: '8.8.8.8' }], ['ipThreatBulk', 'ip_threat/bulk', { ips: ['8.8.8.8', '1.1.1.1'] }], ['ipThreatFeed', 'ip_threat/feed', { since: 1 }]]) {
 		await client[method](input);
 		assert.equal(calls.at(-1).url, 'https://api.example.test/rest/' + key);
 		assert.deepEqual(JSON.parse(calls.at(-1).body), input);
@@ -247,6 +247,57 @@ test('bank account lookups call their own request and result endpoints', async (
 		['requestShinhanBizPassbookCopy', 'getShinhanBizPassbookCopy', 'shinhan_biz_passbook_copy'],
 		['requestShinhanBizBankBundle', 'getShinhanBizBankBundle', 'shinhan_biz_bank_bundle'],
 		['requestNhBankBundle', 'getNhBankBundle', 'nh_bank_bundle'],
+		['requestShinhanBizTransferLimit', 'getShinhanBizTransferLimit', 'shinhan_biz_transfer_limit'],
+		['requestWooriBizTransferLimit', 'getWooriBizTransferLimit', 'woori_biz_transfer_limit'],
+		['requestNhBizTransferLimit', 'getNhBizTransferLimit', 'nh_biz_transfer_limit'],
+		['requestBccardBizCardLimit', 'getBccardBizCardLimit', 'bccard_biz_card_limit'],
+		['requestShinhancardBizCardLimit', 'getShinhancardBizCardLimit', 'shinhancard_biz_card_limit'],
+		['requestHanacardBizCardLimit', 'getHanacardBizCardLimit', 'hanacard_biz_card_limit'],
+		['requestHanaBizCardLimit', 'getHanaBizCardLimit', 'hana_biz_card_limit'],
+		['requestWooriBizCardLimit', 'getWooriBizCardLimit', 'woori_biz_card_limit'],
+		['requestShinhanBizCardLimit', 'getShinhanBizCardLimit', 'shinhan_biz_card_limit'],
+		['requestLottecardBizCardList', 'getLottecardBizCardList', 'lottecard_biz_card_list'],
+		['requestLottecardBizTransactionHistory', 'getLottecardBizTransactionHistory', 'lottecard_biz_transaction_history'],
+		['requestLottecardBizCardLimit', 'getLottecardBizCardLimit', 'lottecard_biz_card_limit'],
+		['requestSamsungcardBizCardList', 'getSamsungcardBizCardList', 'samsungcard_biz_card_list'],
+		['requestSamsungcardBizTransactionHistory', 'getSamsungcardBizTransactionHistory', 'samsungcard_biz_transaction_history'],
+		['requestSamsungcardBizCardLimit', 'getSamsungcardBizCardLimit', 'samsungcard_biz_card_limit'],
+		['requestWooricardBizCardList', 'getWooricardBizCardList', 'wooricard_biz_card_list'],
+		['requestWooricardBizTransactionHistory', 'getWooricardBizTransactionHistory', 'wooricard_biz_transaction_history'],
+		['requestWooricardBizCardLimit', 'getWooricardBizCardLimit', 'wooricard_biz_card_limit'],
+		['requestNhcardBizCardList', 'getNhcardBizCardList', 'nhcard_biz_card_list'],
+		['requestNhcardBizTransactionHistory', 'getNhcardBizTransactionHistory', 'nhcard_biz_transaction_history'],
+		['requestNhcardBizCardLimit', 'getNhcardBizCardLimit', 'nhcard_biz_card_limit'],
+		['requestHyundaicardBizCardList', 'getHyundaicardBizCardList', 'hyundaicard_biz_card_list'],
+		['requestHyundaicardBizTransactionHistory', 'getHyundaicardBizTransactionHistory', 'hyundaicard_biz_transaction_history'],
+		['requestHyundaicardBizCardLimit', 'getHyundaicardBizCardLimit', 'hyundaicard_biz_card_limit'],
+		['requestWooriBizAccountList', 'getWooriBizAccountList', 'woori_biz_account_list'],
+		['requestWooriBizTransactionHistory', 'getWooriBizTransactionHistory', 'woori_biz_transaction_history'],
+		['requestWooriBizAccountDetail', 'getWooriBizAccountDetail', 'woori_biz_account_detail'],
+		['requestNhBizAccountList', 'getNhBizAccountList', 'nh_biz_account_list'],
+		['requestNhBizTransactionHistory', 'getNhBizTransactionHistory', 'nh_biz_transaction_history'],
+		['requestKbcardBizCardList', 'getKbcardBizCardList', 'kbcard_biz_card_list'],
+		['requestKbcardBizCardLimit', 'getKbcardBizCardLimit', 'kbcard_biz_card_limit'],
+		['requestKbcardBizCardDetail', 'getKbcardBizCardDetail', 'kbcard_biz_card_detail'],
+		['requestKbcardBizTransactionHistory', 'getKbcardBizTransactionHistory', 'kbcard_biz_transaction_history'],
+		['requestKbcardBizTransactionDetail', 'getKbcardBizTransactionDetail', 'kbcard_biz_transaction_detail'],
+		['requestHanaBizCardList', 'getHanaBizCardList', 'hana_biz_card_list'],
+		['requestHanaBizCardTransactionHistory', 'getHanaBizCardTransactionHistory', 'hana_biz_card_transaction_history'],
+		['requestHanacardBizCardList', 'getHanacardBizCardList', 'hanacard_biz_card_list'],
+		['requestHanacardBizTransactionHistory', 'getHanacardBizTransactionHistory', 'hanacard_biz_transaction_history'],
+		['requestShinhanBizCardList', 'getShinhanBizCardList', 'shinhan_biz_card_list'],
+		['requestShinhanBizCardTransactionHistory', 'getShinhanBizCardTransactionHistory', 'shinhan_biz_card_transaction_history'],
+		['requestWooriBizCardList', 'getWooriBizCardList', 'woori_biz_card_list'],
+		['requestIbkBizCardList', 'getIbkBizCardList', 'ibk_biz_card_list'],
+		['requestIbkBizCardLimit', 'getIbkBizCardLimit', 'ibk_biz_card_limit'],
+		['requestIbkBizCardTransactionHistory', 'getIbkBizCardTransactionHistory', 'ibk_biz_card_transaction_history'],
+		['requestIbkBizCardTransactionDetail', 'getIbkBizCardTransactionDetail', 'ibk_biz_card_transaction_detail'],
+		['requestIbkBizMonthlyUsage', 'getIbkBizMonthlyUsage', 'ibk_biz_monthly_usage'],
+		['requestIbkBizNextPayment', 'getIbkBizNextPayment', 'ibk_biz_next_payment'],
+		['requestIbkBizStatement', 'getIbkBizStatement', 'ibk_biz_statement'],
+		['requestIbkBizOverdue', 'getIbkBizOverdue', 'ibk_biz_overdue'],
+		['requestIbkBizSlipHistory', 'getIbkBizSlipHistory', 'ibk_biz_slip_history'],
+		['requestIbkBizTransitHistory', 'getIbkBizTransitHistory', 'ibk_biz_transit_history'],
 	]) {
 		await client[request](input);
 		assert.equal(calls.at(-1).url, 'https://api.example.test/rest/req_' + key);

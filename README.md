@@ -428,6 +428,10 @@ const result = await client.getFamilyCertBasic(data.transactionId);
 | `threatIpCheck(input)` | IP 위협 이력 조회(필수 입력: ip) | JSON |
 | `threatWalletCheck(input)` | 가상자산 지갑 위협 이력 조회(필수 입력: address) | JSON |
 | `threatPhoneCheck(input)` | 해외 발신번호 신고 이력 조회(필수 입력: phone) | JSON |
+| `threatIpList({ page, limit, category })` | 악성 IP 목록 조회(모두 선택) | JSON |
+| `ipThreat({ ip })` | IP 위협·악성 행위 조회 | JSON |
+| `ipThreatBulk({ ips })` | IP 대량 위협 조회(최대 1,000개 배열) | JSON |
+| `ipThreatFeed({ since, level })` | IP 위협 피드 전체·변경분(모두 선택) | JSON |
 | `fileConvert({ file, to })` | 파일 형식 변환(한글·워드·엑셀·PPT·이메일·전자책·이미지 등, 필수 입력: file, to) | 파일(여러 개면 ZIP) |
 | `hwpToPdf({ file })` | 한글(HWP·HWPX) 파일을 PDF로 변환 | PDF |
 | `fileToMarkdown({ file })` | 문서 파일을 Markdown으로 변환 | JSON |
@@ -1130,7 +1134,7 @@ const income = await pollDataResult(id => apick.getPersonalIncome(id), accepted)
 지원 간편인증 방식(`authProvider`) 13종은 `AUTH_PROVIDERS`로 제공됩니다: `kakao`, `naver`, `toss`, `pass`, `samsung`, `kb`, `shinhan`, `hana`, `woori`, `ibk`, `nh`, `kakaobank`, `banksalad`.
 The 13 supported `authProvider` values are exported as `AUTH_PROVIDERS`: `kakao`, `naver`, `toss`, `pass`, `samsung`, `kb`, `shinhan`, `hana`, `woori`, `ibk`, `nh`, `kakaobank`, `banksalad`.
 
-요금은 접수할 때 한 번에 모두 결제됩니다. 결과는 1회 무료로 받고, 2회부터 회당 20P가 차감되므로 받은 결과를 저장하세요. 결과는 `resultExpiresAt`까지만 다시 받을 수 있고, 그 이후에는 `errorCode: 'RESULT_EXPIRED'`가 오며 접수부터 다시 시작해야 합니다.
+요금은 접수할 때 한 번에 모두 결제됩니다. 결과는 1회 무료로 받고, 2회부터 회당 30P가 차감되므로 받은 결과를 저장하세요. 결과는 `resultExpiresAt`까지만 다시 받을 수 있고, 그 이후에는 `errorCode: 'RESULT_EXPIRED'`가 오며 접수부터 다시 시작해야 합니다.
 The full price is paid once at submission. The first result delivery is free and each delivery from the second costs 20P, so store the result you receive. The result can be re-fetched until `resultExpiresAt`; after that `errorCode` is `'RESULT_EXPIRED'` and you must request again from the start.
 
 | 상품 / Product | Request / Get | 선택 입력 / Optional input |
@@ -1171,7 +1175,7 @@ The full price is paid once at submission. The first result delivery is free and
 | 표준재무제표증명 발급 / Financial statements certificate | `requestFinancialStatementCert` / `getFinancialStatementCert` | `business_no`, `year`, `use_purpose`, `submit_to`, `delivery` (필수 / required), `engl_yn`, `format` |
 | 폐업사실증명 발급 / Business closure certificate | `requestClosureCert` / `getClosureCert` | `business_no`, `use_purpose`, `submit_to`, `delivery` (필수 / required), `engl_yn`, `format` |
 
-국민연금 증명서 발급 9종(`requestNps*Cert`)은 공통으로 `purpose`(발급 용도 `01` 개인 확인용·`02` 공공기관 제출용·`03` 금융기관 제출용·`04` 기타, 기본 `01`), `pdf`(boolean), `format`(`json`·`pdf`·`both`, 기본 `json`)을 받습니다. 기본은 조회값만 받고, `pdf: true` 또는 `format: 'pdf' | 'both'` 이면 증명서 PDF를 발급해 결과의 `발급` 절에 발급번호와 함께 `발급문서`(PDF base64, `format` 이 `pdf`·`both` 일 때)로 담습니다. 요금 80P는 접수할 때 한 번에 결제되고(PDF 발급도 같은 금액), 결과는 1회 무료, 2회부터 회당 20P입니다.
+국민연금 증명서 발급 9종(`requestNps*Cert`)은 공통으로 `purpose`(발급 용도 `01` 개인 확인용·`02` 공공기관 제출용·`03` 금융기관 제출용·`04` 기타, 기본 `01`), `pdf`(boolean), `format`(`json`·`pdf`·`both`, 기본 `json`)을 받습니다. 기본은 조회값만 받고, `pdf: true` 또는 `format: 'pdf' | 'both'` 이면 증명서 PDF를 발급해 결과의 `발급` 절에 발급번호와 함께 `발급문서`(PDF base64, `format` 이 `pdf`·`both` 일 때)로 담습니다. 요금 80P는 접수할 때 한 번에 결제되고(PDF 발급도 같은 금액), 결과는 1회 무료, 2회부터 회당 30P입니다.
 The nine National Pension certificate methods (`requestNps*Cert`) share `purpose` (`01` personal use, `02` public agency, `03` financial institution, `04` other; default `01`), `pdf` (boolean) and `format` (`json`, `pdf` or `both`; default `json`). By default only the looked-up values are returned; with `pdf: true` or `format: 'pdf' | 'both'` the certificate PDF is issued and the result's `발급` section carries the issue number and `발급문서` (PDF as base64, when `format` is `pdf` or `both`). The full 80P is paid at submission (the same with a PDF); the first result delivery is free and each delivery from the second costs 20P.
 
 ```js
@@ -1235,7 +1239,7 @@ The four bid and real-estate methods return **analytics**, not raw lists. `bidNo
 
 The three corporate-disclosure methods also return analytics instead of raw lists. `dartDisclosure(options)` returns the disclosure event mix, per-company density and a high-risk timeline; `dartCompany(corpCode)` returns the profile with the last 90 days of disclosure events and risk flags; `dartFinancials(corpCode, bsnsYear, options)` computes margins, debt and current ratios, ROE/ROA, year-over-year growth and distress flags.
 
-증빙서류 묶음 2종은 휴대폰 승인 한 번으로 담긴 증명을 함께 발급합니다. 소득 묶음은 소득금액증명·연금보험료등 소득세액 공제확인서(결과 `result.incomeAmountCert`·`result.pensionCreditCert`), 사업자 묶음은 사업자등록증명·부가가치세 과세표준증명·표준재무제표증명(결과 `result.businessRegistrationCert`·`result.vatTaxBaseCert`·`result.financialStatementCert`)입니다. 요금은 접수할 때 104P(소득)·146P(사업자)를 한 번에 결제하며, 결과 단가가 개별 발급 합계보다 30% 쌉니다. 결과는 1회 무료, 2회부터 회당 20P입니다. 사업자 묶음은 대표자 본인 확인을 받으므로 `agreed: true` 또는 이전 응답의 `bind_id`(같은 계정·같은 사업자등록번호, 90일)를 보내야 하며, 빠지면 SDK가 호출 전에 `TypeError` 를 던집니다. 일부 증명만 발급되면 `status` 가 `PARTIAL_SUCCESS` 이고 묶음 결과 단가는 그대로 적용됩니다.
+증빙서류 묶음 2종은 휴대폰 승인 한 번으로 담긴 증명을 함께 발급합니다. 소득 묶음은 소득금액증명·연금보험료등 소득세액 공제확인서(결과 `result.incomeAmountCert`·`result.pensionCreditCert`), 사업자 묶음은 사업자등록증명·부가가치세 과세표준증명·표준재무제표증명(결과 `result.businessRegistrationCert`·`result.vatTaxBaseCert`·`result.financialStatementCert`)입니다. 요금은 접수할 때 104P(소득)·146P(사업자)를 한 번에 결제하며, 결과 단가가 개별 발급 합계보다 30% 쌉니다. 결과는 1회 무료, 2회부터 회당 30P입니다. 사업자 묶음은 대표자 본인 확인을 받으므로 `agreed: true` 또는 이전 응답의 `bind_id`(같은 계정·같은 사업자등록번호, 90일)를 보내야 하며, 빠지면 SDK가 호출 전에 `TypeError` 를 던집니다. 일부 증명만 발급되면 `status` 가 `PARTIAL_SUCCESS` 이고 묶음 결과 단가는 그대로 적용됩니다.
 The two certificate bundles issue every included certificate after a single phone approval. The full 104P (income) or 146P (business) is paid at submission, with the certificate portion 30% below issuing each certificate separately. The first result delivery is free and each delivery from the second costs 20P. The business bundle requires representative consent: send `agreed: true` or a `bind_id` from a previous response (same account and business number, valid for 90 days); the SDK throws a `TypeError` before calling the server when both are missing. If only some certificates are issued, `status` is `PARTIAL_SUCCESS` and the bundle result price still applies.
 
 ```js
@@ -1462,6 +1466,69 @@ const result = await client.getKbTransactionHistory(accepted.data.transactionId)
 | 신한은행 기업 | 통장사본 | `requestShinhanBizPassbookCopy()` | `getShinhanBizPassbookCopy()` |
 | 신한은행 기업 | 계좌 통합조회 | `requestShinhanBizBankBundle()` | `getShinhanBizBankBundle()` |
 | 농협은행 | 계좌 통합조회 | `requestNhBankBundle()` | `getNhBankBundle()` |
+| 신한은행 기업 | 이체한도 | `requestShinhanBizTransferLimit()` | `getShinhanBizTransferLimit()` |
+| 우리은행 기업 | 이체한도 | `requestWooriBizTransferLimit()` | `getWooriBizTransferLimit()` |
+| 농협은행 기업 | 이체한도 | `requestNhBizTransferLimit()` | `getNhBizTransferLimit()` |
+| 우리은행 기업 | 계좌목록 | `requestWooriBizAccountList()` | `getWooriBizAccountList()` |
+| 우리은행 기업 | 거래내역 | `requestWooriBizTransactionHistory()` | `getWooriBizTransactionHistory()` |
+| 우리은행 기업 | 계좌 상세 | `requestWooriBizAccountDetail()` | `getWooriBizAccountDetail()` |
+| 농협은행 기업 | 계좌목록 | `requestNhBizAccountList()` | `getNhBizAccountList()` |
+| 농협은행 기업 | 거래내역 | `requestNhBizTransactionHistory()` | `getNhBizTransactionHistory()` |
+
+## 법인카드 조회 / Korean corporate card lookups
+
+본인 동의(간편인증 또는 공동인증서)를 받아 법인카드 자료를 조회합니다. 사용 순서는 은행 계좌 조회와 같습니다. 카드별 조회는 `cardNumber` 를, 기간 조회는 `startDate`·`endDate` 를 함께 보냅니다.
+
+```js
+const accepted = await client.requestKbcardBizTransactionHistory({ name, birthDate, phone, authProvider: 'kakao', startDate: '20261201', endDate: '20261226' });
+const result = await client.getKbcardBizTransactionHistory(accepted.data.transactionId);
+```
+
+| 카드 | 상품 | 접수 | 결과 |
+| --- | --- | --- | --- |
+| BC카드 | 한도 | `requestBccardBizCardLimit()` | `getBccardBizCardLimit()` |
+| 신한카드 | 한도 | `requestShinhancardBizCardLimit()` | `getShinhancardBizCardLimit()` |
+| 하나카드 | 한도 | `requestHanacardBizCardLimit()` | `getHanacardBizCardLimit()` |
+| 하나은행 | 한도 | `requestHanaBizCardLimit()` | `getHanaBizCardLimit()` |
+| 우리은행 | 한도 | `requestWooriBizCardLimit()` | `getWooriBizCardLimit()` |
+| 신한은행 | 한도 | `requestShinhanBizCardLimit()` | `getShinhanBizCardLimit()` |
+| 롯데카드 | 카드목록 | `requestLottecardBizCardList()` | `getLottecardBizCardList()` |
+| 롯데카드 | 이용내역 | `requestLottecardBizTransactionHistory()` | `getLottecardBizTransactionHistory()` |
+| 롯데카드 | 한도 | `requestLottecardBizCardLimit()` | `getLottecardBizCardLimit()` |
+| 삼성카드 | 카드목록 | `requestSamsungcardBizCardList()` | `getSamsungcardBizCardList()` |
+| 삼성카드 | 이용내역 | `requestSamsungcardBizTransactionHistory()` | `getSamsungcardBizTransactionHistory()` |
+| 삼성카드 | 한도 | `requestSamsungcardBizCardLimit()` | `getSamsungcardBizCardLimit()` |
+| 우리카드 | 카드목록 | `requestWooricardBizCardList()` | `getWooricardBizCardList()` |
+| 우리카드 | 이용내역 | `requestWooricardBizTransactionHistory()` | `getWooricardBizTransactionHistory()` |
+| 우리카드 | 한도 | `requestWooricardBizCardLimit()` | `getWooricardBizCardLimit()` |
+| NH농협카드 | 카드목록 | `requestNhcardBizCardList()` | `getNhcardBizCardList()` |
+| NH농협카드 | 이용내역 | `requestNhcardBizTransactionHistory()` | `getNhcardBizTransactionHistory()` |
+| NH농협카드 | 한도 | `requestNhcardBizCardLimit()` | `getNhcardBizCardLimit()` |
+| 현대카드 | 카드목록 | `requestHyundaicardBizCardList()` | `getHyundaicardBizCardList()` |
+| 현대카드 | 이용내역 | `requestHyundaicardBizTransactionHistory()` | `getHyundaicardBizTransactionHistory()` |
+| 현대카드 | 한도 | `requestHyundaicardBizCardLimit()` | `getHyundaicardBizCardLimit()` |
+| KB국민카드 | 카드목록 | `requestKbcardBizCardList()` | `getKbcardBizCardList()` |
+| KB국민카드 | 한도 | `requestKbcardBizCardLimit()` | `getKbcardBizCardLimit()` |
+| KB국민카드 | 카드 상세 | `requestKbcardBizCardDetail()` | `getKbcardBizCardDetail()` |
+| KB국민카드 | 이용내역 | `requestKbcardBizTransactionHistory()` | `getKbcardBizTransactionHistory()` |
+| KB국민카드 | 이용내역 상세 | `requestKbcardBizTransactionDetail()` | `getKbcardBizTransactionDetail()` |
+| 하나은행 | 카드목록 | `requestHanaBizCardList()` | `getHanaBizCardList()` |
+| 하나은행 | 이용내역 | `requestHanaBizCardTransactionHistory()` | `getHanaBizCardTransactionHistory()` |
+| 하나카드 | 카드목록 | `requestHanacardBizCardList()` | `getHanacardBizCardList()` |
+| 하나카드 | 이용내역 | `requestHanacardBizTransactionHistory()` | `getHanacardBizTransactionHistory()` |
+| 신한은행 | 카드목록 | `requestShinhanBizCardList()` | `getShinhanBizCardList()` |
+| 신한은행 | 이용내역 | `requestShinhanBizCardTransactionHistory()` | `getShinhanBizCardTransactionHistory()` |
+| 우리은행 | 카드목록 | `requestWooriBizCardList()` | `getWooriBizCardList()` |
+| IBK기업은행 | 카드목록 | `requestIbkBizCardList()` | `getIbkBizCardList()` |
+| IBK기업은행 | 한도 | `requestIbkBizCardLimit()` | `getIbkBizCardLimit()` |
+| IBK기업은행 | 이용내역 | `requestIbkBizCardTransactionHistory()` | `getIbkBizCardTransactionHistory()` |
+| IBK기업은행 | 이용내역 상세 | `requestIbkBizCardTransactionDetail()` | `getIbkBizCardTransactionDetail()` |
+| IBK기업은행 | 월별 이용금액 | `requestIbkBizMonthlyUsage()` | `getIbkBizMonthlyUsage()` |
+| IBK기업은행 | 결제 예정금액 | `requestIbkBizNextPayment()` | `getIbkBizNextPayment()` |
+| IBK기업은행 | 이용대금 명세서 | `requestIbkBizStatement()` | `getIbkBizStatement()` |
+| IBK기업은행 | 연체내역 | `requestIbkBizOverdue()` | `getIbkBizOverdue()` |
+| IBK기업은행 | 전표내역 | `requestIbkBizSlipHistory()` | `getIbkBizSlipHistory()` |
+| IBK기업은행 | 교통카드 이용내역 | `requestIbkBizTransitHistory()` | `getIbkBizTransitHistory()` |
 
 ## Core document workflows and verification
 

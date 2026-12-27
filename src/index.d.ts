@@ -2162,6 +2162,7 @@ export class ApickClient {
 	buildingStdValue(input: { address?: string; pnu?: string; dong?: string; ho?: string; year?: number | string; land_area?: number; page?: number; page_size?: number }): Promise<ApickResult>;
 	/** 주택 시가인정액 조회. base_date(YYYY-MM-DD)와 address 또는 pnu 필수 */
 	houseMarketValue(input: { base_date: string; address?: string; pnu?: string; dong?: string; ho?: string; area_within_5pct?: string; price_within_5pct?: string; outside_period?: string }): Promise<ApickResult>;
+	propertyTradeCases(input: { property_type: 'apartment' | 'rowhouse' | 'detached' | 'officetel' | 'presale' | 'commercial' | 'land' | 'factory'; address?: string; pnu?: string; base_date?: string; period_months?: number | string; area_sqm?: number | string; limit?: number | string }): Promise<ApickResult>;
 	/** 입지 종합 점수 */
 	geoSiteScore(input?: Record<string, unknown>): Promise<ApickResult>;
 	/** 주소록 중복·권역 정비 필수 입력: addresses */

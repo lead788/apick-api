@@ -1,3 +1,9 @@
+## 6.54.0 (2026-12-27)
+
+- 부동산 거래사례 조회 `propertyTradeCases` 를 추가했습니다. 주소 또는 PNU와 부동산 유형(`property_type`)을 보내면 기준일자 주변의 매매 거래를 같은 필지(`data.same_parcel`)와 같은 법정동(`data.same_area`)으로 나눠 돌려줍니다. 지식산업센터는 `factory` 입니다.
+- 거래가 없으면 `data.found` 가 `false` 이고 과금하지 않습니다. 기존 호출은 그대로 동작합니다.
+- Added `propertyTradeCases`: Korean real-estate sale cases by address or PNU and property type, grouped by parcel and by legal district. Lookups with no cases are not charged.
+
 ## 6.53.0 (2026-12-27)
 
 - KB국민카드 법인카드 조회 5종을 추가했습니다: 이용대금 명세서(`requestKbcardBizStatement`), 결제 예정내역(`requestKbcardBizNextPayment`), 연체현황(`requestKbcardBizOverdue`), 월별 사용액(`requestKbcardBizMonthlyUsage`), 매입전표(`requestKbcardBizSlipHistory`). 결과는 같은 이름의 `getKbcardBiz*` 로 받습니다.

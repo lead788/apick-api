@@ -441,6 +441,7 @@ const result = await client.getFamilyCertBasic(data.transactionId);
 | `removeWatermarkVideo({ video, regions, rights_confirmed: '1' })` | 동영상 고정 워터마크 제거(2분 이하, 편집 권한이 있는 파일만) | MP4 |
 | `buildingStdValue({ address, dong, ho, page_size })` | 건축물 시가표준액 조회(address 또는 pnu 중 하나, 금액 상태 `data.value_status`) | JSON |
 | `houseMarketValue(input)` | 주택 시가인정액 조회(필수 입력: base_date, address 또는 pnu) | JSON |
+| `propertyTradeCases({ property_type, address, base_date })` | 부동산 거래사례 조회(필수 입력: property_type, address 또는 pnu). 같은 필지 `data.same_parcel`, 같은 법정동 `data.same_area` | JSON |
 | `requestCadastralMap(input)` / `getCadastralMap(transactionId)` | 지적도 등본 발급(address 또는 pnu 중 하나) | JSON |
 | `requestForestMap(input)` / `getForestMap(transactionId)` | 임야도 등본 발급(address 또는 pnu 중 하나) | JSON |
 | `registryAiAnalysis(params)` | 등기부등본 AI 권리분석 | JSON 또는 PDF |

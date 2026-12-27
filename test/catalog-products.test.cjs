@@ -173,7 +173,7 @@ test('watermark removal uploads files and sends the rights confirmation', async 
 test('property value lookups and map issuance call their own endpoints', async () => {
 	const { calls, client } = recorder();
 	const address = '서울특별시 가상구 가상로 1';
-	for (const [method, path, input] of [['buildingStdValue', 'building_std_value', { address, dong: '7층', ho: 'B-87호', page_size: '5000' }], ['houseMarketValue', 'house_market_value', { address, base_date: '2026-12-01' }], ['requestCadastralMap', 'req_cadastral_map', { address }], ['requestForestMap', 'req_forest_map', { address }]]) {
+	for (const [method, path, input] of [['buildingStdValue', 'building_std_value', { address, dong: '7층', ho: 'B-87호', page_size: '5000' }], ['houseMarketValue', 'house_market_value', { address, base_date: '2026-12-01' }], ['propertyTradeCases', 'property_trade_cases', { property_type: 'factory', address, period_months: '12' }], ['requestCadastralMap', 'req_cadastral_map', { address }], ['requestForestMap', 'req_forest_map', { address }]]) {
 		await client[method](input);
 		assert.equal(calls.at(-1).url, 'https://api.example.test/rest/' + path);
 		assert.deepEqual(Object.fromEntries(calls.at(-1).body), input);

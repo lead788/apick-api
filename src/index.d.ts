@@ -2352,6 +2352,16 @@ export class ApickClient {
 	getKbcardBizTransactionHistory(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
 	requestKbcardBizTransactionDetail(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
 	getKbcardBizTransactionDetail(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	requestKbcardBizStatement(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getKbcardBizStatement(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	requestKbcardBizNextPayment(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getKbcardBizNextPayment(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	requestKbcardBizOverdue(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getKbcardBizOverdue(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	requestKbcardBizMonthlyUsage(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getKbcardBizMonthlyUsage(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	requestKbcardBizSlipHistory(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getKbcardBizSlipHistory(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
 	requestHanaBizCardList(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
 	getHanaBizCardList(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
 	requestHanaBizCardTransactionHistory(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;

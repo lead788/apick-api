@@ -1529,6 +1529,11 @@ const result = await client.getKbcardBizTransactionHistory(accepted.data.transac
 | KB국민카드 | 카드 상세 | `requestKbcardBizCardDetail()` | `getKbcardBizCardDetail()` |
 | KB국민카드 | 이용내역 | `requestKbcardBizTransactionHistory()` | `getKbcardBizTransactionHistory()` |
 | KB국민카드 | 이용내역 상세 | `requestKbcardBizTransactionDetail()` | `getKbcardBizTransactionDetail()` |
+| KB국민카드 | 이용대금 명세서 | `requestKbcardBizStatement()` | `getKbcardBizStatement()` |
+| KB국민카드 | 결제 예정내역 | `requestKbcardBizNextPayment()` | `getKbcardBizNextPayment()` |
+| KB국민카드 | 연체현황 | `requestKbcardBizOverdue()` | `getKbcardBizOverdue()` |
+| KB국민카드 | 월별 사용액 | `requestKbcardBizMonthlyUsage()` | `getKbcardBizMonthlyUsage()` |
+| KB국민카드 | 매입전표 | `requestKbcardBizSlipHistory()` | `getKbcardBizSlipHistory()` |
 | 하나은행 | 카드목록 | `requestHanaBizCardList()` | `getHanaBizCardList()` |
 | 하나은행 | 이용내역 | `requestHanaBizCardTransactionHistory()` | `getHanaBizCardTransactionHistory()` |
 | 하나카드 | 카드목록 | `requestHanacardBizCardList()` | `getHanacardBizCardList()` |

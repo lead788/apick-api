@@ -1,3 +1,9 @@
+## 6.53.0 (2026-12-27)
+
+- KB국민카드 법인카드 조회 5종을 추가했습니다: 이용대금 명세서(`requestKbcardBizStatement`), 결제 예정내역(`requestKbcardBizNextPayment`), 연체현황(`requestKbcardBizOverdue`), 월별 사용액(`requestKbcardBizMonthlyUsage`), 매입전표(`requestKbcardBizSlipHistory`). 결과는 같은 이름의 `getKbcardBiz*` 로 받습니다.
+- 월별 사용액과 매입전표는 `cardNumber` 가 필요합니다. 기존 호출은 그대로 동작합니다.
+- Added five KB Kookmin Card corporate card lookups: statement, upcoming payment, overdue status, monthly usage and slip history. Monthly usage and slip history require `cardNumber`. Existing calls keep working.
+
 ## 6.52.0 (2026-12-26)
 
 - `registryCorporateSearch` 를 상호로도 부를 수 있습니다: `{ corpName, registryOffice, page }`. `registryOffice`(관할 등기소)를 생략하면 전국에서 찾습니다. 번호로 찾는 기존 호출은 그대로 동작합니다.

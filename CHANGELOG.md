@@ -1,3 +1,10 @@
+## 6.55.2 (2026-12-27)
+
+- `irosMonitorRegister`·`registryCaseStatus` 의 입력 설명을 갱신했습니다. 부동산은 본인의 등기소 회원 계정(`login_id`·`login_pw`)이 필요하고, `lot_no` 는 등기사항증명서에 적힌 고유번호 14자리입니다. 필지번호는 쓸 수 없습니다. 법인은 그대로입니다.
+- `registryCaseStatus`: 같은 등기소 계정은 5초에 한 번만 조회할 수 있고(429), 같은 조회는 3시간 동안 앞선 결과(`is_cached: true`)를 돌려줍니다. 짧은 시간에 지나치게 조회해 등기소가 검색을 차단하면 `search_limited: true` 로 알리며 이때도 차감됩니다.
+- 메서드는 바뀌지 않았습니다.
+- Updated inputs of `irosMonitorRegister` and `registryCaseStatus`. Real-estate requests now need your own registry office account (`login_id`, `login_pw`), and `lot_no` is the 14-digit number printed on the registry certificate. Corporate requests are unchanged. One lookup per registry account every 5 seconds (429); repeated lookups return the earlier result for 3 hours; lookups blocked by the registry office (`search_limited: true`) are charged. No method changes.
+
 ## 6.55.1 (2026-12-27)
 
 - `buildingStdValue` 응답의 금액 항목 설명을 추가했습니다. 줄마다 원래 금액(`original_std_value`)과 계산된 금액(`calculated_std_value`, 계산하지 않은 줄은 `null`)을 나눠 돌려주며, 원래 금액의 종류는 `original_type` 으로 확인합니다. 실제로 쓸 금액은 전과 같이 `std_value` 입니다.

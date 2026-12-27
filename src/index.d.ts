@@ -2550,7 +2550,7 @@ export class ApickClient {
 	krasReportJobsStatus(input: Record<string, unknown>): Promise<ApickResult>;
 	/** 부동산종합보고서 PDF 다운로드 필수 입력: job_id */
 	krasReportJobsPdf(input: Record<string, unknown>): Promise<ApickBinaryResult>;
-	/** 등기 변동 모니터링 등록 필수 입력: target_type */
+	/** 등기 변동 모니터링 등록 필수 입력: target_type. 부동산은 lot_no(고유번호 14자리)·owner_name·login_id·login_pw(본인의 등기소 회원 계정)도 필수 */
 	irosMonitorRegister(input: Record<string, unknown>): Promise<ApickResult>;
 	/** 등기 변동 모니터링 상태 필수 입력: target_id */
 	irosMonitorStatus(input: Record<string, unknown>): Promise<ApickResult>;
@@ -2679,7 +2679,7 @@ export class ApickClient {
 	/** 건축물 소유자 일치 확인 접수 */
 	requestBuildingOwnerMatch(input: ApprovalRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
 	getBuildingOwnerMatch(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
-	/** 등기신청사건 처리현황 필수 입력: target_type */
+	/** 등기신청사건 처리현황 필수 입력: target_type. 부동산은 lot_no(고유번호 14자리)·owner_name·login_id·login_pw(본인의 등기소 회원 계정)도 필수. 같은 등기소 계정은 5초에 한 번만 조회할 수 있다(429) */
 	registryCaseStatus(input: Record<string, unknown>): Promise<ApickResult>;
 	/** 제재명단 조회(AML 스크리닝) 필수 입력: name */
 	sanctionsScreening(input: Record<string, unknown>): Promise<ApickResult>;

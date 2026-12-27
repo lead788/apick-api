@@ -1,3 +1,9 @@
+## 6.55.0 (2026-12-27)
+
+- 카드사 법인카드 조회 20종의 제공을 중단했습니다: BC카드·신한카드 한도, 하나카드·현대카드·롯데카드·NH농협카드·삼성카드·우리카드의 카드목록·이용내역·한도. 설명서에서 빼고 타입에 `@deprecated` 를 표시했습니다. 기존 코드가 깨지지 않도록 메서드는 남겨 둡니다.
+- KB국민카드와 은행(IBK기업은행·하나은행·신한은행·우리은행)의 법인카드 조회는 그대로 쓸 수 있습니다.
+- 20 corporate card lookups (BC, Shinhan Card, Hana Card, Hyundai, Lotte, NH, Samsung and Woori Card) are no longer available. The methods stay for compatibility and are marked `@deprecated`. KB Kookmin Card and bank-issued corporate card lookups are unchanged.
+
 ## 6.54.0 (2026-12-27)
 
 - 부동산 거래사례 조회 `propertyTradeCases` 를 추가했습니다. 주소 또는 PNU와 부동산 유형(`property_type`)을 보내면 기준일자 주변의 매매 거래를 같은 필지(`data.same_parcel`)와 같은 법정동(`data.same_area`)으로 나눠 돌려줍니다. 지식산업센터는 `factory` 입니다.

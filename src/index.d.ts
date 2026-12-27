@@ -2291,11 +2291,17 @@ export class ApickClient {
 	getWooriBizTransferLimit(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
 	requestNhBizTransferLimit(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
 	getNhBizTransferLimit(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** @deprecated 2026-12-27부터 제공하지 않는 상품입니다. Not available since 2026-12-27. */
 	requestBccardBizCardLimit(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	/** @deprecated 2026-12-27부터 제공하지 않는 상품입니다. Not available since 2026-12-27. */
 	getBccardBizCardLimit(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** @deprecated 2026-12-27부터 제공하지 않는 상품입니다. Not available since 2026-12-27. */
 	requestShinhancardBizCardLimit(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	/** @deprecated 2026-12-27부터 제공하지 않는 상품입니다. Not available since 2026-12-27. */
 	getShinhancardBizCardLimit(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** @deprecated 2026-12-27부터 제공하지 않는 상품입니다. Not available since 2026-12-27. */
 	requestHanacardBizCardLimit(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	/** @deprecated 2026-12-27부터 제공하지 않는 상품입니다. Not available since 2026-12-27. */
 	getHanacardBizCardLimit(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
 	requestHanaBizCardLimit(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
 	getHanaBizCardLimit(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
@@ -2303,35 +2309,65 @@ export class ApickClient {
 	getWooriBizCardLimit(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
 	requestShinhanBizCardLimit(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
 	getShinhanBizCardLimit(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** @deprecated 2026-12-27부터 제공하지 않는 상품입니다. Not available since 2026-12-27. */
 	requestLottecardBizCardList(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	/** @deprecated 2026-12-27부터 제공하지 않는 상품입니다. Not available since 2026-12-27. */
 	getLottecardBizCardList(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** @deprecated 2026-12-27부터 제공하지 않는 상품입니다. Not available since 2026-12-27. */
 	requestLottecardBizTransactionHistory(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	/** @deprecated 2026-12-27부터 제공하지 않는 상품입니다. Not available since 2026-12-27. */
 	getLottecardBizTransactionHistory(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** @deprecated 2026-12-27부터 제공하지 않는 상품입니다. Not available since 2026-12-27. */
 	requestLottecardBizCardLimit(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	/** @deprecated 2026-12-27부터 제공하지 않는 상품입니다. Not available since 2026-12-27. */
 	getLottecardBizCardLimit(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** @deprecated 2026-12-27부터 제공하지 않는 상품입니다. Not available since 2026-12-27. */
 	requestSamsungcardBizCardList(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	/** @deprecated 2026-12-27부터 제공하지 않는 상품입니다. Not available since 2026-12-27. */
 	getSamsungcardBizCardList(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** @deprecated 2026-12-27부터 제공하지 않는 상품입니다. Not available since 2026-12-27. */
 	requestSamsungcardBizTransactionHistory(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	/** @deprecated 2026-12-27부터 제공하지 않는 상품입니다. Not available since 2026-12-27. */
 	getSamsungcardBizTransactionHistory(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** @deprecated 2026-12-27부터 제공하지 않는 상품입니다. Not available since 2026-12-27. */
 	requestSamsungcardBizCardLimit(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	/** @deprecated 2026-12-27부터 제공하지 않는 상품입니다. Not available since 2026-12-27. */
 	getSamsungcardBizCardLimit(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** @deprecated 2026-12-27부터 제공하지 않는 상품입니다. Not available since 2026-12-27. */
 	requestWooricardBizCardList(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	/** @deprecated 2026-12-27부터 제공하지 않는 상품입니다. Not available since 2026-12-27. */
 	getWooricardBizCardList(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** @deprecated 2026-12-27부터 제공하지 않는 상품입니다. Not available since 2026-12-27. */
 	requestWooricardBizTransactionHistory(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	/** @deprecated 2026-12-27부터 제공하지 않는 상품입니다. Not available since 2026-12-27. */
 	getWooricardBizTransactionHistory(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** @deprecated 2026-12-27부터 제공하지 않는 상품입니다. Not available since 2026-12-27. */
 	requestWooricardBizCardLimit(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	/** @deprecated 2026-12-27부터 제공하지 않는 상품입니다. Not available since 2026-12-27. */
 	getWooricardBizCardLimit(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** @deprecated 2026-12-27부터 제공하지 않는 상품입니다. Not available since 2026-12-27. */
 	requestNhcardBizCardList(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	/** @deprecated 2026-12-27부터 제공하지 않는 상품입니다. Not available since 2026-12-27. */
 	getNhcardBizCardList(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** @deprecated 2026-12-27부터 제공하지 않는 상품입니다. Not available since 2026-12-27. */
 	requestNhcardBizTransactionHistory(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	/** @deprecated 2026-12-27부터 제공하지 않는 상품입니다. Not available since 2026-12-27. */
 	getNhcardBizTransactionHistory(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** @deprecated 2026-12-27부터 제공하지 않는 상품입니다. Not available since 2026-12-27. */
 	requestNhcardBizCardLimit(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	/** @deprecated 2026-12-27부터 제공하지 않는 상품입니다. Not available since 2026-12-27. */
 	getNhcardBizCardLimit(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** @deprecated 2026-12-27부터 제공하지 않는 상품입니다. Not available since 2026-12-27. */
 	requestHyundaicardBizCardList(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	/** @deprecated 2026-12-27부터 제공하지 않는 상품입니다. Not available since 2026-12-27. */
 	getHyundaicardBizCardList(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** @deprecated 2026-12-27부터 제공하지 않는 상품입니다. Not available since 2026-12-27. */
 	requestHyundaicardBizTransactionHistory(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	/** @deprecated 2026-12-27부터 제공하지 않는 상품입니다. Not available since 2026-12-27. */
 	getHyundaicardBizTransactionHistory(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** @deprecated 2026-12-27부터 제공하지 않는 상품입니다. Not available since 2026-12-27. */
 	requestHyundaicardBizCardLimit(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	/** @deprecated 2026-12-27부터 제공하지 않는 상품입니다. Not available since 2026-12-27. */
 	getHyundaicardBizCardLimit(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
 	requestWooriBizAccountList(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
 	getWooriBizAccountList(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
@@ -2367,9 +2403,13 @@ export class ApickClient {
 	getHanaBizCardList(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
 	requestHanaBizCardTransactionHistory(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
 	getHanaBizCardTransactionHistory(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** @deprecated 2026-12-27부터 제공하지 않는 상품입니다. Not available since 2026-12-27. */
 	requestHanacardBizCardList(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	/** @deprecated 2026-12-27부터 제공하지 않는 상품입니다. Not available since 2026-12-27. */
 	getHanacardBizCardList(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** @deprecated 2026-12-27부터 제공하지 않는 상품입니다. Not available since 2026-12-27. */
 	requestHanacardBizTransactionHistory(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	/** @deprecated 2026-12-27부터 제공하지 않는 상품입니다. Not available since 2026-12-27. */
 	getHanacardBizTransactionHistory(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
 	requestShinhanBizCardList(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
 	getShinhanBizCardList(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;

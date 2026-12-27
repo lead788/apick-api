@@ -1,3 +1,9 @@
+## 6.55.1 (2026-12-27)
+
+- `buildingStdValue` 응답의 금액 항목 설명을 추가했습니다. 줄마다 원래 금액(`original_std_value`)과 계산된 금액(`calculated_std_value`, 계산하지 않은 줄은 `null`)을 나눠 돌려주며, 원래 금액의 종류는 `original_type` 으로 확인합니다. 실제로 쓸 금액은 전과 같이 `std_value` 입니다.
+- 고시된 금액에는 층·용도 등의 가감산율이 이미 들어 있으므로 층별 감산율을 다시 적용하지 마세요. 메서드와 입력은 바뀌지 않았습니다.
+- Documented the amount fields of `buildingStdValue`: `original_std_value` with `original_type`, and `calculated_std_value` (`null` when not calculated). `std_value` is still the amount to use. Announced amounts already include floor and use adjustments. No API changes.
+
 ## 6.55.0 (2026-12-27)
 
 - 카드사 법인카드 조회 20종의 제공을 중단했습니다: BC카드·신한카드 한도, 하나카드·현대카드·롯데카드·NH농협카드·삼성카드·우리카드의 카드목록·이용내역·한도. 설명서에서 빼고 타입에 `@deprecated` 를 표시했습니다. 기존 코드가 깨지지 않도록 메서드는 남겨 둡니다.

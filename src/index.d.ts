@@ -2157,6 +2157,8 @@ export class ApickClient {
 	 * 건축물 시가표준액 조회. address 또는 pnu(19자리) 중 하나 필수.
 	 * dong 은 `101동`·`A동`·`7층`, ho 는 `1401`·`B-87호`·`지하101호` 처럼 건물에 적힌 표기로도 보낼 수 있습니다.
 	 * 금액의 상태는 `data.value_status` 로 확인합니다: confirmed(고시된 금액) · calculated(빠진 줄을 계산) · provisional(고시 전 금액) · partial(섞임) · unchecked · yearly_list(지난 연도).
+	 * 금액은 `data.items[]` 에 나눠 담깁니다: std_value(실제로 쓸 금액) · original_std_value(원래 금액, 종류는 original_type) · calculated_std_value(계산된 금액, 계산하지 않은 줄은 null) · listed_value(고시 전 금액, 참고용).
+	 * 고시된 금액에는 가감산율이 이미 들어 있으므로 층별 감산율을 다시 적용하지 않습니다.
 	 * page_size 는 1~5000(기본 200)이며 합계는 늘 전체 기준입니다.
 	 */
 	buildingStdValue(input: { address?: string; pnu?: string; dong?: string; ho?: string; year?: number | string; land_area?: number; page?: number; page_size?: number }): Promise<ApickResult>;

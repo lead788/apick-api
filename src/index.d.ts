@@ -834,7 +834,8 @@ export interface RegistryRealestateJobOptions {
 	readonly includeCancelled?: boolean;
 	/** 공동담보목록 포함 여부, 기본 true. false 면 목록이 온라인 발급 한도를 넘을 때만 빼고 발급한다 */
 	readonly includeJointCollateral?: boolean;
-	readonly publishResidentNo?: boolean;
+	/** 주민등록번호 비공개 발급만 됩니다. true 는 서버가 400 으로 거절합니다(차감 없음) */
+	readonly publishResidentNo?: false;
 	/** 같은 접수를 다시 보낼 때 중복 접수·과금을 막는 키 */
 	readonly idempotencyKey?: string;
 }
@@ -2679,7 +2680,7 @@ export class ApickClient {
 	/** 건축물 소유자 일치 확인 접수 */
 	requestBuildingOwnerMatch(input: ApprovalRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
 	getBuildingOwnerMatch(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
-	/** 등기신청사건 처리현황 필수 입력: target_type. 부동산은 lot_no(고유번호 14자리)·owner_name·login_id·login_pw(본인의 등기소 회원 계정)도 필수. 같은 등기소 계정은 5초에 한 번만 조회할 수 있다(429) */
+	/** 등기신청사건 처리현황 필수 입력: target_type. 부동산은 lot_no(고유번호 14자리)·owner_name·login_id·login_pw(본인의 등기소 회원 계정)도 필수. 같은 등기소 계정은 5초에 한 번만 조회할 수 있다(429) 저장 결과를 쓰지 않고 새로 조회하려면 no_cache: true. */
 	registryCaseStatus(input: Record<string, unknown>): Promise<ApickResult>;
 	/** 제재명단 조회(AML 스크리닝) 필수 입력: name */
 	sanctionsScreening(input: Record<string, unknown>): Promise<ApickResult>;

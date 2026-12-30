@@ -17,8 +17,8 @@ const apick = new ApickClient(process.env.APICK_API_KEY);
 
 | 기능 Function | SDK 메서드 Method | REST |
 | --- | --- | --- |
-| 대출금리 조회 / Loan interest rate lookup | 아래 REST 호출 / use the REST call below | `POST /rest/loan_interest_rate` |
-| 국제금리 조회 / International interest rate lookup | 아래 REST 호출 / use the REST call below | `POST /rest/intl_interest_rate` |
+| 대출금리 조회 / Loan interest rate lookup | `apick.loanInterestRate()` | `POST /rest/loan_interest_rate` |
+| 국제금리 조회 / International interest rate lookup | `apick.intlInterestRate()` | `POST /rest/intl_interest_rate` |
 
 메서드의 인자 형태는 [`apick-api` README](../README.md)의 해당 항목을 확인하세요. / See the matching entry in the [`apick-api` README](../README.md) for the exact argument shape.
 
@@ -28,7 +28,7 @@ const apick = new ApickClient(process.env.APICK_API_KEY);
 
 ### 대출금리 조회 / Loan interest rate lookup
 
-- **하는 일 / Purpose**: 대출금리 조회 / Loan interest rate lookup. REST `POST /rest/loan_interest_rate`, 10P / 10 P.
+- **하는 일 / Purpose**: 대출금리 조회 / Loan interest rate lookup. REST `POST /rest/loan_interest_rate`, 15P / 15 P.
 - **필수 입력 / Required input**: -.
 
 **REST 호출 예 / REST example**
@@ -68,7 +68,7 @@ curl -X POST https://apick.app/rest/intl_interest_rate \
   },
   "api": {
     "success": true,
-    "cost": 10,
+    "cost": 15,
     "ms": 288,
     "pl_id": 1252135
   }
@@ -90,7 +90,7 @@ curl -X POST https://apick.app/rest/intl_interest_rate \
 
 ### 국제금리 조회 / International interest rate lookup
 
-- **하는 일 / Purpose**: 국제금리 조회 / International interest rate lookup. REST `POST /rest/intl_interest_rate`, 10P / 10 P.
+- **하는 일 / Purpose**: 국제금리 조회 / International interest rate lookup. REST `POST /rest/intl_interest_rate`, 15P / 15 P.
 - **필수 입력 / Required input**: -.
 
 **입력값 / Parameters**
@@ -123,7 +123,7 @@ curl -X POST https://apick.app/rest/intl_interest_rate \
   },
   "api": {
     "success": true,
-    "cost": 10,
+    "cost": 15,
     "ms": 301,
     "pl_id": 1252136
   }

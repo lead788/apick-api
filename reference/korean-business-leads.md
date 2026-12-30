@@ -17,9 +17,9 @@ const apick = new ApickClient(process.env.APICK_API_KEY);
 
 | 기능 Function | SDK 메서드 Method | REST |
 | --- | --- | --- |
-| 마케팅 채널 사업자 검색 / Marketing channel business search | 아래 REST 호출 / use the REST call below | `POST /rest/biz_search_marketing` |
-| 휴대폰 번호 보유 사업자 검색 / Businesses with mobile numbers search | 아래 REST 호출 / use the REST call below | `POST /rest/biz_search_mobile` |
-| 이메일 보유 사업자 검색 / Businesses with email search | 아래 REST 호출 / use the REST call below | `POST /rest/biz_search_email` |
+| 마케팅 채널 사업자 검색 / Marketing channel business search | `apick.bizSearchMarketing()` | `POST /rest/biz_search_marketing` |
+| 휴대폰 번호 보유 사업자 검색 / Businesses with mobile numbers search | `apick.bizSearchMobile()` | `POST /rest/biz_search_mobile` |
+| 이메일 보유 사업자 검색 / Businesses with email search | `apick.bizSearchEmail()` | `POST /rest/biz_search_email` |
 
 메서드의 인자 형태는 [`apick-api` README](../README.md)의 해당 항목을 확인하세요. / See the matching entry in the [`apick-api` README](../README.md) for the exact argument shape.
 
@@ -29,7 +29,7 @@ const apick = new ApickClient(process.env.APICK_API_KEY);
 
 ### 마케팅 채널 사업자 검색 / Marketing channel business search
 
-- **하는 일 / Purpose**: 마케팅 채널 사업자 검색 / Marketing channel business search. REST `POST /rest/biz_search_marketing`, 20P / 20 P.
+- **하는 일 / Purpose**: 마케팅 채널 사업자 검색 / Marketing channel business search. REST `POST /rest/biz_search_marketing`, 30P / 30 P.
 - **필수 입력 / Required input**: -.
 
 **REST 호출 예 / REST example**
@@ -76,20 +76,15 @@ curl -X POST https://apick.app/rest/biz_search_mobile \
       {
         "id": "doc-01",
         "name": "에이픽테크 주식회사",
-        "name_raw": "에이픽테크 주식회사",
-        "biz_no": "1234567890",
         "ceo_name": "홍길동",
         "addr": "서울특별시 강남구",
-        "industry_name": "소프트웨어 개발",
-        "status": "active",
-        "status_label": "영업",
-        "founded_at": "2023-01"
+        "biz_no": "1234567890"
       }
     ]
   },
   "api": {
     "success": true,
-    "cost": 20,
+    "cost": 30,
     "ms": 154,
     "pl_id": 1092834
   }
@@ -107,14 +102,10 @@ curl -X POST https://apick.app/rest/biz_search_mobile \
 | `data.items[].name` | string | 회사명(상호)입니다. | Company name (trade name). |
 | `data.items[].ceo_name` | string | 대표자명입니다. | Representative name. |
 | `data.items[].addr` | string | 사업장 소재지(시군구)입니다. | Business location (city/district). |
-| `data.items[].industry_name` | string | 업종명입니다. | Industry name. |
-| `data.items[].status` | string | 사업자상태(active, closed, suspended)입니다. | Business status (active, closed, suspended). |
-| `data.items[].status_label` | string | 한글 사업자상태(영업, 폐업, 휴업)입니다. | Business status in Korean (영업, 폐업, 휴업). |
-| `data.items[].founded_at` | string | 설립 또는 개업 연월입니다. | Year and month of establishment or opening. |
 
 ### 휴대폰 번호 보유 사업자 검색 / Businesses with mobile numbers search
 
-- **하는 일 / Purpose**: 휴대폰 번호 보유 사업자 검색 / Businesses with mobile numbers search. REST `POST /rest/biz_search_mobile`, 20P / 20 P.
+- **하는 일 / Purpose**: 휴대폰 번호 보유 사업자 검색 / Businesses with mobile numbers search. REST `POST /rest/biz_search_mobile`, 30P / 30 P.
 - **필수 입력 / Required input**: -.
 
 **REST 호출 예 / REST example**
@@ -161,20 +152,15 @@ curl -X POST https://apick.app/rest/biz_search_email \
       {
         "id": "doc-01",
         "name": "에이픽테크 주식회사",
-        "name_raw": "에이픽테크 주식회사",
-        "biz_no": "1234567890",
         "ceo_name": "홍길동",
         "addr": "서울특별시 강남구",
-        "industry_name": "소프트웨어 개발",
-        "status": "active",
-        "status_label": "영업",
-        "founded_at": "2023-01"
+        "biz_no": "1234567890"
       }
     ]
   },
   "api": {
     "success": true,
-    "cost": 20,
+    "cost": 30,
     "ms": 154,
     "pl_id": 1092834
   }
@@ -192,14 +178,10 @@ curl -X POST https://apick.app/rest/biz_search_email \
 | `data.items[].name` | string | 회사명(상호)입니다. | Company name (trade name). |
 | `data.items[].ceo_name` | string | 대표자명입니다. | Representative name. |
 | `data.items[].addr` | string | 사업장 소재지(시군구)입니다. | Business location (city/district). |
-| `data.items[].industry_name` | string | 업종명입니다. | Industry name. |
-| `data.items[].status` | string | 사업자상태(active, closed, suspended)입니다. | Business status (active, closed, suspended). |
-| `data.items[].status_label` | string | 한글 사업자상태(영업, 폐업, 휴업)입니다. | Business status in Korean (영업, 폐업, 휴업). |
-| `data.items[].founded_at` | string | 설립 또는 개업 연월입니다. | Year and month of establishment or opening. |
 
 ### 이메일 보유 사업자 검색 / Businesses with email search
 
-- **하는 일 / Purpose**: 이메일 보유 사업자 검색 / Businesses with email search. REST `POST /rest/biz_search_email`, 20P / 20 P.
+- **하는 일 / Purpose**: 이메일 보유 사업자 검색 / Businesses with email search. REST `POST /rest/biz_search_email`, 30P / 30 P.
 - **필수 입력 / Required input**: -.
 
 **입력값 / Parameters**
@@ -237,20 +219,15 @@ curl -X POST https://apick.app/rest/biz_search_email \
       {
         "id": "doc-01",
         "name": "에이픽테크 주식회사",
-        "name_raw": "에이픽테크 주식회사",
-        "biz_no": "1234567890",
         "ceo_name": "홍길동",
         "addr": "서울특별시 강남구",
-        "industry_name": "소프트웨어 개발",
-        "status": "active",
-        "status_label": "영업",
-        "founded_at": "2023-01"
+        "biz_no": "1234567890"
       }
     ]
   },
   "api": {
     "success": true,
-    "cost": 20,
+    "cost": 30,
     "ms": 154,
     "pl_id": 1092834
   }
@@ -268,9 +245,5 @@ curl -X POST https://apick.app/rest/biz_search_email \
 | `data.items[].name` | string | 회사명(상호)입니다. | Company name (trade name). |
 | `data.items[].ceo_name` | string | 대표자명입니다. | Representative name. |
 | `data.items[].addr` | string | 사업장 소재지(시군구)입니다. | Business location (city/district). |
-| `data.items[].industry_name` | string | 업종명입니다. | Industry name. |
-| `data.items[].status` | string | 사업자상태(active, closed, suspended)입니다. | Business status (active, closed, suspended). |
-| `data.items[].status_label` | string | 한글 사업자상태(영업, 폐업, 휴업)입니다. | Business status in Korean (영업, 폐업, 휴업). |
-| `data.items[].founded_at` | string | 설립 또는 개업 연월입니다. | Year and month of establishment or opening. |
 
 

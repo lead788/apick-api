@@ -17,13 +17,13 @@ const apick = new ApickClient(process.env.APICK_API_KEY);
 
 | 기능 Function | SDK 메서드 Method | REST |
 | --- | --- | --- |
-| 가족관계증명서 조회 요청 / Family relation certificate lookup request | 아래 REST 호출 / use the REST call below | `POST /rest/req_family_cert_family` |
+| 가족관계증명서 조회 요청 / Family relation certificate lookup request | `apick.requestFamilyCertFamily()` | `POST /rest/req_family_cert_family` |
 | 가족관계증명서 결과 조회 / Family relation certificate lookup result | 아래 REST 호출 / use the REST call below | `POST /rest/get_family_cert_family` |
-| 기본증명서 조회 요청 / Basic certificate lookup request | 아래 REST 호출 / use the REST call below | `POST /rest/req_family_cert_basic` |
+| 기본증명서 조회 요청 / Basic certificate lookup request | `apick.requestFamilyCertBasic()` | `POST /rest/req_family_cert_basic` |
 | 기본증명서 결과 조회 / Basic certificate lookup result | 아래 REST 호출 / use the REST call below | `POST /rest/get_family_cert_basic` |
-| 혼인관계증명서 조회 요청 / Marriage relation certificate lookup request | 아래 REST 호출 / use the REST call below | `POST /rest/req_family_cert_marriage` |
+| 혼인관계증명서 조회 요청 / Marriage relation certificate lookup request | `apick.requestFamilyCertMarriage()` | `POST /rest/req_family_cert_marriage` |
 | 혼인관계증명서 결과 조회 / Marriage relation certificate lookup result | 아래 REST 호출 / use the REST call below | `POST /rest/get_family_cert_marriage` |
-| 가족관계 증명서 통합 조회 요청 / Family relation certificates combined lookup request | 아래 REST 호출 / use the REST call below | `POST /rest/req_family_cert_bundle` |
+| 가족관계 증명서 통합 조회 요청 / Family relation certificates combined lookup request | `apick.requestFamilyCertBundle()` | `POST /rest/req_family_cert_bundle` |
 | 가족관계 증명서 통합 결과 조회 / Family relation certificates combined lookup result | 아래 REST 호출 / use the REST call below | `POST /rest/get_family_cert_bundle` |
 
 메서드의 인자 형태는 [`apick-api` README](../README.md)의 해당 항목을 확인하세요. / See the matching entry in the [`apick-api` README](../README.md) for the exact argument shape.
@@ -113,13 +113,38 @@ _결과 도착 / When the result is ready_
     "result": {
       "familyCertFamily": {
         "증명서": "가족관계증명서",
-        "발급기관": "대법원 전자가족관계등록시스템",
+        "발급기관": "(기관명)",
         "발급일시": "2026-12-07 20:53:00",
         "발급": {
           "문서파일명": "가족관계증명서_20261207.pdf",
           "문서크기": 152340,
           "문서해시": "9f2c...",
-          "발급문서": "JVBERi0xLjQK..."
+          "발급문서": "JVBERi0xLjQK...",
+          "PDF데이터": {
+            "사용가능": true,
+            "페이지수": 1,
+            "문서제목": "증명서",
+            "항목": {
+              "성명": "홍길동",
+              "발급일": "2026년 1월 2일"
+            },
+            "표": [
+              {
+                "쪽": 1,
+                "열": [
+                  "구분",
+                  "내용"
+                ],
+                "행": [
+                  {
+                    "구분": "1",
+                    "내용": "예시"
+                  }
+                ]
+              }
+            ],
+            "텍스트": "문서확인번호 0000-0000-0000-0000 ..."
+          }
         }
       }
     },
@@ -139,11 +164,11 @@ _결과 도착 / When the result is ready_
 
 | 필드 Field | 타입 Type | 설명 | Description |
 | --- | --- | --- | --- |
-| `data` | object | 인증 요청 결과 | Authentication request result |
+| `data` | object | 발급 접수 결과 | Issuance submission result |
 | `data.schemaVersion` | string | 결과 스키마 버전 (고정값: "1.0") | Result schema version (fixed value: "1.0") |
 | `data.transactionId` | string | 결과 조회에 사용하는 트랜잭션 ID | Transaction ID used for result lookup |
 | `data.product` | string | 조회 항목 코드. 결과조회에도 같은 값이 오므로 어느 항목의 결과인지 대조할 수 있습니다. | Lookup item code. The same value is returned in result lookup, so you can match which item the result belongs to. |
-| `data.status` | string | 처리 상태 (AUTH_REQUESTED: 인증 요청 완료) | Processing status (AUTH_REQUESTED: authentication request completed) |
+| `data.status` | string | 처리 상태 (AUTH_REQUESTED: 발급 접수 완료) | - |
 | `data.message` | string | 상태 메시지 (고정값: "인증 대기중입니다.") | Status message (fixed value: "인증 대기중입니다.") |
 | `data.approvals` | integer | 사용자가 휴대폰에서 승인해야 하는 횟수. 같은 인증으로 처리되는 조회는 묶음이어도 1회입니다. | Number of times the user must approve on their phone. Lookups handled by the same authentication count as 1 even when bundled. |
 | `data.resultAvailable` | boolean | 결과 데이터 포함 여부. 인증 요청 응답은 항상 false 입니다. | Whether result data is included. Always false in the authentication request response. |
@@ -166,7 +191,7 @@ _결과 도착 / When the result is ready_
 
 ### 가족관계증명서 결과 조회 / Family relation certificate lookup result
 
-- **하는 일 / Purpose**: 가족관계증명서 결과 조회 / Family relation certificate lookup result. REST `POST /rest/get_family_cert_family`, 1회 무료, 2회부터 20P / first free, then 20 P.
+- **하는 일 / Purpose**: 가족관계증명서 결과 조회 / Family relation certificate lookup result. REST `POST /rest/get_family_cert_family`, 1회 무료, 2회부터 30P / first free, then 30 P.
 - **필수 입력 / Required input**: `transactionId`.
 
 **REST 호출 예 / REST example**
@@ -267,13 +292,38 @@ _결과 도착 / When the result is ready_
     "result": {
       "familyCertBasic": {
         "증명서": "가족관계증명서",
-        "발급기관": "대법원 전자가족관계등록시스템",
+        "발급기관": "(기관명)",
         "발급일시": "2026-12-07 20:53:00",
         "발급": {
           "문서파일명": "가족관계증명서_20261207.pdf",
           "문서크기": 152340,
           "문서해시": "9f2c...",
-          "발급문서": "JVBERi0xLjQK..."
+          "발급문서": "JVBERi0xLjQK...",
+          "PDF데이터": {
+            "사용가능": true,
+            "페이지수": 1,
+            "문서제목": "증명서",
+            "항목": {
+              "성명": "홍길동",
+              "발급일": "2026년 1월 2일"
+            },
+            "표": [
+              {
+                "쪽": 1,
+                "열": [
+                  "구분",
+                  "내용"
+                ],
+                "행": [
+                  {
+                    "구분": "1",
+                    "내용": "예시"
+                  }
+                ]
+              }
+            ],
+            "텍스트": "문서확인번호 0000-0000-0000-0000 ..."
+          }
         }
       }
     },
@@ -293,11 +343,11 @@ _결과 도착 / When the result is ready_
 
 | 필드 Field | 타입 Type | 설명 | Description |
 | --- | --- | --- | --- |
-| `data` | object | 인증 요청 결과 | Authentication request result |
+| `data` | object | 발급 접수 결과 | Issuance submission result |
 | `data.schemaVersion` | string | 결과 스키마 버전 (고정값: "1.0") | Result schema version (fixed value: "1.0") |
 | `data.transactionId` | string | 결과 조회에 사용하는 트랜잭션 ID | Transaction ID used for result lookup |
 | `data.product` | string | 조회 항목 코드. 결과조회에도 같은 값이 오므로 어느 항목의 결과인지 대조할 수 있습니다. | Lookup item code. The same value is returned in result lookup, so you can match which item the result belongs to. |
-| `data.status` | string | 처리 상태 (AUTH_REQUESTED: 인증 요청 완료) | Processing status (AUTH_REQUESTED: authentication request completed) |
+| `data.status` | string | 처리 상태 (AUTH_REQUESTED: 발급 접수 완료) | - |
 | `data.message` | string | 상태 메시지 (고정값: "인증 대기중입니다.") | Status message (fixed value: "인증 대기중입니다.") |
 | `data.approvals` | integer | 사용자가 휴대폰에서 승인해야 하는 횟수. 같은 인증으로 처리되는 조회는 묶음이어도 1회입니다. | Number of times the user must approve on their phone. Lookups handled by the same authentication count as 1 even when bundled. |
 | `data.resultAvailable` | boolean | 결과 데이터 포함 여부. 인증 요청 응답은 항상 false 입니다. | Whether result data is included. Always false in the authentication request response. |
@@ -320,7 +370,7 @@ _결과 도착 / When the result is ready_
 
 ### 기본증명서 결과 조회 / Basic certificate lookup result
 
-- **하는 일 / Purpose**: 기본증명서 결과 조회 / Basic certificate lookup result. REST `POST /rest/get_family_cert_basic`, 1회 무료, 2회부터 20P / first free, then 20 P.
+- **하는 일 / Purpose**: 기본증명서 결과 조회 / Basic certificate lookup result. REST `POST /rest/get_family_cert_basic`, 1회 무료, 2회부터 30P / first free, then 30 P.
 - **필수 입력 / Required input**: `transactionId`.
 
 **REST 호출 예 / REST example**
@@ -421,13 +471,38 @@ _결과 도착 / When the result is ready_
     "result": {
       "familyCertMarriage": {
         "증명서": "가족관계증명서",
-        "발급기관": "대법원 전자가족관계등록시스템",
+        "발급기관": "(기관명)",
         "발급일시": "2026-12-07 20:53:00",
         "발급": {
           "문서파일명": "가족관계증명서_20261207.pdf",
           "문서크기": 152340,
           "문서해시": "9f2c...",
-          "발급문서": "JVBERi0xLjQK..."
+          "발급문서": "JVBERi0xLjQK...",
+          "PDF데이터": {
+            "사용가능": true,
+            "페이지수": 1,
+            "문서제목": "증명서",
+            "항목": {
+              "성명": "홍길동",
+              "발급일": "2026년 1월 2일"
+            },
+            "표": [
+              {
+                "쪽": 1,
+                "열": [
+                  "구분",
+                  "내용"
+                ],
+                "행": [
+                  {
+                    "구분": "1",
+                    "내용": "예시"
+                  }
+                ]
+              }
+            ],
+            "텍스트": "문서확인번호 0000-0000-0000-0000 ..."
+          }
         }
       }
     },
@@ -447,11 +522,11 @@ _결과 도착 / When the result is ready_
 
 | 필드 Field | 타입 Type | 설명 | Description |
 | --- | --- | --- | --- |
-| `data` | object | 인증 요청 결과 | Authentication request result |
+| `data` | object | 발급 접수 결과 | Issuance submission result |
 | `data.schemaVersion` | string | 결과 스키마 버전 (고정값: "1.0") | Result schema version (fixed value: "1.0") |
 | `data.transactionId` | string | 결과 조회에 사용하는 트랜잭션 ID | Transaction ID used for result lookup |
 | `data.product` | string | 조회 항목 코드. 결과조회에도 같은 값이 오므로 어느 항목의 결과인지 대조할 수 있습니다. | Lookup item code. The same value is returned in result lookup, so you can match which item the result belongs to. |
-| `data.status` | string | 처리 상태 (AUTH_REQUESTED: 인증 요청 완료) | Processing status (AUTH_REQUESTED: authentication request completed) |
+| `data.status` | string | 처리 상태 (AUTH_REQUESTED: 발급 접수 완료) | - |
 | `data.message` | string | 상태 메시지 (고정값: "인증 대기중입니다.") | Status message (fixed value: "인증 대기중입니다.") |
 | `data.approvals` | integer | 사용자가 휴대폰에서 승인해야 하는 횟수. 같은 인증으로 처리되는 조회는 묶음이어도 1회입니다. | Number of times the user must approve on their phone. Lookups handled by the same authentication count as 1 even when bundled. |
 | `data.resultAvailable` | boolean | 결과 데이터 포함 여부. 인증 요청 응답은 항상 false 입니다. | Whether result data is included. Always false in the authentication request response. |
@@ -474,7 +549,7 @@ _결과 도착 / When the result is ready_
 
 ### 혼인관계증명서 결과 조회 / Marriage relation certificate lookup result
 
-- **하는 일 / Purpose**: 혼인관계증명서 결과 조회 / Marriage relation certificate lookup result. REST `POST /rest/get_family_cert_marriage`, 1회 무료, 2회부터 20P / first free, then 20 P.
+- **하는 일 / Purpose**: 혼인관계증명서 결과 조회 / Marriage relation certificate lookup result. REST `POST /rest/get_family_cert_marriage`, 1회 무료, 2회부터 30P / first free, then 30 P.
 - **필수 입력 / Required input**: `transactionId`.
 
 **REST 호출 예 / REST example**
@@ -580,35 +655,110 @@ _결과 도착 / When the result is ready_
     "result": {
       "familyCertBasic": {
         "증명서": "가족관계증명서",
-        "발급기관": "대법원 전자가족관계등록시스템",
+        "발급기관": "(기관명)",
         "발급일시": "2026-12-07 20:53:00",
         "발급": {
           "문서파일명": "가족관계증명서_20261207.pdf",
           "문서크기": 152340,
           "문서해시": "9f2c...",
-          "발급문서": "JVBERi0xLjQK..."
+          "발급문서": "JVBERi0xLjQK...",
+          "PDF데이터": {
+            "사용가능": true,
+            "페이지수": 1,
+            "문서제목": "증명서",
+            "항목": {
+              "성명": "홍길동",
+              "발급일": "2026년 1월 2일"
+            },
+            "표": [
+              {
+                "쪽": 1,
+                "열": [
+                  "구분",
+                  "내용"
+                ],
+                "행": [
+                  {
+                    "구분": "1",
+                    "내용": "예시"
+                  }
+                ]
+              }
+            ],
+            "텍스트": "문서확인번호 0000-0000-0000-0000 ..."
+          }
         }
       },
       "familyCertFamily": {
         "증명서": "가족관계증명서",
-        "발급기관": "대법원 전자가족관계등록시스템",
+        "발급기관": "(기관명)",
         "발급일시": "2026-12-07 20:53:00",
         "발급": {
           "문서파일명": "가족관계증명서_20261207.pdf",
           "문서크기": 152340,
           "문서해시": "9f2c...",
-          "발급문서": "JVBERi0xLjQK..."
+          "발급문서": "JVBERi0xLjQK...",
+          "PDF데이터": {
+            "사용가능": true,
+            "페이지수": 1,
+            "문서제목": "증명서",
+            "항목": {
+              "성명": "홍길동",
+              "발급일": "2026년 1월 2일"
+            },
+            "표": [
+              {
+                "쪽": 1,
+                "열": [
+                  "구분",
+                  "내용"
+                ],
+                "행": [
+                  {
+                    "구분": "1",
+                    "내용": "예시"
+                  }
+                ]
+              }
+            ],
+            "텍스트": "문서확인번호 0000-0000-0000-0000 ..."
+          }
         }
       },
       "familyCertMarriage": {
         "증명서": "가족관계증명서",
-        "발급기관": "대법원 전자가족관계등록시스템",
+        "발급기관": "(기관명)",
         "발급일시": "2026-12-07 20:53:00",
         "발급": {
           "문서파일명": "가족관계증명서_20261207.pdf",
           "문서크기": 152340,
           "문서해시": "9f2c...",
-          "발급문서": "JVBERi0xLjQK..."
+          "발급문서": "JVBERi0xLjQK...",
+          "PDF데이터": {
+            "사용가능": true,
+            "페이지수": 1,
+            "문서제목": "증명서",
+            "항목": {
+              "성명": "홍길동",
+              "발급일": "2026년 1월 2일"
+            },
+            "표": [
+              {
+                "쪽": 1,
+                "열": [
+                  "구분",
+                  "내용"
+                ],
+                "행": [
+                  {
+                    "구분": "1",
+                    "내용": "예시"
+                  }
+                ]
+              }
+            ],
+            "텍스트": "문서확인번호 0000-0000-0000-0000 ..."
+          }
         }
       }
     },
@@ -628,11 +778,11 @@ _결과 도착 / When the result is ready_
 
 | 필드 Field | 타입 Type | 설명 | Description |
 | --- | --- | --- | --- |
-| `data` | object | 인증 요청 결과 | Authentication request result |
+| `data` | object | 발급 접수 결과 | Issuance submission result |
 | `data.schemaVersion` | string | 결과 스키마 버전 (고정값: "1.0") | Result schema version (fixed value: "1.0") |
 | `data.transactionId` | string | 결과 조회에 사용하는 트랜잭션 ID | Transaction ID used for result lookup |
 | `data.product` | string | 조회 항목 코드. 결과조회에도 같은 값이 오므로 어느 항목의 결과인지 대조할 수 있습니다. | Lookup item code. The same value is returned in result lookup, so you can match which item the result belongs to. |
-| `data.status` | string | 처리 상태 (AUTH_REQUESTED: 인증 요청 완료) | Processing status (AUTH_REQUESTED: authentication request completed) |
+| `data.status` | string | 처리 상태 (AUTH_REQUESTED: 발급 접수 완료) | - |
 | `data.message` | string | 상태 메시지 (고정값: "인증 대기중입니다.") | Status message (fixed value: "인증 대기중입니다.") |
 | `data.approvals` | integer | 사용자가 휴대폰에서 승인해야 하는 횟수. 같은 인증으로 처리되는 조회는 묶음이어도 1회입니다. | Number of times the user must approve on their phone. Lookups handled by the same authentication count as 1 even when bundled. |
 | `data.resultAvailable` | boolean | 결과 데이터 포함 여부. 인증 요청 응답은 항상 false 입니다. | Whether result data is included. Always false in the authentication request response. |
@@ -655,7 +805,7 @@ _결과 도착 / When the result is ready_
 
 ### 가족관계 증명서 통합 결과 조회 / Family relation certificates combined lookup result
 
-- **하는 일 / Purpose**: 가족관계 증명서 통합 결과 조회 / Family relation certificates combined lookup result. REST `POST /rest/get_family_cert_bundle`, 1회 무료, 2회부터 20P / first free, then 20 P.
+- **하는 일 / Purpose**: 가족관계 증명서 통합 결과 조회 / Family relation certificates combined lookup result. REST `POST /rest/get_family_cert_bundle`, 1회 무료, 2회부터 30P / first free, then 30 P.
 - **필수 입력 / Required input**: `transactionId`.
 
 **입력값 / Parameters**

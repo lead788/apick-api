@@ -17,8 +17,8 @@ const apick = new ApickClient(process.env.APICK_API_KEY);
 
 | 기능 Function | SDK 메서드 Method | REST |
 | --- | --- | --- |
-| 웹페이지 캡처+텍스트 좌표 / Web page capture with text coordinates | 아래 REST 호출 / use the REST call below | `POST /rest/web_capture_extract` |
-| URL 유사도 비교 / URL similarity comparison | 아래 REST 호출 / use the REST call below | `POST /rest/url_similarity` |
+| 웹페이지 캡처+텍스트 좌표 / Web page capture with text coordinates | `apick.webCaptureExtract()` | `POST /rest/web_capture_extract` |
+| URL 유사도 비교 / URL similarity comparison | `apick.urlSimilarity()` | `POST /rest/url_similarity` |
 
 메서드의 인자 형태는 [`apick-api` README](../README.md)의 해당 항목을 확인하세요. / See the matching entry in the [`apick-api` README](../README.md) for the exact argument shape.
 
@@ -28,7 +28,7 @@ const apick = new ApickClient(process.env.APICK_API_KEY);
 
 ### 웹페이지 캡처+텍스트 좌표 / Web page capture with text coordinates
 
-- **하는 일 / Purpose**: 웹페이지 캡처+텍스트 좌표 / Web page capture with text coordinates. REST `POST /rest/web_capture_extract`, 20P / 20 P.
+- **하는 일 / Purpose**: 웹페이지 캡처+텍스트 좌표 / Web page capture with text coordinates. REST `POST /rest/web_capture_extract`, 30P / 30 P.
 - **필수 입력 / Required input**: `url`.
 
 **REST 호출 예 / REST example**
@@ -92,7 +92,7 @@ curl -X POST https://apick.app/rest/url_similarity \
   },
   "api": {
     "success": true,
-    "cost": 20,
+    "cost": 30,
     "ms": 6120,
     "pl_id": 50233
   }
@@ -128,7 +128,7 @@ curl -X POST https://apick.app/rest/url_similarity \
 
 ### URL 유사도 비교 / URL similarity comparison
 
-- **하는 일 / Purpose**: URL 유사도 비교 / URL similarity comparison. REST `POST /rest/url_similarity`, 10P / 10 P.
+- **하는 일 / Purpose**: URL 유사도 비교 / URL similarity comparison. REST `POST /rest/url_similarity`, 15P / 15 P.
 - **필수 입력 / Required input**: `url1`, `url2`.
 
 **입력값 / Parameters**
@@ -150,7 +150,7 @@ curl -X POST https://apick.app/rest/url_similarity \
   },
   "api": {
     "success": true,
-    "cost": 10,
+    "cost": 15,
     "ms": 4125,
     "pl_id": 99911
   }

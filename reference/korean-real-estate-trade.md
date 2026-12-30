@@ -19,7 +19,7 @@ const apick = new ApickClient(process.env.APICK_API_KEY);
 | --- | --- | --- |
 | 매매 시장 분석 / Trade market analysis | `apick.rtmsTrade()` | `POST /rest/rtms_trade` |
 | 전월세 시장 분석 / Jeonse and monthly rent market analysis | `apick.rtmsRent()` | `POST /rest/rtms_rent` |
-| 부동산 실거래가 조회 / Real estate transaction price lookup | 아래 REST 호출 / use the REST call below | `POST /rest/land_rt_price` |
+| 부동산 실거래가 조회 / Real estate transaction price lookup | `apick.landRtPrice()` | `POST /rest/land_rt_price` |
 
 메서드의 인자 형태는 [`apick-api` README](../README.md)의 해당 항목을 확인하세요. / See the matching entry in the [`apick-api` README](../README.md) for the exact argument shape.
 
@@ -366,7 +366,7 @@ curl -X POST https://apick.app/rest/land_rt_price \
 
 **응답 샘플 / Sample response** — 값은 개발가이드의 가상 예시이며 개인정보·인증키 모양은 가렸습니다. 실제 값은 조회 대상과 계정에 따라 다릅니다. / Values are fictional examples from the developer guide; personal data and keys are masked. Real values depend on the target and your account.
 
-_접수 직후 / Right after the request_
+_예시 / Example_
 
 ```json
 {

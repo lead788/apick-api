@@ -18,7 +18,7 @@ const apick = new ApickClient(process.env.APICK_API_KEY);
 | 기능 Function | SDK 메서드 Method | REST |
 | --- | --- | --- |
 | URL 화면캡처 / URL screenshot capture | `apick.screenshot()` | `POST /rest/url_screenshot` |
-| URL HTML 추출 / URL HTML extraction | 아래 REST 호출 / use the REST call below | `POST /rest/url_html` |
+| URL HTML 추출 / URL HTML extraction | `apick.urlHtml()` | `POST /rest/url_html` |
 
 메서드의 인자 형태는 [`apick-api` README](../README.md)의 해당 항목을 확인하세요. / See the matching entry in the [`apick-api` README](../README.md) for the exact argument shape.
 
@@ -28,7 +28,7 @@ const apick = new ApickClient(process.env.APICK_API_KEY);
 
 ### URL 화면캡처 / URL screenshot capture
 
-- **하는 일 / Purpose**: URL 화면캡처 / URL screenshot capture. REST `POST /rest/url_screenshot`, 10P / 10 P.
+- **하는 일 / Purpose**: URL 화면캡처 / URL screenshot capture. REST `POST /rest/url_screenshot`, 15P / 15 P.
 - **필수 입력 / Required input**: `url`.
 
 **REST 호출 예 / REST example**
@@ -75,7 +75,7 @@ curl -X POST https://apick.app/rest/url_html \
 
 ### URL HTML 추출 / URL HTML extraction
 
-- **하는 일 / Purpose**: URL HTML 추출 / URL HTML extraction. REST `POST /rest/url_html`, 10P / 10 P.
+- **하는 일 / Purpose**: URL HTML 추출 / URL HTML extraction. REST `POST /rest/url_html`, 15P / 15 P.
 - **필수 입력 / Required input**: `url`.
 
 **입력값 / Parameters**
@@ -97,7 +97,7 @@ curl -X POST https://apick.app/rest/url_html \
   },
   "api": {
     "success": true,
-    "cost": 10,
+    "cost": 15,
     "ms": 4551,
     "pl_id": 3022117
   }

@@ -18,7 +18,7 @@ const apick = new ApickClient(process.env.APICK_API_KEY);
 | 기능 Function | SDK 메서드 Method | REST |
 | --- | --- | --- |
 | 가격 변동 감지 / Price change detection | `apick.priceWatch()` | `POST /rest/price_watch` |
-| 검색 순위 확인 / Search rank check | 아래 REST 호출 / use the REST call below | `POST /rest/naver_rank` |
+| 검색 순위 확인 / Search rank check | `apick.naverRank()` | `POST /rest/naver_rank` |
 
 메서드의 인자 형태는 [`apick-api` README](../README.md)의 해당 항목을 확인하세요. / See the matching entry in the [`apick-api` README](../README.md) for the exact argument shape.
 
@@ -58,8 +58,41 @@ curl -X POST https://apick.app/rest/naver_rank \
     "markdown": "# 본문 ...",
     "metadata": {
       "description": "설명",
-      "lang": "ko"
-    }
+      "lang": "ko",
+      "og": {
+        "title": "제목"
+      }
+    },
+    "sections": [
+      {
+        "heading": "제목",
+        "level": 1,
+        "text": "본문 ..."
+      }
+    ],
+    "tables": [
+      {
+        "caption": "",
+        "rows": [
+          [
+            "항목",
+            "값"
+          ]
+        ]
+      }
+    ],
+    "forms": [
+      {
+        "action": "/search",
+        "method": "get",
+        "fields": [
+          {
+            "name": "q",
+            "type": "search"
+          }
+        ]
+      }
+    ]
   },
   "api": {
     "cost": 20,
@@ -91,8 +124,41 @@ curl -X POST https://apick.app/rest/naver_rank \
     "markdown": "# 본문 ...",
     "metadata": {
       "description": "설명",
-      "lang": "ko"
-    }
+      "lang": "ko",
+      "og": {
+        "title": "제목"
+      }
+    },
+    "sections": [
+      {
+        "heading": "제목",
+        "level": 1,
+        "text": "본문 ..."
+      }
+    ],
+    "tables": [
+      {
+        "caption": "",
+        "rows": [
+          [
+            "항목",
+            "값"
+          ]
+        ]
+      }
+    ],
+    "forms": [
+      {
+        "action": "/search",
+        "method": "get",
+        "fields": [
+          {
+            "name": "q",
+            "type": "search"
+          }
+        ]
+      }
+    ]
   },
   "api": {
     "cost": 30,

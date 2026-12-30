@@ -17,7 +17,7 @@ const apick = new ApickClient(process.env.APICK_API_KEY);
 
 | 기능 Function | SDK 메서드 Method | REST |
 | --- | --- | --- |
-| 외국인등록증 텍스트 추출 / Alien registration card text extraction | 아래 REST 호출 / use the REST call below | `POST /rest/ocr_identi5` |
+| 외국인등록증 텍스트 추출 / Alien registration card text extraction | `apick.ocrIdenti5()` | `POST /rest/ocr_identi5` |
 
 메서드의 인자 형태는 [`apick-api` README](../README.md)의 해당 항목을 확인하세요. / See the matching entry in the [`apick-api` README](../README.md) for the exact argument shape.
 
@@ -27,7 +27,7 @@ const apick = new ApickClient(process.env.APICK_API_KEY);
 
 ### 외국인등록증 텍스트 추출 / Alien registration card text extraction
 
-- **하는 일 / Purpose**: 외국인등록증 텍스트 추출 / Alien registration card text extraction. REST `POST /rest/ocr_identi5`, 12P / 12 P.
+- **하는 일 / Purpose**: 외국인등록증 텍스트 추출 / Alien registration card text extraction. REST `POST /rest/ocr_identi5`, 20P / 20 P.
 - **필수 입력 / Required input**: -.
 
 **입력값 / Parameters**
@@ -53,7 +53,7 @@ const apick = new ApickClient(process.env.APICK_API_KEY);
   },
   "api": {
     "success": true,
-    "cost": 12,
+    "cost": 20,
     "ms": 447,
     "pl_id": 337
   }

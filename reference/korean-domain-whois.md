@@ -19,8 +19,8 @@ const apick = new ApickClient(process.env.APICK_API_KEY);
 | --- | --- | --- |
 | WHOIS 조회 / WHOIS information lookup | `apick.whois()` | `POST /rest/whois` |
 | 도메인으로 IP 조회 / IP lookup by domain | `apick.dnsLookup()` | `POST /rest/nslookup` |
-| IP로 도메인 조회 / Domain lookup by IP | 아래 REST 호출 / use the REST call below | `POST /rest/reverse_ip` |
-| IP 변경 이력 조회 / IP change history lookup | 아래 REST 호출 / use the REST call below | `POST /rest/ip_history` |
+| IP로 도메인 조회 / Domain lookup by IP | `apick.reverseIp()` | `POST /rest/reverse_ip` |
+| IP 변경 이력 조회 / IP change history lookup | `apick.ipHistory()` | `POST /rest/ip_history` |
 
 메서드의 인자 형태는 [`apick-api` README](../README.md)의 해당 항목을 확인하세요. / See the matching entry in the [`apick-api` README](../README.md) for the exact argument shape.
 
@@ -77,7 +77,7 @@ curl -X POST https://apick.app/rest/nslookup \
 
 ### 도메인으로 IP 조회 / IP lookup by domain
 
-- **하는 일 / Purpose**: 도메인으로 IP 조회 / IP lookup by domain. REST `POST /rest/nslookup`, 10P / 10 P.
+- **하는 일 / Purpose**: 도메인으로 IP 조회 / IP lookup by domain. REST `POST /rest/nslookup`, 15P / 15 P.
 - **필수 입력 / Required input**: `domain`.
 
 **REST 호출 예 / REST example**
@@ -107,7 +107,7 @@ curl -X POST https://apick.app/rest/reverse_ip \
   },
   "api": {
     "success": true,
-    "cost": 10,
+    "cost": 15,
     "ms": 63,
     "pl_id": 1595635
   }

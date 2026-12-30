@@ -17,7 +17,7 @@ const apick = new ApickClient(process.env.APICK_API_KEY);
 
 | 기능 Function | SDK 메서드 Method | REST |
 | --- | --- | --- |
-| 암호화폐 통합 시세·김치프리미엄 / Crypto combined prices and kimchi premium | 아래 REST 호출 / use the REST call below | `POST /rest/crypto_market` |
+| 암호화폐 통합 시세·김치프리미엄 / Crypto combined prices and kimchi premium | `apick.cryptoMarket()` | `POST /rest/crypto_market` |
 
 메서드의 인자 형태는 [`apick-api` README](../README.md)의 해당 항목을 확인하세요. / See the matching entry in the [`apick-api` README](../README.md) for the exact argument shape.
 

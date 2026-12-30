@@ -17,7 +17,7 @@ const apick = new ApickClient(process.env.APICK_API_KEY);
 
 | 기능 Function | SDK 메서드 Method | REST |
 | --- | --- | --- |
-| 건축물대장 조회 요청 / Building register lookup request | 아래 REST 호출 / use the REST call below | `POST /rest/req_building_register` |
+| 건축물대장 조회 요청 / Building register lookup request | `apick.requestBuildingRegister()` | `POST /rest/req_building_register` |
 | 건축물대장 결과 조회 / Building register lookup result | 아래 REST 호출 / use the REST call below | `POST /rest/get_building_register` |
 | 건축물대장 즉시 조회 / Instant building register lookup | `apick.buildingRegister()` | `POST /rest/bldrgst` |
 
@@ -29,7 +29,7 @@ const apick = new ApickClient(process.env.APICK_API_KEY);
 
 ### 건축물대장 조회 요청 / Building register lookup request
 
-- **하는 일 / Purpose**: 건축물대장 조회 요청 / Building register lookup request. REST `POST /rest/req_building_register`, 100P / 100 P.
+- **하는 일 / Purpose**: 건축물대장 조회 요청 / Building register lookup request. REST `POST /rest/req_building_register`, 80P / 80 P.
 - **필수 입력 / Required input**: `address`, `ledgerSe`.
 
 **REST 호출 예 / REST example**
@@ -76,7 +76,7 @@ _접수 직후 / Right after the request_
   },
   "api": {
     "success": true,
-    "cost": 100,
+    "cost": 80,
     "ms": 1284,
     "pl_id": 4902
   }
@@ -107,8 +107,32 @@ _결과 도착 / When the result is ready_
       "buildingRegisterDoc": {
         "문서확인번호": "ABCD-EFGH-IJKL",
         "발급일자": "20250314",
-        "성명": "홍길동",
         "발급문서": "JVBERi0xLjQK...",
+        "PDF데이터": {
+          "사용가능": true,
+          "페이지수": 1,
+          "문서제목": "증명서",
+          "항목": {
+            "성명": "홍길동",
+            "발급일": "2026년 1월 2일"
+          },
+          "표": [
+            {
+              "쪽": 1,
+              "열": [
+                "구분",
+                "내용"
+              ],
+              "행": [
+                {
+                  "구분": "1",
+                  "내용": "예시"
+                }
+              ]
+            }
+          ],
+          "텍스트": "문서확인번호 0000-0000-0000-0000 ..."
+        },
         "문서파일명": "건축물대장(등본).pdf"
       }
     },
@@ -155,7 +179,7 @@ _결과 도착 / When the result is ready_
 
 ### 건축물대장 결과 조회 / Building register lookup result
 
-- **하는 일 / Purpose**: 건축물대장 결과 조회 / Building register lookup result. REST `POST /rest/get_building_register`, 1회 무료, 2회부터 20P / first free, then 20 P.
+- **하는 일 / Purpose**: 건축물대장 결과 조회 / Building register lookup result. REST `POST /rest/get_building_register`, 1회 무료, 2회부터 30P / first free, then 30 P.
 - **필수 입력 / Required input**: `transactionId`.
 
 **REST 호출 예 / REST example**

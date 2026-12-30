@@ -17,7 +17,7 @@ const apick = new ApickClient(process.env.APICK_API_KEY);
 
 | 기능 Function | SDK 메서드 Method | REST |
 | --- | --- | --- |
-| 건축물대장 초본 발급 접수 요청 / Building register abstract issue job request | 아래 REST 호출 / use the REST call below | `POST /rest/req_building_register_cho` |
+| 건축물대장 초본 발급 접수 요청 / Building register abstract issue job request | `apick.requestBuildingRegisterCho()` | `POST /rest/req_building_register_cho` |
 | 건축물대장 초본 발급 접수 결과 조회 / Building register abstract issue job result | 아래 REST 호출 / use the REST call below | `POST /rest/get_building_register_cho` |
 
 메서드의 인자 형태는 [`apick-api` README](../README.md)의 해당 항목을 확인하세요. / See the matching entry in the [`apick-api` README](../README.md) for the exact argument shape.
@@ -28,7 +28,7 @@ const apick = new ApickClient(process.env.APICK_API_KEY);
 
 ### 건축물대장 초본 발급 접수 요청 / Building register abstract issue job request
 
-- **하는 일 / Purpose**: 건축물대장 초본 발급 접수 요청 / Building register abstract issue job request. REST `POST /rest/req_building_register_cho`, 100P / 100 P.
+- **하는 일 / Purpose**: 건축물대장 초본 발급 접수 요청 / Building register abstract issue job request. REST `POST /rest/req_building_register_cho`, 80P / 80 P.
 - **필수 입력 / Required input**: `name`, `birthDate`, `phone`, `authProvider`, `address`, `ledgerSe` (조건부 입력 있음 / has conditional inputs).
 
 **REST 호출 예 / REST example**
@@ -82,7 +82,7 @@ _접수 직후 / Right after the request_
   },
   "api": {
     "success": true,
-    "cost": 100,
+    "cost": 80,
     "ms": 1284,
     "pl_id": 4902
   }
@@ -113,8 +113,32 @@ _결과 도착 / When the result is ready_
       "buildingRegisterDocCho": {
         "문서확인번호": "ABCD-EFGH-IJKL",
         "발급일자": "20250314",
-        "성명": "홍길동",
         "발급문서": "JVBERi0xLjQK...",
+        "PDF데이터": {
+          "사용가능": true,
+          "페이지수": 1,
+          "문서제목": "증명서",
+          "항목": {
+            "성명": "홍길동",
+            "발급일": "2026년 1월 2일"
+          },
+          "표": [
+            {
+              "쪽": 1,
+              "열": [
+                "구분",
+                "내용"
+              ],
+              "행": [
+                {
+                  "구분": "1",
+                  "내용": "예시"
+                }
+              ]
+            }
+          ],
+          "텍스트": "문서확인번호 0000-0000-0000-0000 ..."
+        },
         "문서파일명": "건축물대장(초본).pdf"
       }
     },
@@ -161,7 +185,7 @@ _결과 도착 / When the result is ready_
 
 ### 건축물대장 초본 발급 접수 결과 조회 / Building register abstract issue job result
 
-- **하는 일 / Purpose**: 건축물대장 초본 발급 접수 결과 조회 / Building register abstract issue job result. REST `POST /rest/get_building_register_cho`, 1회 무료, 2회부터 20P / first free, then 20 P.
+- **하는 일 / Purpose**: 건축물대장 초본 발급 접수 결과 조회 / Building register abstract issue job result. REST `POST /rest/get_building_register_cho`, 1회 무료, 2회부터 30P / first free, then 30 P.
 - **필수 입력 / Required input**: `transactionId`.
 
 **입력값 / Parameters**

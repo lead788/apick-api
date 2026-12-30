@@ -59,8 +59,41 @@ curl -X POST https://apick.app/rest/web_diff \
     "markdown": "# 본문 ...",
     "metadata": {
       "description": "설명",
-      "lang": "ko"
-    }
+      "lang": "ko",
+      "og": {
+        "title": "제목"
+      }
+    },
+    "sections": [
+      {
+        "heading": "제목",
+        "level": 1,
+        "text": "본문 ..."
+      }
+    ],
+    "tables": [
+      {
+        "caption": "",
+        "rows": [
+          [
+            "항목",
+            "값"
+          ]
+        ]
+      }
+    ],
+    "forms": [
+      {
+        "action": "/search",
+        "method": "get",
+        "fields": [
+          {
+            "name": "q",
+            "type": "search"
+          }
+        ]
+      }
+    ]
   },
   "api": {
     "cost": 40,
@@ -103,8 +136,41 @@ curl -X POST https://apick.app/rest/price_watch \
     "markdown": "# 본문 ...",
     "metadata": {
       "description": "설명",
-      "lang": "ko"
-    }
+      "lang": "ko",
+      "og": {
+        "title": "제목"
+      }
+    },
+    "sections": [
+      {
+        "heading": "제목",
+        "level": 1,
+        "text": "본문 ..."
+      }
+    ],
+    "tables": [
+      {
+        "caption": "",
+        "rows": [
+          [
+            "항목",
+            "값"
+          ]
+        ]
+      }
+    ],
+    "forms": [
+      {
+        "action": "/search",
+        "method": "get",
+        "fields": [
+          {
+            "name": "q",
+            "type": "search"
+          }
+        ]
+      }
+    ]
   },
   "api": {
     "cost": 20,
@@ -123,9 +189,9 @@ curl -X POST https://apick.app/rest/price_watch \
 
 | 이름 Name | 타입 Type | 필수 Required | 설명 | Description |
 | --- | --- | --- | --- | --- |
-| `url` | string | 필수 / Required | 상품 페이지 주소. | - |
-| `selector` | string | 선택 / Optional | 가격 요소 선택자. 없으면 JSON-LD·본문 패턴을 씁니다. | - |
-| `previous_price` | number | 선택 / Optional | 이전 가격(숫자). | - |
+| `url` | string | 필수 / Required | 상품 페이지 주소. | Product page URL. |
+| `selector` | string | 선택 / Optional | 가격 요소 선택자. 없으면 JSON-LD·본문 패턴을 씁니다. | CSS selector of the price element. If omitted, JSON-LD and page text patterns are used. |
+| `previous_price` | number | 선택 / Optional | 이전 가격(숫자). | Previous price (number). |
 
 **응답 샘플 / Sample response** — 값은 개발가이드의 가상 예시이며 개인정보·인증키 모양은 가렸습니다. 실제 값은 조회 대상과 계정에 따라 다릅니다. / Values are fictional examples from the developer guide; personal data and keys are masked. Real values depend on the target and your account.
 
@@ -137,8 +203,41 @@ curl -X POST https://apick.app/rest/price_watch \
     "markdown": "# 본문 ...",
     "metadata": {
       "description": "설명",
-      "lang": "ko"
-    }
+      "lang": "ko",
+      "og": {
+        "title": "제목"
+      }
+    },
+    "sections": [
+      {
+        "heading": "제목",
+        "level": 1,
+        "text": "본문 ..."
+      }
+    ],
+    "tables": [
+      {
+        "caption": "",
+        "rows": [
+          [
+            "항목",
+            "값"
+          ]
+        ]
+      }
+    ],
+    "forms": [
+      {
+        "action": "/search",
+        "method": "get",
+        "fields": [
+          {
+            "name": "q",
+            "type": "search"
+          }
+        ]
+      }
+    ]
   },
   "api": {
     "cost": 20,

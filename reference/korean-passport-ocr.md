@@ -17,7 +17,7 @@ const apick = new ApickClient(process.env.APICK_API_KEY);
 
 | 기능 Function | SDK 메서드 Method | REST |
 | --- | --- | --- |
-| 여권 텍스트 추출 / Passport text extraction | 아래 REST 호출 / use the REST call below | `POST /rest/ocr_identi3` |
+| 여권 텍스트 추출 / Passport text extraction | `apick.ocrIdenti3()` | `POST /rest/ocr_identi3` |
 
 메서드의 인자 형태는 [`apick-api` README](../README.md)의 해당 항목을 확인하세요. / See the matching entry in the [`apick-api` README](../README.md) for the exact argument shape.
 
@@ -27,7 +27,7 @@ const apick = new ApickClient(process.env.APICK_API_KEY);
 
 ### 여권 텍스트 추출 / Passport text extraction
 
-- **하는 일 / Purpose**: 여권 텍스트 추출 / Passport text extraction. REST `POST /rest/ocr_identi3`, 12P / 12 P.
+- **하는 일 / Purpose**: 여권 텍스트 추출 / Passport text extraction. REST `POST /rest/ocr_identi3`, 20P / 20 P.
 - **필수 입력 / Required input**: -.
 
 **입력값 / Parameters**
@@ -54,7 +54,7 @@ const apick = new ApickClient(process.env.APICK_API_KEY);
   },
   "api": {
     "success": true,
-    "cost": 12,
+    "cost": 20,
     "ms": 717,
     "pl_id": 330
   }

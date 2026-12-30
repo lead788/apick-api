@@ -17,8 +17,8 @@ const apick = new ApickClient(process.env.APICK_API_KEY);
 
 | 기능 Function | SDK 메서드 Method | REST |
 | --- | --- | --- |
-| 주민등록등본 진위 확인(이미지·PDF) / Resident registration copy verification (image or PDF) | 아래 REST 호출 / use the REST call below | `POST /rest/identi_card_image/4` |
-| 외국인등록증 진위 확인(이미지·PDF) / Alien registration card verification (image or PDF) | 아래 REST 호출 / use the REST call below | `POST /rest/identi_card_image/5` |
+| 주민등록등본 진위 확인(이미지·PDF) / Resident registration copy verification (image or PDF) | `apick.identiCardImage4()` | `POST /rest/identi_card_image/4` |
+| 외국인등록증 진위 확인(이미지·PDF) / Alien registration card verification (image or PDF) | `apick.identiCardImage5()` | `POST /rest/identi_card_image/5` |
 
 메서드의 인자 형태는 [`apick-api` README](../README.md)의 해당 항목을 확인하세요. / See the matching entry in the [`apick-api` README](../README.md) for the exact argument shape.
 
@@ -181,5 +181,6 @@ curl -X POST https://apick.app/rest/identi_card_image/5 \
 | 424 | - | JPG 이미지로 변환한 뒤 다시 보내 주세요. |
 | 408 | - | 처리 시간 초과로 실패했습니다. 잠시후 다시 시도해 주세요. |
 | 424 | - | 요청을 처리하지 못했습니다. 잠시 후 다시 시도해 주세요. |
+| 424 | - | 하이코리아 외국인등록증/거소증 유효확인 서비스가 잠정 중단됐습니다. 재개 시 하이코리아 공지사항으로 안내됩니다. |
 
 

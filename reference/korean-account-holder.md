@@ -17,8 +17,8 @@ const apick = new ApickClient(process.env.APICK_API_KEY);
 
 | 기능 Function | SDK 메서드 Method | REST |
 | --- | --- | --- |
-| 예금주 조회 / Account holder name lookup | 아래 REST 호출 / use the REST call below | `POST /rest/account_realname` |
-| 은행코드 목록 / Bank code list | 아래 REST 호출 / use the REST call below | `POST /rest/bank_code` |
+| 예금주 조회 / Account holder name lookup | `apick.accountRealname()` | `POST /rest/account_realname` |
+| 은행코드 목록 / Bank code list | `apick.bankCode()` | `POST /rest/bank_code` |
 
 메서드의 인자 형태는 [`apick-api` README](../README.md)의 해당 항목을 확인하세요. / See the matching entry in the [`apick-api` README](../README.md) for the exact argument shape.
 

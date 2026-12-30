@@ -17,8 +17,8 @@ const apick = new ApickClient(process.env.APICK_API_KEY);
 
 | 기능 Function | SDK 메서드 Method | REST |
 | --- | --- | --- |
-| 세금 증명서 원본 확인 / Tax certificate original check | 아래 REST 호출 / use the REST call below | `POST /rest/tax_cert_verify` |
-| 전자세금계산서 발급사실 확인 / Electronic tax invoice issuance check | 아래 REST 호출 / use the REST call below | `POST /rest/tax_invoice_third_party_check` |
+| 세금 증명서 원본 확인 / Tax certificate original check | `apick.taxCertVerify()` | `POST /rest/tax_cert_verify` |
+| 전자세금계산서 발급사실 확인 / Electronic tax invoice issuance check | `apick.taxInvoiceThirdPartyCheck()` | `POST /rest/tax_invoice_third_party_check` |
 | 등기·증명서 발급확인 / Registry and certificate issuance check | `apick.registryDocVerify()` | `POST /rest/registry_doc_verify` |
 
 메서드의 인자 형태는 [`apick-api` README](../README.md)의 해당 항목을 확인하세요. / See the matching entry in the [`apick-api` README](../README.md) for the exact argument shape.
@@ -51,7 +51,7 @@ curl -X POST https://apick.app/rest/tax_invoice_third_party_check \
 
 **응답 샘플 / Sample response** — 값은 개발가이드의 가상 예시이며 개인정보·인증키 모양은 가렸습니다. 실제 값은 조회 대상과 계정에 따라 다릅니다. / Values are fictional examples from the developer guide; personal data and keys are masked. Real values depend on the target and your account.
 
-_접수 직후 / Right after the request_
+_예시 / Example_
 
 ```json
 {
@@ -135,7 +135,7 @@ curl -X POST https://apick.app/rest/registry_doc_verify \
 
 **응답 샘플 / Sample response** — 값은 개발가이드의 가상 예시이며 개인정보·인증키 모양은 가렸습니다. 실제 값은 조회 대상과 계정에 따라 다릅니다. / Values are fictional examples from the developer guide; personal data and keys are masked. Real values depend on the target and your account.
 
-_접수 직후 / Right after the request_
+_예시 / Example_
 
 ```json
 {

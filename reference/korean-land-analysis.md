@@ -17,8 +17,8 @@ const apick = new ApickClient(process.env.APICK_API_KEY);
 
 | 기능 Function | SDK 메서드 Method | REST |
 | --- | --- | --- |
-| 토지 종합 분석 / Comprehensive land analysis | 아래 REST 호출 / use the REST call below | `POST /rest/land_info` |
-| 주소·필지 입지 분석 / Address and parcel location analysis | 아래 REST 호출 / use the REST call below | `POST /rest/geocode` |
+| 토지 종합 분석 / Comprehensive land analysis | `apick.landInfo()` | `POST /rest/land_info` |
+| 주소·필지 입지 분석 / Address and parcel location analysis | `apick.geocode()` | `POST /rest/geocode` |
 
 메서드의 인자 형태는 [`apick-api` README](../README.md)의 해당 항목을 확인하세요. / See the matching entry in the [`apick-api` README](../README.md) for the exact argument shape.
 

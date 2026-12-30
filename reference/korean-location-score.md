@@ -17,7 +17,7 @@ const apick = new ApickClient(process.env.APICK_API_KEY);
 
 | 기능 Function | SDK 메서드 Method | REST |
 | --- | --- | --- |
-| 입지 종합 점수 / Comprehensive location score | 아래 REST 호출 / use the REST call below | `POST /rest/geo_site_score` |
+| 입지 종합 점수 / Comprehensive location score | `apick.geoSiteScore()` | `POST /rest/geo_site_score` |
 | 주변 생활시설 분석 / Nearby amenities analysis | `apick.geoNeighborhood()` | `POST /rest/geo_neighborhood` |
 
 메서드의 인자 형태는 [`apick-api` README](../README.md)의 해당 항목을 확인하세요. / See the matching entry in the [`apick-api` README](../README.md) for the exact argument shape.

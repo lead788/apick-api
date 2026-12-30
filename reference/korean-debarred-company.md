@@ -17,7 +17,7 @@ const apick = new ApickClient(process.env.APICK_API_KEY);
 
 | 기능 Function | SDK 메서드 Method | REST |
 | --- | --- | --- |
-| 부정당제재 업체 조회 / Debarred company lookup | 아래 REST 호출 / use the REST call below | `POST /rest/debarred_company` |
+| 부정당제재 업체 조회 / Debarred company lookup | `apick.debarredCompany()` | `POST /rest/debarred_company` |
 
 메서드의 인자 형태는 [`apick-api` README](../README.md)의 해당 항목을 확인하세요. / See the matching entry in the [`apick-api` README](../README.md) for the exact argument shape.
 
@@ -27,7 +27,7 @@ const apick = new ApickClient(process.env.APICK_API_KEY);
 
 ### 부정당제재 업체 조회 / Debarred company lookup
 
-- **하는 일 / Purpose**: 부정당제재 업체 조회 / Debarred company lookup. REST `POST /rest/debarred_company`, 10P / 10 P.
+- **하는 일 / Purpose**: 부정당제재 업체 조회 / Debarred company lookup. REST `POST /rest/debarred_company`, 15P / 15 P.
 - **필수 입력 / Required input**: `bizno`.
 
 **입력값 / Parameters**
@@ -50,7 +50,7 @@ const apick = new ApickClient(process.env.APICK_API_KEY);
   },
   "api": {
     "success": true,
-    "cost": 10,
+    "cost": 15,
     "ms": 402,
     "pl_id": 1252137
   }

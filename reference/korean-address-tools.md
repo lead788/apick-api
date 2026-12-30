@@ -23,7 +23,7 @@ const apick = new ApickClient(process.env.APICK_API_KEY);
 | 주소 품질 진단 / Address quality diagnosis | `apick.geoAddressQuality()` | `POST /rest/geo_address_quality` |
 | 주소 동일성 판정 / Address sameness determination | `apick.geoCompareAddress()` | `POST /rest/geo_compare_address` |
 | 행정구역 코드 조회 / Administrative district code lookup | `apick.geoAdminCode()` | `POST /rest/geo_admin_code` |
-| 주소록 중복·권역 정비 / Address book duplicate and zone cleanup | 아래 REST 호출 / use the REST call below | `POST /rest/geo_address_cleanup` |
+| 주소록 중복·권역 정비 / Address book duplicate and zone cleanup | `apick.geoAddressCleanup()` | `POST /rest/geo_address_cleanup` |
 
 메서드의 인자 형태는 [`apick-api` README](../README.md)의 해당 항목을 확인하세요. / See the matching entry in the [`apick-api` README](../README.md) for the exact argument shape.
 
@@ -132,7 +132,7 @@ curl -X POST https://apick.app/rest/geo_address_search \
 
 ### 주소 검색·정규화 / Address search and normalization
 
-- **하는 일 / Purpose**: 주소 검색·정규화 / Address search and normalization. REST `POST /rest/geo_address_search`, 20P / 20 P.
+- **하는 일 / Purpose**: 주소 검색·정규화 / Address search and normalization. REST `POST /rest/geo_address_search`, 30P / 30 P.
 - **필수 입력 / Required input**: `query`.
 
 **REST 호출 예 / REST example**
@@ -190,7 +190,7 @@ curl -X POST https://apick.app/rest/geo_address_autocomplete \
     ]
   },
   "api": {
-    "cost": 20,
+    "cost": 30,
     "success": true,
     "ms": 70
   }
@@ -220,7 +220,7 @@ curl -X POST https://apick.app/rest/geo_address_autocomplete \
 
 ### 주소 자동완성 / Address autocomplete suggestions
 
-- **하는 일 / Purpose**: 주소 자동완성 / Address autocomplete suggestions. REST `POST /rest/geo_address_autocomplete`, 10P / 10 P.
+- **하는 일 / Purpose**: 주소 자동완성 / Address autocomplete suggestions. REST `POST /rest/geo_address_autocomplete`, 15P / 15 P.
 - **필수 입력 / Required input**: `query`.
 
 **REST 호출 예 / REST example**
@@ -268,7 +268,7 @@ curl -X POST https://apick.app/rest/geo_address_quality \
     ]
   },
   "api": {
-    "cost": 10,
+    "cost": 15,
     "success": true,
     "ms": 55
   }
@@ -404,7 +404,7 @@ curl -X POST https://apick.app/rest/geo_compare_address \
 
 ### 주소 동일성 판정 / Address sameness determination
 
-- **하는 일 / Purpose**: 주소 동일성 판정 / Address sameness determination. REST `POST /rest/geo_compare_address`, 10P / 10 P.
+- **하는 일 / Purpose**: 주소 동일성 판정 / Address sameness determination. REST `POST /rest/geo_compare_address`, 15P / 15 P.
 - **필수 입력 / Required input**: `addressA`, `addressB`.
 
 **REST 호출 예 / REST example**
@@ -496,7 +496,7 @@ curl -X POST https://apick.app/rest/geo_admin_code \
     ]
   },
   "api": {
-    "cost": 10,
+    "cost": 15,
     "success": true,
     "ms": 160
   }
@@ -523,7 +523,7 @@ curl -X POST https://apick.app/rest/geo_admin_code \
 
 ### 행정구역 코드 조회 / Administrative district code lookup
 
-- **하는 일 / Purpose**: 행정구역 코드 조회 / Administrative district code lookup. REST `POST /rest/geo_admin_code`, 20P / 20 P.
+- **하는 일 / Purpose**: 행정구역 코드 조회 / Administrative district code lookup. REST `POST /rest/geo_admin_code`, 30P / 30 P.
 - **필수 입력 / Required input**: -.
 
 **REST 호출 예 / REST example**
@@ -574,7 +574,7 @@ curl -X POST https://apick.app/rest/geo_address_cleanup \
     }
   },
   "api": {
-    "cost": 20,
+    "cost": 30,
     "success": true,
     "ms": 80
   }

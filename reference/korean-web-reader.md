@@ -40,7 +40,7 @@ const apick = new ApickClient(process.env.APICK_API_KEY);
 curl -X POST https://apick.app/rest/web_scrape \
   -H "Authorization: Bearer YOUR_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"url":"sample-url"}'
+  -d '{"url":"sample-url","formats":"sample-formats"}'
 ```
 
 **입력값 / Parameters**
@@ -62,8 +62,41 @@ curl -X POST https://apick.app/rest/web_scrape \
     "markdown": "# 본문 ...",
     "metadata": {
       "description": "설명",
-      "lang": "ko"
-    }
+      "lang": "ko",
+      "og": {
+        "title": "제목"
+      }
+    },
+    "sections": [
+      {
+        "heading": "제목",
+        "level": 1,
+        "text": "본문 ..."
+      }
+    ],
+    "tables": [
+      {
+        "caption": "",
+        "rows": [
+          [
+            "항목",
+            "값"
+          ]
+        ]
+      }
+    ],
+    "forms": [
+      {
+        "action": "/search",
+        "method": "get",
+        "fields": [
+          {
+            "name": "q",
+            "type": "search"
+          }
+        ]
+      }
+    ]
   },
   "api": {
     "cost": 20,
@@ -76,7 +109,7 @@ curl -X POST https://apick.app/rest/web_scrape \
 ### 본문·링크·메타 한 번에
 
 - **하는 일 / Purpose**: 본문·링크·메타 한 번에. REST `POST /rest/web_scrape`, 30P / 30 P.
-- **필수 입력 / Required input**: `url`.
+- **필수 입력 / Required input**: -.
 
 **REST 호출 예 / REST example**
 
@@ -91,10 +124,13 @@ curl -X POST https://apick.app/rest/web_metadata \
 
 | 이름 Name | 타입 Type | 필수 Required | 설명 | Description |
 | --- | --- | --- | --- | --- |
-| `url` | string | 필수 / Required | 가져올 페이지 주소(http/https). | - |
+| `url` | string | 선택 / Optional | 가져올 페이지 주소(http/https). html 을 보내면 생략할 수 있습니다. | - |
 | `formats` | array | 선택 / Optional | markdown·text·html·links·metadata·json_ld·tables 중 선택(기본 markdown). | - |
 | `javascript` | boolean | 선택 / Optional | true 면 브라우저로 렌더링합니다. | - |
 | `max_age_ms` | integer | 선택 / Optional | 캐시 허용 시간(ms). 0 이면 항상 새로 가져옵니다. | - |
+| `html` | string | 선택 / Optional | 주소 대신 변환할 HTML 원문(5MB 이하). 수집 없이 Markdown 으로 바꿉니다. | - |
+| `remove_selector` | string | 선택 / Optional | 뺄 CSS 선택자(쉼표로 여러 개). | - |
+| `block_ads` | boolean | 선택 / Optional | false 면 광고 자리 제거를 끕니다(기본 true). | - |
 
 **응답 샘플 / Sample response** — 값은 개발가이드의 가상 예시이며 개인정보·인증키 모양은 가렸습니다. 실제 값은 조회 대상과 계정에 따라 다릅니다. / Values are fictional examples from the developer guide; personal data and keys are masked. Real values depend on the target and your account.
 
@@ -106,8 +142,41 @@ curl -X POST https://apick.app/rest/web_metadata \
     "markdown": "# 본문 ...",
     "metadata": {
       "description": "설명",
-      "lang": "ko"
-    }
+      "lang": "ko",
+      "og": {
+        "title": "제목"
+      }
+    },
+    "sections": [
+      {
+        "heading": "제목",
+        "level": 1,
+        "text": "본문 ..."
+      }
+    ],
+    "tables": [
+      {
+        "caption": "",
+        "rows": [
+          [
+            "항목",
+            "값"
+          ]
+        ]
+      }
+    ],
+    "forms": [
+      {
+        "action": "/search",
+        "method": "get",
+        "fields": [
+          {
+            "name": "q",
+            "type": "search"
+          }
+        ]
+      }
+    ]
   },
   "api": {
     "cost": 30,
@@ -148,8 +217,41 @@ curl -X POST https://apick.app/rest/web_links \
     "markdown": "# 본문 ...",
     "metadata": {
       "description": "설명",
-      "lang": "ko"
-    }
+      "lang": "ko",
+      "og": {
+        "title": "제목"
+      }
+    },
+    "sections": [
+      {
+        "heading": "제목",
+        "level": 1,
+        "text": "본문 ..."
+      }
+    ],
+    "tables": [
+      {
+        "caption": "",
+        "rows": [
+          [
+            "항목",
+            "값"
+          ]
+        ]
+      }
+    ],
+    "forms": [
+      {
+        "action": "/search",
+        "method": "get",
+        "fields": [
+          {
+            "name": "q",
+            "type": "search"
+          }
+        ]
+      }
+    ]
   },
   "api": {
     "cost": 10,
@@ -191,8 +293,41 @@ curl -X POST https://apick.app/rest/web_parse_pdf \
     "markdown": "# 본문 ...",
     "metadata": {
       "description": "설명",
-      "lang": "ko"
-    }
+      "lang": "ko",
+      "og": {
+        "title": "제목"
+      }
+    },
+    "sections": [
+      {
+        "heading": "제목",
+        "level": 1,
+        "text": "본문 ..."
+      }
+    ],
+    "tables": [
+      {
+        "caption": "",
+        "rows": [
+          [
+            "항목",
+            "값"
+          ]
+        ]
+      }
+    ],
+    "forms": [
+      {
+        "action": "/search",
+        "method": "get",
+        "fields": [
+          {
+            "name": "q",
+            "type": "search"
+          }
+        ]
+      }
+    ]
   },
   "api": {
     "cost": 10,
@@ -224,8 +359,41 @@ curl -X POST https://apick.app/rest/web_parse_pdf \
     "markdown": "# 본문 ...",
     "metadata": {
       "description": "설명",
-      "lang": "ko"
-    }
+      "lang": "ko",
+      "og": {
+        "title": "제목"
+      }
+    },
+    "sections": [
+      {
+        "heading": "제목",
+        "level": 1,
+        "text": "본문 ..."
+      }
+    ],
+    "tables": [
+      {
+        "caption": "",
+        "rows": [
+          [
+            "항목",
+            "값"
+          ]
+        ]
+      }
+    ],
+    "forms": [
+      {
+        "action": "/search",
+        "method": "get",
+        "fields": [
+          {
+            "name": "q",
+            "type": "search"
+          }
+        ]
+      }
+    ]
   },
   "api": {
     "cost": 30,

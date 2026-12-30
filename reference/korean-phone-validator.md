@@ -18,7 +18,7 @@ const apick = new ApickClient(process.env.APICK_API_KEY);
 | 기능 Function | SDK 메서드 Method | REST |
 | --- | --- | --- |
 | 전화번호 유효성 확인 / Phone number validity check | `apick.validatePhone()` | `POST /rest/check_phone_valid` |
-| 스팸 번호 확인 / Spam number check | 아래 REST 호출 / use the REST call below | `POST /rest/check_spam_number` |
+| 스팸 번호 확인 / Spam number check | `apick.checkSpamNumber()` | `POST /rest/check_spam_number` |
 
 메서드의 인자 형태는 [`apick-api` README](../README.md)의 해당 항목을 확인하세요. / See the matching entry in the [`apick-api` README](../README.md) for the exact argument shape.
 
@@ -131,7 +131,7 @@ curl -X POST https://apick.app/rest/check_spam_number \
 
 ### 스팸 번호 확인 / Spam number check
 
-- **하는 일 / Purpose**: 스팸 번호 확인 / Spam number check. REST `POST /rest/check_spam_number`, 20P / 20 P.
+- **하는 일 / Purpose**: 스팸 번호 확인 / Spam number check. REST `POST /rest/check_spam_number`, 30P / 30 P.
 - **필수 입력 / Required input**: `number`.
 
 **입력값 / Parameters**
@@ -154,7 +154,7 @@ curl -X POST https://apick.app/rest/check_spam_number \
   },
   "api": {
     "success": true,
-    "cost": 20,
+    "cost": 30,
     "ms": 281,
     "pl_id": 409
   }

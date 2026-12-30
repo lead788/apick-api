@@ -18,8 +18,8 @@ const apick = new ApickClient(process.env.APICK_API_KEY);
 | 기능 Function | SDK 메서드 Method | REST |
 | --- | --- | --- |
 | 얼굴 유사도 비교 / Face similarity comparison | `apick.faceSimilarity()` | `POST /rest/face_similarity` |
-| 이미지 얼굴 인식 / Image face detection | 아래 REST 호출 / use the REST call below | `POST /rest/face_detection` |
-| 얼굴 모자이크 처리 / Face mosaic processing | 아래 REST 호출 / use the REST call below | `POST /rest/face_blur` |
+| 이미지 얼굴 인식 / Image face detection | `apick.faceDetection()` | `POST /rest/face_detection` |
+| 얼굴 모자이크 처리 / Face mosaic processing | `apick.faceBlur()` | `POST /rest/face_blur` |
 
 메서드의 인자 형태는 [`apick-api` README](../README.md)의 해당 항목을 확인하세요. / See the matching entry in the [`apick-api` README](../README.md) for the exact argument shape.
 
@@ -29,7 +29,7 @@ const apick = new ApickClient(process.env.APICK_API_KEY);
 
 ### 얼굴 유사도 비교 / Face similarity comparison
 
-- **하는 일 / Purpose**: 얼굴 유사도 비교 / Face similarity comparison. REST `POST /rest/face_similarity`, 10P / 10 P.
+- **하는 일 / Purpose**: 얼굴 유사도 비교 / Face similarity comparison. REST `POST /rest/face_similarity`, 15P / 15 P.
 - **필수 입력 / Required input**: `image`, `compare_image`.
 
 **REST 호출 예 / REST example**
@@ -101,7 +101,7 @@ curl -X POST https://apick.app/rest/face_detection \
   },
   "api": {
     "success": true,
-    "cost": 10,
+    "cost": 15,
     "ms": 812,
     "pl_id": 108610
   }
@@ -151,7 +151,7 @@ curl -X POST https://apick.app/rest/face_detection \
 
 ### 이미지 얼굴 인식 / Image face detection
 
-- **하는 일 / Purpose**: 이미지 얼굴 인식 / Image face detection. REST `POST /rest/face_detection`, 10P / 10 P.
+- **하는 일 / Purpose**: 이미지 얼굴 인식 / Image face detection. REST `POST /rest/face_detection`, 15P / 15 P.
 - **필수 입력 / Required input**: `image`.
 
 **REST 호출 예 / REST example**
@@ -206,7 +206,7 @@ curl -X POST https://apick.app/rest/face_blur \
   },
   "api": {
     "success": true,
-    "cost": 10,
+    "cost": 15,
     "ms": 475,
     "pl_id": 108609
   }
@@ -243,7 +243,7 @@ curl -X POST https://apick.app/rest/face_blur \
 
 ### 얼굴 모자이크 처리 / Face mosaic processing
 
-- **하는 일 / Purpose**: 얼굴 모자이크 처리 / Face mosaic processing. REST `POST /rest/face_blur`, 20P / 20 P.
+- **하는 일 / Purpose**: 얼굴 모자이크 처리 / Face mosaic processing. REST `POST /rest/face_blur`, 30P / 30 P.
 - **필수 입력 / Required input**: `image`.
 
 **입력값 / Parameters**

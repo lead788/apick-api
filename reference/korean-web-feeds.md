@@ -18,8 +18,8 @@ const apick = new ApickClient(process.env.APICK_API_KEY);
 | 기능 Function | SDK 메서드 Method | REST |
 | --- | --- | --- |
 | 정부 지원사업 /  | `apick.subsidyProgram()` | `POST /rest/subsidy_program` |
-| 국내 채용공고 /  | 아래 REST 호출 / use the REST call below | `POST /rest/job_postings` |
-| 기업 채용 신호 /  | 아래 REST 호출 / use the REST call below | `POST /rest/hiring_signal` |
+| 국내 채용공고 /  | `apick.jobPostings()` | `POST /rest/job_postings` |
+| 기업 채용 신호 /  | `apick.hiringSignal()` | `POST /rest/hiring_signal` |
 | 기업 뉴스 /  | `apick.companyNews()` | `POST /rest/company_news` |
 | 부동산 뉴스 /  | `apick.realestateNews()` | `POST /rest/realestate_news` |
 
@@ -47,8 +47,8 @@ curl -X POST https://apick.app/rest/job_postings \
 
 | 이름 Name | 타입 Type | 필수 Required | 설명 | Description |
 | --- | --- | --- | --- | --- |
-| `keyword` | string | 필수 / Required | 검색어(한글 가능, 1~100자). | - |
-| `limit` | integer | 선택 / Optional | 결과 수(1~50, 기본 20). | - |
+| `keyword` | string | 필수 / Required | 검색어(한글 가능, 1~100자). | Search keyword (Korean allowed, 1 to 100 characters). |
+| `limit` | integer | 선택 / Optional | 결과 수(1~50, 기본 20). | Number of results (1 to 50, default 20). |
 
 **응답 샘플 / Sample response** — 값은 개발가이드의 가상 예시이며 개인정보·인증키 모양은 가렸습니다. 실제 값은 조회 대상과 계정에 따라 다릅니다. / Values are fictional examples from the developer guide; personal data and keys are masked. Real values depend on the target and your account.
 
@@ -60,8 +60,41 @@ curl -X POST https://apick.app/rest/job_postings \
     "markdown": "# 본문 ...",
     "metadata": {
       "description": "설명",
-      "lang": "ko"
-    }
+      "lang": "ko",
+      "og": {
+        "title": "제목"
+      }
+    },
+    "sections": [
+      {
+        "heading": "제목",
+        "level": 1,
+        "text": "본문 ..."
+      }
+    ],
+    "tables": [
+      {
+        "caption": "",
+        "rows": [
+          [
+            "항목",
+            "값"
+          ]
+        ]
+      }
+    ],
+    "forms": [
+      {
+        "action": "/search",
+        "method": "get",
+        "fields": [
+          {
+            "name": "q",
+            "type": "search"
+          }
+        ]
+      }
+    ]
   },
   "api": {
     "cost": 30,
@@ -89,8 +122,8 @@ curl -X POST https://apick.app/rest/hiring_signal \
 
 | 이름 Name | 타입 Type | 필수 Required | 설명 | Description |
 | --- | --- | --- | --- | --- |
-| `keyword` | string | 필수 / Required | 검색어(한글 가능, 1~100자). | - |
-| `limit` | integer | 선택 / Optional | 결과 수(1~50, 기본 20). | - |
+| `keyword` | string | 필수 / Required | 검색어(한글 가능, 1~100자). | Search keyword (Korean allowed, 1 to 100 characters). |
+| `limit` | integer | 선택 / Optional | 결과 수(1~50, 기본 20). | Number of results (1 to 50, default 20). |
 
 **응답 샘플 / Sample response** — 값은 개발가이드의 가상 예시이며 개인정보·인증키 모양은 가렸습니다. 실제 값은 조회 대상과 계정에 따라 다릅니다. / Values are fictional examples from the developer guide; personal data and keys are masked. Real values depend on the target and your account.
 
@@ -102,8 +135,41 @@ curl -X POST https://apick.app/rest/hiring_signal \
     "markdown": "# 본문 ...",
     "metadata": {
       "description": "설명",
-      "lang": "ko"
-    }
+      "lang": "ko",
+      "og": {
+        "title": "제목"
+      }
+    },
+    "sections": [
+      {
+        "heading": "제목",
+        "level": 1,
+        "text": "본문 ..."
+      }
+    ],
+    "tables": [
+      {
+        "caption": "",
+        "rows": [
+          [
+            "항목",
+            "값"
+          ]
+        ]
+      }
+    ],
+    "forms": [
+      {
+        "action": "/search",
+        "method": "get",
+        "fields": [
+          {
+            "name": "q",
+            "type": "search"
+          }
+        ]
+      }
+    ]
   },
   "api": {
     "cost": 30,
@@ -131,8 +197,8 @@ curl -X POST https://apick.app/rest/company_news \
 
 | 이름 Name | 타입 Type | 필수 Required | 설명 | Description |
 | --- | --- | --- | --- | --- |
-| `keyword` | string | 필수 / Required | 검색어(한글 가능, 1~100자). | - |
-| `limit` | integer | 선택 / Optional | 결과 수(1~50, 기본 20). | - |
+| `keyword` | string | 필수 / Required | 검색어(한글 가능, 1~100자). | Search keyword (Korean allowed, 1 to 100 characters). |
+| `limit` | integer | 선택 / Optional | 결과 수(1~50, 기본 20). | Number of results (1 to 50, default 20). |
 
 **응답 샘플 / Sample response** — 값은 개발가이드의 가상 예시이며 개인정보·인증키 모양은 가렸습니다. 실제 값은 조회 대상과 계정에 따라 다릅니다. / Values are fictional examples from the developer guide; personal data and keys are masked. Real values depend on the target and your account.
 
@@ -144,8 +210,41 @@ curl -X POST https://apick.app/rest/company_news \
     "markdown": "# 본문 ...",
     "metadata": {
       "description": "설명",
-      "lang": "ko"
-    }
+      "lang": "ko",
+      "og": {
+        "title": "제목"
+      }
+    },
+    "sections": [
+      {
+        "heading": "제목",
+        "level": 1,
+        "text": "본문 ..."
+      }
+    ],
+    "tables": [
+      {
+        "caption": "",
+        "rows": [
+          [
+            "항목",
+            "값"
+          ]
+        ]
+      }
+    ],
+    "forms": [
+      {
+        "action": "/search",
+        "method": "get",
+        "fields": [
+          {
+            "name": "q",
+            "type": "search"
+          }
+        ]
+      }
+    ]
   },
   "api": {
     "cost": 40,
@@ -173,8 +272,8 @@ curl -X POST https://apick.app/rest/realestate_news \
 
 | 이름 Name | 타입 Type | 필수 Required | 설명 | Description |
 | --- | --- | --- | --- | --- |
-| `keyword` | string | 필수 / Required | 검색어(한글 가능, 1~100자). | - |
-| `limit` | integer | 선택 / Optional | 결과 수(1~50, 기본 20). | - |
+| `keyword` | string | 필수 / Required | 검색어(한글 가능, 1~100자). | Search keyword (Korean allowed, 1 to 100 characters). |
+| `limit` | integer | 선택 / Optional | 결과 수(1~50, 기본 20). | Number of results (1 to 50, default 20). |
 
 **응답 샘플 / Sample response** — 값은 개발가이드의 가상 예시이며 개인정보·인증키 모양은 가렸습니다. 실제 값은 조회 대상과 계정에 따라 다릅니다. / Values are fictional examples from the developer guide; personal data and keys are masked. Real values depend on the target and your account.
 
@@ -186,8 +285,41 @@ curl -X POST https://apick.app/rest/realestate_news \
     "markdown": "# 본문 ...",
     "metadata": {
       "description": "설명",
-      "lang": "ko"
-    }
+      "lang": "ko",
+      "og": {
+        "title": "제목"
+      }
+    },
+    "sections": [
+      {
+        "heading": "제목",
+        "level": 1,
+        "text": "본문 ..."
+      }
+    ],
+    "tables": [
+      {
+        "caption": "",
+        "rows": [
+          [
+            "항목",
+            "값"
+          ]
+        ]
+      }
+    ],
+    "forms": [
+      {
+        "action": "/search",
+        "method": "get",
+        "fields": [
+          {
+            "name": "q",
+            "type": "search"
+          }
+        ]
+      }
+    ]
   },
   "api": {
     "cost": 20,
@@ -206,8 +338,8 @@ curl -X POST https://apick.app/rest/realestate_news \
 
 | 이름 Name | 타입 Type | 필수 Required | 설명 | Description |
 | --- | --- | --- | --- | --- |
-| `keyword` | string | 필수 / Required | 검색어(한글 가능, 1~100자). | - |
-| `limit` | integer | 선택 / Optional | 결과 수(1~50, 기본 20). | - |
+| `keyword` | string | 필수 / Required | 검색어(한글 가능, 1~100자). | Search keyword (Korean allowed, 1 to 100 characters). |
+| `limit` | integer | 선택 / Optional | 결과 수(1~50, 기본 20). | Number of results (1 to 50, default 20). |
 
 **응답 샘플 / Sample response** — 값은 개발가이드의 가상 예시이며 개인정보·인증키 모양은 가렸습니다. 실제 값은 조회 대상과 계정에 따라 다릅니다. / Values are fictional examples from the developer guide; personal data and keys are masked. Real values depend on the target and your account.
 
@@ -219,8 +351,41 @@ curl -X POST https://apick.app/rest/realestate_news \
     "markdown": "# 본문 ...",
     "metadata": {
       "description": "설명",
-      "lang": "ko"
-    }
+      "lang": "ko",
+      "og": {
+        "title": "제목"
+      }
+    },
+    "sections": [
+      {
+        "heading": "제목",
+        "level": 1,
+        "text": "본문 ..."
+      }
+    ],
+    "tables": [
+      {
+        "caption": "",
+        "rows": [
+          [
+            "항목",
+            "값"
+          ]
+        ]
+      }
+    ],
+    "forms": [
+      {
+        "action": "/search",
+        "method": "get",
+        "fields": [
+          {
+            "name": "q",
+            "type": "search"
+          }
+        ]
+      }
+    ]
   },
   "api": {
     "cost": 20,

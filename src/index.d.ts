@@ -2294,17 +2294,11 @@ export class ApickClient {
 	getWooriBizTransferLimit(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
 	requestNhBizTransferLimit(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
 	getNhBizTransferLimit(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
-	/** @deprecated 2026-12-27부터 제공하지 않는 상품입니다. Not available since 2026-12-27. */
 	requestBccardBizCardLimit(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
-	/** @deprecated 2026-12-27부터 제공하지 않는 상품입니다. Not available since 2026-12-27. */
 	getBccardBizCardLimit(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
-	/** @deprecated 2026-12-27부터 제공하지 않는 상품입니다. Not available since 2026-12-27. */
 	requestShinhancardBizCardLimit(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
-	/** @deprecated 2026-12-27부터 제공하지 않는 상품입니다. Not available since 2026-12-27. */
 	getShinhancardBizCardLimit(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
-	/** @deprecated 2026-12-27부터 제공하지 않는 상품입니다. Not available since 2026-12-27. */
 	requestHanacardBizCardLimit(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
-	/** @deprecated 2026-12-27부터 제공하지 않는 상품입니다. Not available since 2026-12-27. */
 	getHanacardBizCardLimit(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
 	requestHanaBizCardLimit(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
 	getHanaBizCardLimit(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
@@ -2312,17 +2306,11 @@ export class ApickClient {
 	getWooriBizCardLimit(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
 	requestShinhanBizCardLimit(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
 	getShinhanBizCardLimit(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
-	/** @deprecated 2026-12-27부터 제공하지 않는 상품입니다. Not available since 2026-12-27. */
 	requestLottecardBizCardList(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
-	/** @deprecated 2026-12-27부터 제공하지 않는 상품입니다. Not available since 2026-12-27. */
 	getLottecardBizCardList(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
-	/** @deprecated 2026-12-27부터 제공하지 않는 상품입니다. Not available since 2026-12-27. */
 	requestLottecardBizTransactionHistory(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
-	/** @deprecated 2026-12-27부터 제공하지 않는 상품입니다. Not available since 2026-12-27. */
 	getLottecardBizTransactionHistory(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
-	/** @deprecated 2026-12-27부터 제공하지 않는 상품입니다. Not available since 2026-12-27. */
 	requestLottecardBizCardLimit(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
-	/** @deprecated 2026-12-27부터 제공하지 않는 상품입니다. Not available since 2026-12-27. */
 	getLottecardBizCardLimit(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
 	/** @deprecated 2026-12-27부터 제공하지 않는 상품입니다. Not available since 2026-12-27. */
 	requestSamsungcardBizCardList(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
@@ -2336,29 +2324,17 @@ export class ApickClient {
 	requestSamsungcardBizCardLimit(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
 	/** @deprecated 2026-12-27부터 제공하지 않는 상품입니다. Not available since 2026-12-27. */
 	getSamsungcardBizCardLimit(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
-	/** @deprecated 2026-12-27부터 제공하지 않는 상품입니다. Not available since 2026-12-27. */
 	requestWooricardBizCardList(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
-	/** @deprecated 2026-12-27부터 제공하지 않는 상품입니다. Not available since 2026-12-27. */
 	getWooricardBizCardList(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
-	/** @deprecated 2026-12-27부터 제공하지 않는 상품입니다. Not available since 2026-12-27. */
 	requestWooricardBizTransactionHistory(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
-	/** @deprecated 2026-12-27부터 제공하지 않는 상품입니다. Not available since 2026-12-27. */
 	getWooricardBizTransactionHistory(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
-	/** @deprecated 2026-12-27부터 제공하지 않는 상품입니다. Not available since 2026-12-27. */
 	requestWooricardBizCardLimit(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
-	/** @deprecated 2026-12-27부터 제공하지 않는 상품입니다. Not available since 2026-12-27. */
 	getWooricardBizCardLimit(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
-	/** @deprecated 2026-12-27부터 제공하지 않는 상품입니다. Not available since 2026-12-27. */
 	requestNhcardBizCardList(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
-	/** @deprecated 2026-12-27부터 제공하지 않는 상품입니다. Not available since 2026-12-27. */
 	getNhcardBizCardList(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
-	/** @deprecated 2026-12-27부터 제공하지 않는 상품입니다. Not available since 2026-12-27. */
 	requestNhcardBizTransactionHistory(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
-	/** @deprecated 2026-12-27부터 제공하지 않는 상품입니다. Not available since 2026-12-27. */
 	getNhcardBizTransactionHistory(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
-	/** @deprecated 2026-12-27부터 제공하지 않는 상품입니다. Not available since 2026-12-27. */
 	requestNhcardBizCardLimit(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
-	/** @deprecated 2026-12-27부터 제공하지 않는 상품입니다. Not available since 2026-12-27. */
 	getNhcardBizCardLimit(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
 	/** @deprecated 2026-12-27부터 제공하지 않는 상품입니다. Not available since 2026-12-27. */
 	requestHyundaicardBizCardList(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
@@ -2402,17 +2378,171 @@ export class ApickClient {
 	getKbcardBizMonthlyUsage(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
 	requestKbcardBizSlipHistory(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
 	getKbcardBizSlipHistory(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** 하나카드 법인카드 이용대금명세서조회 인증 요청 */
+	requestHanacardBizStatement(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getHanacardBizStatement(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** 하나카드 법인카드 결제예정내역조회 인증 요청 */
+	requestHanacardBizNextPayment(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getHanacardBizNextPayment(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** 하나카드 법인카드 연체현황조회 인증 요청 */
+	requestHanacardBizOverdue(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getHanacardBizOverdue(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** 하나카드 법인카드 월별사용액조회 인증 요청 */
+	requestHanacardBizMonthlyUsage(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getHanacardBizMonthlyUsage(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** 하나카드 법인카드 매입전표조회 인증 요청 */
+	requestHanacardBizSlipHistory(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getHanacardBizSlipHistory(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** 신한카드 법인카드 이용대금명세서조회 인증 요청 */
+	requestShinhancardBizStatement(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getShinhancardBizStatement(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** 신한카드 법인카드 결제예정내역조회 인증 요청 */
+	requestShinhancardBizNextPayment(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getShinhancardBizNextPayment(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** 신한카드 법인카드 연체현황조회 인증 요청 */
+	requestShinhancardBizOverdue(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getShinhancardBizOverdue(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** 신한카드 법인카드 월별사용액조회 인증 요청 */
+	requestShinhancardBizMonthlyUsage(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getShinhancardBizMonthlyUsage(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** 신한카드 법인카드 매입전표조회 인증 요청 */
+	requestShinhancardBizSlipHistory(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getShinhancardBizSlipHistory(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** 롯데카드 법인카드 이용대금명세서조회 인증 요청 */
+	requestLottecardBizStatement(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getLottecardBizStatement(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** 롯데카드 법인카드 결제예정내역조회 인증 요청 */
+	requestLottecardBizNextPayment(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getLottecardBizNextPayment(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** 롯데카드 법인카드 연체현황조회 인증 요청 */
+	requestLottecardBizOverdue(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getLottecardBizOverdue(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** 롯데카드 법인카드 월별사용액조회 인증 요청 */
+	requestLottecardBizMonthlyUsage(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getLottecardBizMonthlyUsage(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** 롯데카드 법인카드 매입전표조회 인증 요청 */
+	requestLottecardBizSlipHistory(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getLottecardBizSlipHistory(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** 우리카드 법인카드 이용대금명세서조회 인증 요청 */
+	requestWooricardBizStatement(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getWooricardBizStatement(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** 우리카드 법인카드 결제예정내역조회 인증 요청 */
+	requestWooricardBizNextPayment(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getWooricardBizNextPayment(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** 우리카드 법인카드 연체현황조회 인증 요청 */
+	requestWooricardBizOverdue(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getWooricardBizOverdue(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** 우리카드 법인카드 월별사용액조회 인증 요청 */
+	requestWooricardBizMonthlyUsage(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getWooricardBizMonthlyUsage(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** 우리카드 법인카드 매입전표조회 인증 요청 */
+	requestWooricardBizSlipHistory(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getWooricardBizSlipHistory(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** NH농협카드 법인카드 이용대금명세서조회 인증 요청 */
+	requestNhcardBizStatement(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getNhcardBizStatement(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** NH농협카드 법인카드 결제예정내역조회 인증 요청 */
+	requestNhcardBizNextPayment(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getNhcardBizNextPayment(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** NH농협카드 법인카드 연체현황조회 인증 요청 */
+	requestNhcardBizOverdue(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getNhcardBizOverdue(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** NH농협카드 법인카드 월별사용액조회 인증 요청 */
+	requestNhcardBizMonthlyUsage(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getNhcardBizMonthlyUsage(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** NH농협카드 법인카드 매입전표조회 인증 요청 */
+	requestNhcardBizSlipHistory(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getNhcardBizSlipHistory(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** 하나카드 법인카드 이용내역상세조회 인증 요청 */
+	requestHanacardBizTransactionDetail(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getHanacardBizTransactionDetail(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** 신한카드 법인카드 이용내역상세조회 인증 요청 */
+	requestShinhancardBizTransactionDetail(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getShinhancardBizTransactionDetail(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** 롯데카드 법인카드 이용내역상세조회 인증 요청 */
+	requestLottecardBizTransactionDetail(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getLottecardBizTransactionDetail(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** 우리카드 법인카드 이용내역상세조회 인증 요청 */
+	requestWooricardBizTransactionDetail(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getWooricardBizTransactionDetail(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** NH농협카드 법인카드 이용내역상세조회 인증 요청 */
+	requestNhcardBizTransactionDetail(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getNhcardBizTransactionDetail(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** BC카드 법인카드 이용내역상세조회 인증 요청 */
+	requestBccardBizTransactionDetail(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getBccardBizTransactionDetail(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** 지방세 내역조회 인증 요청 */
+	requestWetaxHistory(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getWetaxHistory(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** NH농협은행 기업 계좌상세 조회 인증 요청 */
+	requestNhBizAccountDetail(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getNhBizAccountDetail(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** NH농협은행 기업 통장사본 조회 인증 요청 */
+	requestNhBizPassbookCopy(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getNhBizPassbookCopy(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** 우리은행 기업 통장사본 조회 인증 요청 */
+	requestWooriBizPassbookCopy(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getWooriBizPassbookCopy(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** NH농협은행 기업 외화계좌 조회 인증 요청 */
+	requestNhBizForeignAccountList(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getNhBizForeignAccountList(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** NH농협은행 기업 대출계좌 조회 인증 요청 */
+	requestNhBizLoanAccountList(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getNhBizLoanAccountList(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** 우리은행 기업 외화계좌 조회 인증 요청 */
+	requestWooriBizForeignAccountList(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getWooriBizForeignAccountList(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** 우리은행 기업 대출계좌 조회 인증 요청 */
+	requestWooriBizLoanAccountList(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getWooriBizLoanAccountList(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** NH농협은행 기업 계좌·거래내역 통합조회 인증 요청 */
+	requestNhBizBankBundle(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getNhBizBankBundle(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** 우리은행 기업 계좌·거래내역 통합조회 인증 요청 */
+	requestWooriBizBankBundle(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getWooriBizBankBundle(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** BC카드 법인카드 목록조회 인증 요청 */
+	requestBccardBizCardList(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getBccardBizCardList(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** BC카드 법인카드 이용내역조회 인증 요청 */
+	requestBccardBizTransactionHistory(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getBccardBizTransactionHistory(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** 신한카드 법인카드 목록조회 인증 요청 */
+	requestShinhancardBizCardList(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getShinhancardBizCardList(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** 신한카드 법인카드 이용내역조회 인증 요청 */
+	requestShinhancardBizTransactionHistory(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getShinhancardBizTransactionHistory(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** 법인 대출·정책자금 패키지 인증 요청 */
+	requestPkgCorporateLoanCheck(input: ApprovalRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getPkgCorporateLoanCheck(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** 휴대폰 판매 고객확인 패키지 인증 요청 */
+	requestPkgPhoneSaleCheck(input: ApprovalRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getPkgPhoneSaleCheck(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** 중고폰 매입·거래 검증 패키지 인증 요청 */
+	requestPkgPhoneRecycleCheck(input: ApprovalRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getPkgPhoneRecycleCheck(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** 렌탈 고객 확인 패키지 인증 요청 */
+	requestPkgRentalCustomerCheck(input: ApprovalRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getPkgRentalCustomerCheck(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** 렌탈 설치지·계약지 확인 패키지 인증 요청 */
+	requestPkgRentalInstallCheck(input: ApprovalRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getPkgRentalInstallCheck(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** 온라인 판매업자 온보딩 패키지 인증 요청 */
+	requestPkgSellerOnboardingCheck(input: ApprovalRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getPkgSellerOnboardingCheck(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** 렌탈 법인·사업자 계약 검증 패키지 인증 요청 */
+	requestPkgRentalBizCheck(input: ApprovalRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
+	getPkgRentalBizCheck(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
+	/** 법원 사건 조회(일반내용·기일·제출서류·송달·진행내역). 사건이 없으면 과금되지 않습니다. */
+	scourtCase(input: { court: string; case_no: string; party_name: string }, options?: ApickCallOptions): Promise<ApickResult>;
 	requestHanaBizCardList(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
 	getHanaBizCardList(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
 	requestHanaBizCardTransactionHistory(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
 	getHanaBizCardTransactionHistory(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
-	/** @deprecated 2026-12-27부터 제공하지 않는 상품입니다. Not available since 2026-12-27. */
 	requestHanacardBizCardList(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
-	/** @deprecated 2026-12-27부터 제공하지 않는 상품입니다. Not available since 2026-12-27. */
 	getHanacardBizCardList(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
-	/** @deprecated 2026-12-27부터 제공하지 않는 상품입니다. Not available since 2026-12-27. */
 	requestHanacardBizTransactionHistory(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
-	/** @deprecated 2026-12-27부터 제공하지 않는 상품입니다. Not available since 2026-12-27. */
 	getHanacardBizTransactionHistory(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
 	requestShinhanBizCardList(input: BankLookupRequestInput): Promise<ApickResult<DataRequestAcceptedData>>;
 	getShinhanBizCardList(transactionId: string): Promise<ApickResult<DataRequestResult<Record<string, unknown>>>>;
@@ -2571,7 +2701,7 @@ export class ApickClient {
 	urlSimilarity(input: Record<string, unknown>): Promise<ApickResult>;
 	/** 구글 렌즈 검색(이미지로 검색) 파일 입력: image */
 	googleLensSearch(input: Record<string, unknown> & { image?: ApickFileInput }): Promise<ApickResult>;
-	/** 유튜브 계정 정보 조회 필수 입력: user_id */
+	/** @deprecated 2026-12-30부터 제공하지 않는 상품입니다. Not available since 2026-12-30. */
 	crawlYoutube(input: Record<string, unknown>): Promise<ApickResult>;
 	/** URL을 Markdown·JSON으로 변환 필수 입력: url */
 	urlToMarkdown(input: Record<string, unknown>): Promise<ApickResult>;
@@ -2970,19 +3100,26 @@ export class ApickClient {
 	googleShoppingSearch(keyword: string, options?: { page?: number }): Promise<ApickResult<SearchList<ShoppingItem>>>;
 	googleMapsSearch(keyword: string): Promise<ApickResult<SearchList<PlaceItem>>>;
 	googleRankCheck(keyword: string, domain: string): Promise<ApickResult<RankCheck>>;
+	/** @deprecated 2026-12-30부터 제공하지 않는 상품입니다. Not available since 2026-12-30. */
 	instagramProfile(usernameOrUrl: string): Promise<ApickResult<InstagramProfile>>;
+	/** @deprecated 2026-12-30부터 제공하지 않는 상품입니다. Not available since 2026-12-30. */
 	instagramPost(url: string): Promise<ApickResult<InstagramPost>>;
 	/** @deprecated 2026-11-12 종료된 상품입니다. 호출하면 과금 없이 HTTP 410(`PRODUCT_RETIRED`)을 받습니다. 다음 메이저 버전에서 제거됩니다. Retired on 2026-11-12; calls return HTTP 410 (`PRODUCT_RETIRED`) without charge and the method will be removed in the next major version. */
 	tiktokProfile(usernameOrUrl: string): Promise<ApickResult<TiktokProfile>>;
+	/** @deprecated 2026-12-30부터 제공하지 않는 상품입니다. Not available since 2026-12-30. */
 	amazonProduct(urlOrAsin: string): Promise<ApickResult<AmazonProduct>>;
+	/** @deprecated 2026-12-30부터 제공하지 않는 상품입니다. Not available since 2026-12-30. */
 	xProfile(usernameOrUrl: string): Promise<ApickResult<XProfile>>;
+	/** @deprecated 2026-12-30부터 제공하지 않는 상품입니다. Not available since 2026-12-30. */
 	xPost(url: string): Promise<ApickResult<XPost>>;
 	coupangProduct(urlOrProductId: string): Promise<ApickResult<CoupangProduct>>;
 	/** @deprecated 2026-11-12 종료된 상품입니다. 호출하면 과금 없이 HTTP 410(`PRODUCT_RETIRED`)을 받습니다. 다음 메이저 버전에서 제거됩니다. Retired on 2026-11-12; calls return HTTP 410 (`PRODUCT_RETIRED`) without charge and the method will be removed in the next major version. */
 	naverShoppingProduct(url: string): Promise<ApickResult<NaverShoppingProduct>>;
 	/** @deprecated 2026-11-12 종료된 상품입니다. 호출하면 과금 없이 HTTP 410(`PRODUCT_RETIRED`)을 받습니다. 다음 메이저 버전에서 제거됩니다. Retired on 2026-11-12; calls return HTTP 410 (`PRODUCT_RETIRED`) without charge and the method will be removed in the next major version. */
 	linkedinProfile(url: string): Promise<ApickResult<LinkedinProfile>>;
+	/** @deprecated 2026-12-30부터 제공하지 않는 상품입니다. Not available since 2026-12-30. */
 	linkedinCompany(url: string): Promise<ApickResult<LinkedinCompany>>;
+	/** @deprecated 2026-12-30부터 제공하지 않는 상품입니다. Not available since 2026-12-30. */
 	linkedinJob(url: string): Promise<ApickResult<LinkedinJob>>;
 	courtAuction(caseNo: string, court: string, options?: CourtAuctionLookupOptions): Promise<ApickResult<CourtAuction>>;
 	courtAuctionSearch(options?: CourtAuctionSearchOptions): Promise<ApickResult<CourtAuctionSearch>>;
@@ -3006,6 +3143,7 @@ export class ApickClient {
 	dartCompany(corpCode: string): Promise<ApickResult>;
 	dartFinancials(corpCode: string, bsnsYear: string, options?: DartFinancialsOptions): Promise<ApickResult>;
 	buildingRegister(options: BuildingRegisterOptions): Promise<ApickResult>;
+	/** @deprecated 2026-12-30부터 제공하지 않는 상품입니다. Not available since 2026-12-30. */
 	appReviews(appId: string | number, options?: { readonly country?: string; readonly page?: number }): Promise<ApickResult>;
 	vehicleEmission(certNo: string): Promise<ApickResult>;
 	exchangeRate(options?: ExchangeRateOptions): Promise<ApickResult<ExchangeRate>>;
@@ -3054,14 +3192,23 @@ export class ApickClient {
 	/** 완료·실패까지 결과 조회를 반복한다. */
 	waitRegistryResult(jobId: string, options?: RegistryWaitOptions): Promise<RegistryJobResult>;
 	screenshot(url: string): Promise<ApickBinaryResult>;
+	/** @deprecated 2026-12-30부터 제공하지 않는 상품입니다. Not available since 2026-12-30. */
 	youtubeMetadata(url: string): Promise<ApickResult<YoutubeMetadata>>;
+	/** @deprecated 2026-12-30부터 제공하지 않는 상품입니다. Not available since 2026-12-30. */
 	youtubeThumbnail(url: string): Promise<ApickBinaryResult>;
+	/** @deprecated 2026-12-30부터 제공하지 않는 상품입니다. Not available since 2026-12-30. */
 	youtubeSubtitleList(url: string): Promise<ApickResult<YoutubeSubtitleList>>;
+	/** @deprecated 2026-12-30부터 제공하지 않는 상품입니다. Not available since 2026-12-30. */
 	youtubeSubtitle(url: string, lang: string, options?: YoutubeSubtitleOptions): Promise<ApickBinaryResult>;
+	/** @deprecated 2026-12-30부터 제공하지 않는 상품입니다. Not available since 2026-12-30. */
 	youtubeSearch(query: string, options?: YoutubeSearchOptions): Promise<ApickResult<YoutubeSearchResult>>;
+	/** @deprecated 2026-12-30부터 제공하지 않는 상품입니다. Not available since 2026-12-30. */
 	youtubeChannel(channel: string, options?: { tab?: 'videos' | 'shorts' | 'streams' | 'playlists'; count?: number }): Promise<ApickResult<YoutubeChannelResult>>;
+	/** @deprecated 2026-12-30부터 제공하지 않는 상품입니다. Not available since 2026-12-30. */
 	youtubePlaylist(url: string, options?: { count?: number }): Promise<ApickResult<YoutubePlaylistResult>>;
+	/** @deprecated 2026-12-30부터 제공하지 않는 상품입니다. Not available since 2026-12-30. */
 	youtubeHashtag(hashtag: string, options?: { count?: number }): Promise<ApickResult<YoutubeHashtagResult>>;
+	/** @deprecated 2026-12-30부터 제공하지 않는 상품입니다. Not available since 2026-12-30. */
 	youtubeComments(url: string, options?: YoutubeCommentsOptions): Promise<ApickResult<YoutubeComments>>;
 	createTtsJob(text: string | GeminiTtsInput, options?: TtsOptions): Promise<ApickResult<TtsJobData>>;
 	createGeminiTtsJob(input:GeminiTtsInput, options?:{idempotencyKey?:string}):Promise<ApickResult<TtsJobData>>;

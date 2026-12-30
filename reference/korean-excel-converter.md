@@ -18,7 +18,7 @@ const apick = new ApickClient(process.env.APICK_API_KEY);
 | 기능 Function | SDK 메서드 Method | REST |
 | --- | --- | --- |
 | JSON 데이터 엑셀 변환 / JSON data to Excel conversion | `apick.jsonToExcel()` | `POST /rest/json_to_excel` |
-| base64 이미지 변환 / Base64 to image conversion | 아래 REST 호출 / use the REST call below | `POST /rest/base64_to_image` |
+| base64 이미지 변환 / Base64 to image conversion | `apick.base64ToImage()` | `POST /rest/base64_to_image` |
 
 메서드의 인자 형태는 [`apick-api` README](../README.md)의 해당 항목을 확인하세요. / See the matching entry in the [`apick-api` README](../README.md) for the exact argument shape.
 
@@ -28,7 +28,7 @@ const apick = new ApickClient(process.env.APICK_API_KEY);
 
 ### JSON 데이터 엑셀 변환 / JSON data to Excel conversion
 
-- **하는 일 / Purpose**: JSON 데이터 엑셀 변환 / JSON data to Excel conversion. REST `POST /rest/json_to_excel`, 10P / 10 P.
+- **하는 일 / Purpose**: JSON 데이터 엑셀 변환 / JSON data to Excel conversion. REST `POST /rest/json_to_excel`, 15P / 15 P.
 - **필수 입력 / Required input**: `data_list`.
 
 **REST 호출 예 / REST example**
@@ -66,7 +66,7 @@ curl -X POST https://apick.app/rest/base64_to_image \
 
 ### base64 이미지 변환 / Base64 to image conversion
 
-- **하는 일 / Purpose**: base64 이미지 변환 / Base64 to image conversion. REST `POST /rest/base64_to_image`, 10P / 10 P.
+- **하는 일 / Purpose**: base64 이미지 변환 / Base64 to image conversion. REST `POST /rest/base64_to_image`, 15P / 15 P.
 - **필수 입력 / Required input**: `base64`.
 
 **입력값 / Parameters**

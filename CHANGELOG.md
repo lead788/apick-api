@@ -1,3 +1,9 @@
+## 6.57.0 (2026-12-31)
+
+- 법인카드·기업 계좌·지방세 납부내역·업무 패키지 7종의 접수/결과 메서드와 `scourtCase()`(법원 사건 조회)를 추가했습니다(메서드 정의 53개).
+- 다시 제공하는 법인카드 메서드의 사용 중지 표시를 해제하고, 제공을 중단한 유튜브·인스타그램·X·아마존·링크드인·앱 리뷰 메서드는 사용 중지로 표시했습니다.
+- Added request/result methods for corporate cards, corporate accounts, local tax history and business packages, plus `scourtCase()`. Social media, marketplace and app review methods are now deprecated.
+
 ## 6.56.0 (2026-12-30)
 
 - 사업자 데이터 조회 6종을 추가했습니다: 거래처 목록 일괄 정제(`bizBulkMatch`), 주소 영업 이력(`bizAddressHistory`), 사업장 인원 지표(`bizWorkforce`), 조달 실적 프로필(`bizBidProfile`), 개업·폐업 업체 조회(`bizChangeFeed`), 사업자 데이터 파일(`bizDataFile`).

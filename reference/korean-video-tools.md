@@ -17,9 +17,9 @@ const apick = new ApickClient(process.env.APICK_API_KEY);
 
 | 기능 Function | SDK 메서드 Method | REST |
 | --- | --- | --- |
-| 동영상 MP3 추출 / Video MP3 extraction | 아래 REST 호출 / use the REST call below | `POST /rest/video_to_mp3` |
-| 동영상 미리보기 이미지 추출 / Video preview image extraction | 아래 REST 호출 / use the REST call below | `POST /rest/extract_video_thumbnail` |
-| 워드클라우드 생성 / Word cloud generation | 아래 REST 호출 / use the REST call below | `POST /rest/word_cloud` |
+| 동영상 MP3 추출 / Video MP3 extraction | `apick.videoToMp3()` | `POST /rest/video_to_mp3` |
+| 동영상 미리보기 이미지 추출 / Video preview image extraction | `apick.extractVideoThumbnail()` | `POST /rest/extract_video_thumbnail` |
+| 워드클라우드 생성 / Word cloud generation | `apick.wordCloud()` | `POST /rest/word_cloud` |
 
 메서드의 인자 형태는 [`apick-api` README](../README.md)의 해당 항목을 확인하세요. / See the matching entry in the [`apick-api` README](../README.md) for the exact argument shape.
 
@@ -68,7 +68,7 @@ curl -X POST https://apick.app/rest/extract_video_thumbnail \
 
 ### 동영상 미리보기 이미지 추출 / Video preview image extraction
 
-- **하는 일 / Purpose**: 동영상 미리보기 이미지 추출 / Video preview image extraction. REST `POST /rest/extract_video_thumbnail`, 10P / 10 P.
+- **하는 일 / Purpose**: 동영상 미리보기 이미지 추출 / Video preview image extraction. REST `POST /rest/extract_video_thumbnail`, 15P / 15 P.
 - **필수 입력 / Required input**: -.
 
 **REST 호출 예 / REST example**
@@ -110,7 +110,7 @@ curl -X POST https://apick.app/rest/word_cloud \
 
 ### 워드클라우드 생성 / Word cloud generation
 
-- **하는 일 / Purpose**: 워드클라우드 생성 / Word cloud generation. REST `POST /rest/word_cloud`, 10P / 10 P.
+- **하는 일 / Purpose**: 워드클라우드 생성 / Word cloud generation. REST `POST /rest/word_cloud`, 15P / 15 P.
 - **필수 입력 / Required input**: `text`.
 
 **입력값 / Parameters**

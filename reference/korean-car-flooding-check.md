@@ -17,8 +17,8 @@ const apick = new ApickClient(process.env.APICK_API_KEY);
 
 | 기능 Function | SDK 메서드 Method | REST |
 | --- | --- | --- |
-| 침수차 여부 조회 / Flooded vehicle status lookup | 아래 REST 호출 / use the REST call below | `POST /rest/get_car_flooding` |
-| 폐차·사고 처리 여부 조회 / Vehicle scrap and accident status lookup | 아래 REST 호출 / use the REST call below | `POST /rest/get_car_scrap` |
+| 침수차 여부 조회 / Flooded vehicle status lookup | `apick.getCarFlooding()` | `POST /rest/get_car_flooding` |
+| 폐차·사고 처리 여부 조회 / Vehicle scrap and accident status lookup | `apick.getCarScrap()` | `POST /rest/get_car_scrap` |
 
 메서드의 인자 형태는 [`apick-api` README](../README.md)의 해당 항목을 확인하세요. / See the matching entry in the [`apick-api` README](../README.md) for the exact argument shape.
 
@@ -28,7 +28,7 @@ const apick = new ApickClient(process.env.APICK_API_KEY);
 
 ### 침수차 여부 조회 / Flooded vehicle status lookup
 
-- **하는 일 / Purpose**: 침수차 여부 조회 / Flooded vehicle status lookup. REST `POST /rest/get_car_flooding`, 20P / 20 P.
+- **하는 일 / Purpose**: 침수차 여부 조회 / Flooded vehicle status lookup. REST `POST /rest/get_car_flooding`, 30P / 30 P.
 - **필수 입력 / Required input**: -.
 
 **REST 호출 예 / REST example**
@@ -58,7 +58,7 @@ curl -X POST https://apick.app/rest/get_car_scrap \
   },
   "api": {
     "success": true,
-    "cost": 20,
+    "cost": 30,
     "ms": 156,
     "pl_id": 8417706
   }
@@ -79,7 +79,7 @@ curl -X POST https://apick.app/rest/get_car_scrap \
 
 ### 폐차·사고 처리 여부 조회 / Vehicle scrap and accident status lookup
 
-- **하는 일 / Purpose**: 폐차·사고 처리 여부 조회 / Vehicle scrap and accident status lookup. REST `POST /rest/get_car_scrap`, 20P / 20 P.
+- **하는 일 / Purpose**: 폐차·사고 처리 여부 조회 / Vehicle scrap and accident status lookup. REST `POST /rest/get_car_scrap`, 30P / 30 P.
 - **필수 입력 / Required input**: -.
 
 **입력값 / Parameters**
@@ -100,7 +100,7 @@ curl -X POST https://apick.app/rest/get_car_scrap \
   },
   "api": {
     "success": true,
-    "cost": 20,
+    "cost": 30,
     "ms": 156,
     "pl_id": 8417706
   }

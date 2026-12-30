@@ -18,10 +18,10 @@ const apick = new ApickClient(process.env.APICK_API_KEY);
 | 기능 Function | SDK 메서드 Method | REST |
 | --- | --- | --- |
 | HTML을 PDF로 변환 / Convert HTML to PDF | `apick.htmlToPdf()` | `POST /rest/html_to_pdf` |
-| DOCX를 PDF로 변환 / Convert DOCX to PDF | 아래 REST 호출 / use the REST call below | `POST /rest/docx_to_pdf` |
-| PDF를 DOCX로 변환 / Convert PDF to DOCX | 아래 REST 호출 / use the REST call below | `POST /rest/pdf_to_docx` |
-| PDF를 이미지로 변환 / Convert PDF to images | 아래 REST 호출 / use the REST call below | `POST /rest/pdf_to_image` |
-| PDF 합치기 / Merge PDF files | 아래 REST 호출 / use the REST call below | `POST /rest/pdf_merge` |
+| DOCX를 PDF로 변환 / Convert DOCX to PDF | `apick.docxToPdf()` | `POST /rest/docx_to_pdf` |
+| PDF를 DOCX로 변환 / Convert PDF to DOCX | `apick.pdfToDocx()` | `POST /rest/pdf_to_docx` |
+| PDF를 이미지로 변환 / Convert PDF to images | `apick.pdfToImage()` | `POST /rest/pdf_to_image` |
+| PDF 합치기 / Merge PDF files | `apick.pdfMerge()` | `POST /rest/pdf_merge` |
 
 메서드의 인자 형태는 [`apick-api` README](../README.md)의 해당 항목을 확인하세요. / See the matching entry in the [`apick-api` README](../README.md) for the exact argument shape.
 
@@ -84,7 +84,7 @@ curl -X POST https://apick.app/rest/pdf_to_docx \
 
 | 이름 Name | 타입 Type | 필수 Required | 설명 | Description |
 | --- | --- | --- | --- | --- |
-| `docx` | file | 필수 / Required | 변환할 DOCX 파일 한 개입니다. | A single DOCX file to convert. |
+| `docx` | file | 필수 / Required | 변환할 문서 파일 한 개입니다. DOCX가 아닌 형식은 50MB까지 받습니다. | - |
 
 **응답 / Response** — 이 함수는 JSON 본문 또는 파일(PDF·이미지 등)을 돌려줍니다. 항목별 응답 예시는 개발가이드를 참고하세요. / This function returns a JSON body or a file (PDF, image, etc.). See the developer guide for response examples.
 
@@ -128,7 +128,7 @@ curl -X POST https://apick.app/rest/pdf_to_image \
 
 ### PDF를 이미지로 변환 / Convert PDF to images
 
-- **하는 일 / Purpose**: PDF를 이미지로 변환 / Convert PDF to images. REST `POST /rest/pdf_to_image`, 10P / 10 P.
+- **하는 일 / Purpose**: PDF를 이미지로 변환 / Convert PDF to images. REST `POST /rest/pdf_to_image`, 15P / 15 P.
 - **필수 입력 / Required input**: `pdf`.
 
 **REST 호출 예 / REST example**
@@ -166,7 +166,7 @@ curl -X POST https://apick.app/rest/pdf_merge \
 
 ### PDF 합치기 / Merge PDF files
 
-- **하는 일 / Purpose**: PDF 합치기 / Merge PDF files. REST `POST /rest/pdf_merge`, 10P / 10 P.
+- **하는 일 / Purpose**: PDF 합치기 / Merge PDF files. REST `POST /rest/pdf_merge`, 15P / 15 P.
 - **필수 입력 / Required input**: `pdf1`, `pdf2`.
 
 **입력값 / Parameters**

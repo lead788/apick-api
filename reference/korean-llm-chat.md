@@ -17,8 +17,8 @@ const apick = new ApickClient(process.env.APICK_API_KEY);
 
 | 기능 Function | SDK 메서드 Method | REST |
 | --- | --- | --- |
-| LLM 채팅 호출 / LLM chat call | 아래 REST 호출 / use the REST call below | `POST /rest/llm/chat` |
-| LLM 모델 목록·가격·컨텍스트 조회 / LLM model list, price and context lookup | 아래 REST 호출 / use the REST call below | `POST /rest/llm/models` |
+| LLM 채팅 호출 / LLM chat call | `apick.llmChat()` | `POST /rest/llm/chat` |
+| LLM 모델 목록·가격·컨텍스트 조회 / LLM model list, price and context lookup | `apick.llmModels()` | `POST /rest/llm/models` |
 
 메서드의 인자 형태는 [`apick-api` README](../README.md)의 해당 항목을 확인하세요. / See the matching entry in the [`apick-api` README](../README.md) for the exact argument shape.
 
@@ -58,7 +58,7 @@ curl -X POST https://apick.app/rest/llm/models \
 ```json
 {
   "data": {
-    "model": "meta-llama/Meta-Llama-3.1-8B-Instruct-Turbo",
+    "model": "MODEL_ID",
     "message": {
       "role": "assistant",
       "content": "반갑습니다. 질문에 답하고 글을 정리해 드리는 AI 도우미입니다."

@@ -17,10 +17,10 @@ const apick = new ApickClient(process.env.APICK_API_KEY);
 
 | 기능 Function | SDK 메서드 Method | REST |
 | --- | --- | --- |
-| 비가시성 워터마크 삽입 / Invisible watermark insertion | 아래 REST 호출 / use the REST call below | `POST /rest/set_watermark` |
-| 비가시성 워터마크 조회 / Invisible watermark lookup | 아래 REST 호출 / use the REST call below | `POST /rest/get_watermark` |
-| PDF 워터마크 삽입 / PDF watermark insertion | 아래 REST 호출 / use the REST call below | `POST /rest/draw_watermark_pdf` |
-| 이미지 워터마크 삽입 / Image watermark insertion | 아래 REST 호출 / use the REST call below | `POST /rest/draw_watermark_image` |
+| 비가시성 워터마크 삽입 / Invisible watermark insertion | `apick.setWatermark()` | `POST /rest/set_watermark` |
+| 비가시성 워터마크 조회 / Invisible watermark lookup | `apick.getWatermark()` | `POST /rest/get_watermark` |
+| PDF 워터마크 삽입 / PDF watermark insertion | `apick.drawWatermarkPdf()` | `POST /rest/draw_watermark_pdf` |
+| 이미지 워터마크 삽입 / Image watermark insertion | `apick.drawWatermarkImage()` | `POST /rest/draw_watermark_image` |
 
 메서드의 인자 형태는 [`apick-api` README](../README.md)의 해당 항목을 확인하세요. / See the matching entry in the [`apick-api` README](../README.md) for the exact argument shape.
 
@@ -30,7 +30,7 @@ const apick = new ApickClient(process.env.APICK_API_KEY);
 
 ### 비가시성 워터마크 삽입 / Invisible watermark insertion
 
-- **하는 일 / Purpose**: 비가시성 워터마크 삽입 / Invisible watermark insertion. REST `POST /rest/set_watermark`, 10P / 10 P.
+- **하는 일 / Purpose**: 비가시성 워터마크 삽입 / Invisible watermark insertion. REST `POST /rest/set_watermark`, 15P / 15 P.
 - **필수 입력 / Required input**: `code`.
 
 **REST 호출 예 / REST example**
@@ -70,7 +70,7 @@ curl -X POST https://apick.app/rest/get_watermark \
 
 ### 비가시성 워터마크 조회 / Invisible watermark lookup
 
-- **하는 일 / Purpose**: 비가시성 워터마크 조회 / Invisible watermark lookup. REST `POST /rest/get_watermark`, 10P / 10 P.
+- **하는 일 / Purpose**: 비가시성 워터마크 조회 / Invisible watermark lookup. REST `POST /rest/get_watermark`, 15P / 15 P.
 - **필수 입력 / Required input**: -.
 
 **REST 호출 예 / REST example**
@@ -98,7 +98,7 @@ curl -X POST https://apick.app/rest/draw_watermark_pdf \
   },
   "api": {
     "success": true,
-    "cost": 10,
+    "cost": 15,
     "ms": 1034,
     "pl_id": 8250799
   }
@@ -128,7 +128,7 @@ curl -X POST https://apick.app/rest/draw_watermark_pdf \
 
 ### PDF 워터마크 삽입 / PDF watermark insertion
 
-- **하는 일 / Purpose**: PDF 워터마크 삽입 / PDF watermark insertion. REST `POST /rest/draw_watermark_pdf`, 10P / 10 P.
+- **하는 일 / Purpose**: PDF 워터마크 삽입 / PDF watermark insertion. REST `POST /rest/draw_watermark_pdf`, 15P / 15 P.
 - **필수 입력 / Required input**: `wm`.
 
 **REST 호출 예 / REST example**
@@ -176,7 +176,7 @@ curl -X POST https://apick.app/rest/draw_watermark_image \
 
 ### 이미지 워터마크 삽입 / Image watermark insertion
 
-- **하는 일 / Purpose**: 이미지 워터마크 삽입 / Image watermark insertion. REST `POST /rest/draw_watermark_image`, 10P / 10 P.
+- **하는 일 / Purpose**: 이미지 워터마크 삽입 / Image watermark insertion. REST `POST /rest/draw_watermark_image`, 15P / 15 P.
 - **필수 입력 / Required input**: `wm`.
 
 **입력값 / Parameters**

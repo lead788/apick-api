@@ -17,7 +17,7 @@ const apick = new ApickClient(process.env.APICK_API_KEY);
 
 | 기능 Function | SDK 메서드 Method | REST |
 | --- | --- | --- |
-| 개인통관고유부호 조회 요청 / Personal customs ID lookup request | 아래 REST 호출 / use the REST call below | `POST /rest/req_pccc` |
+| 개인통관고유부호 조회 요청 / Personal customs ID lookup request | `apick.requestPccc()` | `POST /rest/req_pccc` |
 | 개인통관고유부호 결과 조회 / Personal customs ID lookup result | 아래 REST 호출 / use the REST call below | `POST /rest/get_pccc` |
 
 메서드의 인자 형태는 [`apick-api` README](../README.md)의 해당 항목을 확인하세요. / See the matching entry in the [`apick-api` README](../README.md) for the exact argument shape.
@@ -107,7 +107,7 @@ _다른 경우 / Another case_
 
 ### 개인통관고유부호 결과 조회 / Personal customs ID lookup result
 
-- **하는 일 / Purpose**: 개인통관고유부호 결과 조회 / Personal customs ID lookup result. REST `POST /rest/get_pccc`, 1회 무료, 2회부터 20P / first free, then 20 P.
+- **하는 일 / Purpose**: 개인통관고유부호 결과 조회 / Personal customs ID lookup result. REST `POST /rest/get_pccc`, 1회 무료, 2회부터 30P / first free, then 30 P.
 - **필수 입력 / Required input**: `tx_id`.
 
 **입력값 / Parameters**

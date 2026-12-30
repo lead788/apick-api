@@ -1,3 +1,9 @@
+## 6.56.0 (2026-12-30)
+
+- 사업자 데이터 조회 6종을 추가했습니다: 거래처 목록 일괄 정제(`bizBulkMatch`), 주소 영업 이력(`bizAddressHistory`), 사업장 인원 지표(`bizWorkforce`), 조달 실적 프로필(`bizBidProfile`), 개업·폐업 업체 조회(`bizChangeFeed`), 사업자 데이터 파일(`bizDataFile`).
+- `include_contact` 를 켜면 전화번호·이메일이 담기며 담긴 건은 단가가 높습니다. 결과가 없으면 과금하지 않습니다. 기존 호출은 그대로 동작합니다.
+- Added 6 Korean business data methods: `bizBulkMatch`, `bizAddressHistory`, `bizWorkforce`, `bizBidProfile`, `bizChangeFeed`, `bizDataFile`.
+
 ## 6.55.3 (2026-12-30)
 
 - `registryCaseStatus` 에 `no_cache: true` 를 보내면 3시간 저장 결과를 쓰지 않고 새로 조회합니다(5초 제한과 이용료는 같습니다).

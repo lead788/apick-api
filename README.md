@@ -367,6 +367,12 @@ const result = await client.getFamilyCertBasic(data.transactionId);
 | `bizSearchMarketing(params)` | 마케팅 채널 사업자 검색 | JSON |
 | `bizSearchMobile(params)` | 휴대폰 번호 보유 사업자 검색 | JSON |
 | `bizSearchEmail(params)` | 이메일 보유 사업자 검색 | JSON |
+| `bizBulkMatch(params)` | 거래처 목록 일괄 정제 — 매칭 1건 10P(전화번호·이메일이 담긴 건 20P), 매칭 없는 건 0P | JSON |
+| `bizAddressHistory(params)` | 주소 영업 이력 — 1회 40P(전화번호·이메일 포함 60P), 결과 없음 0P | JSON |
+| `bizWorkforce(params)` | 사업장 인원 지표 — 1회 30P(전화번호·이메일 포함 40P), 자료 없음 0P | JSON |
+| `bizBidProfile(params)` | 조달 실적 프로필 — 1회 40P(전화번호·이메일 포함 50P), 자료 없음 0P | JSON |
+| `bizChangeFeed(params)` | 개업·폐업 업체 조회 — 1건 20P(전화번호·이메일이 담긴 건 30P), 새 항목 없음 0P | JSON |
+| `bizDataFile(params)` | 사업자 데이터 파일 — 1건 5P(전화번호·이메일이 담긴 건 10P), 1,000~10,000건, 7일 안 다시 받기·묶음 목록 0P | JSON |
 | `bizSearchSeller(params)` | 온라인 셀러·쇼핑몰 사업자 검색 | JSON |
 | `bizSearchFresh(params)` | 신설 사업자·법인 검색 | JSON |
 | `bizSearchClosed(params)` | 휴·폐업 변동 사업자 검색 | JSON |

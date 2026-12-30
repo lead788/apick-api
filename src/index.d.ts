@@ -3332,6 +3332,18 @@ export class ApickClient {
 	bizPackageCompany(params?: ApickParams, options?: ApickCallOptions): Promise<ApickResult>;
 	/** 상권·지역 분석 패키지 API */
 	bizPackageRegion(params?: ApickParams, options?: ApickCallOptions): Promise<ApickResult>;
+	/** 거래처 목록 일괄 정제 — 매칭 1건 10P(전화번호·이메일이 담긴 건 20P), 매칭 없는 건 0P */
+	bizBulkMatch(input: { items: Array<{ biz_no?: string; name?: string; ceo_name?: string; address?: string }> | string; include_contact?: boolean }, options?: ApickCallOptions): Promise<ApickResult>;
+	/** 주소 영업 이력 — 1회 40P(전화번호·이메일 포함 60P), 결과 없음 0P */
+	bizAddressHistory(input: { address: string; include_contact?: boolean }, options?: ApickCallOptions): Promise<ApickResult>;
+	/** 사업장 인원 지표 — 1회 30P(전화번호·이메일 포함 40P), 자료 없음 0P */
+	bizWorkforce(input: { biz_no: string; include_contact?: boolean }, options?: ApickCallOptions): Promise<ApickResult>;
+	/** 조달 실적 프로필 — 1회 40P(전화번호·이메일 포함 50P), 자료 없음 0P */
+	bizBidProfile(input: { biz_no: string; include_contact?: boolean }, options?: ApickCallOptions): Promise<ApickResult>;
+	/** 개업·폐업 업체 조회 — 1건 20P(전화번호·이메일이 담긴 건 30P), 새 항목 없음 0P */
+	bizChangeFeed(input: { type: 'open' | 'close'; from: string; sido?: string; sigungu?: string; industry?: string; limit?: number | string; include_contact?: boolean }, options?: ApickCallOptions): Promise<ApickResult>;
+	/** 사업자 데이터 파일 — 1건 5P(전화번호·이메일이 담긴 건 10P), 1,000~10,000건, 7일 안 다시 받기·묶음 목록 0P */
+	bizDataFile(input: { sido?: string; sigungu?: string; industry?: string; limit?: number | string; batch_id?: string; list_batches?: boolean; include_contact?: boolean }, options?: ApickCallOptions): Promise<ApickResult>;
 	/** 차량 차대번호 해석 */
 	vehicleVin(params?: ApickParams, options?: ApickCallOptions): Promise<ApickResult>;
 	/** 차량 정비 소모품 키트 */

@@ -2083,8 +2083,6 @@ export class ApickClient {
 	accountRealname(input: Record<string, unknown>): Promise<ApickResult>;
 	/** 은행코드 조회 */
 	bankCode(input?: Record<string, unknown>): Promise<ApickResult>;
-	/** 암호화폐 통합 시세·김치프리미엄 */
-	cryptoMarket(input?: Record<string, unknown>): Promise<ApickResult>;
 	/** 대출금리 조회 */
 	loanInterestRate(input?: Record<string, unknown>): Promise<ApickResult>;
 	/** 국제금리 조회 */
@@ -2930,8 +2928,6 @@ export class ApickClient {
 	tollFare(input: Record<string, unknown>): Promise<ApickResult>;
 	/** 전기차 충전소 조회 */
 	chargingStation(input?: Record<string, unknown>): Promise<ApickResult>;
-	/** 유가 조회 */
-	fuelPrice(input?: Record<string, unknown>): Promise<ApickResult>;
 	/** 기업 개황 조회 */
 	corpOutlineLookup(input?: Record<string, unknown>): Promise<ApickResult>;
 	/** 사업자 인허가 조회 필수 입력: name */
@@ -3704,6 +3700,38 @@ export class ApickClient {
 	/** @deprecated REQEO로 이전. 네트워크 요청 없이 SKILLS_MOVED(410)를 반환합니다. */
 
 	skillUsage(options?: { cursor?: string; limit?: number }): Promise<ApickResult<SkillPage<SkillRun>>>;
+	/** 서민금융상품 목록 */
+	seominLoanProducts(input?: Record<string, unknown>): Promise<ApickResult>;
+	/** 펀드 상품 목록 */
+	fundProducts(input?: Record<string, unknown>): Promise<ApickResult>;
+	/** 배당·증자 공시 정보 */
+	disclosureInfo(input?: Record<string, unknown>): Promise<ApickResult>;
+	/** 주식 발행 공시 정보 */
+	stockIssuance(input?: Record<string, unknown>): Promise<ApickResult>;
+	/** 지배구조 공시 정보 */
+	governanceDisclosure(input?: Record<string, unknown>): Promise<ApickResult>;
+	/** 기타 금융시장 공시 정보 */
+	marketOtherDisclosure(input?: Record<string, unknown>): Promise<ApickResult>;
+	/** 퇴직연금 상품 목록 */
+	retirementPensionProducts(input?: Record<string, unknown>): Promise<ApickResult>;
+	/** 변액보험 상품 목록 */
+	variableInsuranceProducts(input?: Record<string, unknown>): Promise<ApickResult>;
+	/** 금융투자 통계 조회 */
+	marketStatistics(input?: Record<string, unknown>): Promise<ApickResult>;
+	/** 파생상품 통계 조회 */
+	derivativeStatistics(input?: Record<string, unknown>): Promise<ApickResult>;
+	/** 무역 환율 조회 */
+	tradeFxRate(input?: Record<string, unknown>): Promise<ApickResult>;
+	/** 전세자금대출 금리 조회 */
+	rentLoanRate(input?: Record<string, unknown>): Promise<ApickResult>;
+	/** 전세자금대출 구간별 금리 조회 */
+	rentLoanRateBySegment(input?: Record<string, unknown>): Promise<ApickResult>;
+	/** u보금자리론 금리 조회 */
+	uLoanRate(input?: Record<string, unknown>): Promise<ApickResult>;
+	/** 보금자리론 지역별 판매 현황 */
+	mortgageSalesByRegion(input?: Record<string, unknown>): Promise<ApickResult>;
+	/** 기업 재무제표 조회 */
+	corpFinancialStatements(input?: Record<string, unknown>): Promise<ApickResult>;
 }
 
 export const SKILL_CATEGORIES: readonly ['data', 'ai', 'dev', 'document', 'marketing', 'finance', 'productivity', 'video', 'etc'];
